@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>ISC2 AI Security Certification — Executive Study Charter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --brass-on-navy: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --lede-on-navy: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --positive-bg: color-mix(in srgb, var(--secondary) 11%, var(--surface-container-low));
+      --warning-bg: color-mix(in srgb, var(--tertiary) 11%, var(--surface-container-low));
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .title-band :focus-visible {
+      outline: 2px solid var(--on-primary);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.28;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .label-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      display: block;
+    }
+
+    /* Full-width Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: var(--brass-rule-thick);
+    }
+    .title-band-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--brass-on-navy);
+      margin-bottom: var(--space-sm);
+    }
+    .title-band h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      color: var(--on-primary);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--brass-on-navy);
+      max-width: 24ch;
+    }
+    .title-band h1 em {
+      font-style: italic;
+      color: var(--brass-on-navy);
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--lede-on-navy);
+      max-width: 62ch;
+      margin-top: var(--space-md);
+    }
+
+    /* Chapter Jump Rail */
+    .chapter-nav {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .chapter-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+    }
+    .chapter-nav-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .chapter-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .chapter-links a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-links a:hover {
+      border-bottom-color: var(--outline);
+    }
+
+    /* KPI Figure Grid */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.positive { color: var(--secondary); }
+
+    /* Sections */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .section-head .section-subtitle {
+      margin-top: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+
+    /* Domain Cards Grid */
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      text-decoration: none;
+      color: inherit;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .leaf-panel:hover {
+      background: var(--surface-container);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .card-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    /* Squared Stamp Tags */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .stamp-tag.good {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--positive-bg);
+    }
+
+    /* Buttons */
+    .btn-primary,
+    .btn-secondary {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+
+    /* Charter Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tbody tr:hover {
+      background: var(--surface-container);
+    }
+    .table-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .table-link:hover {
+      border-bottom-color: var(--outline);
+    }
+
+    /* Callout Band */
+    .note-band {
+      background: var(--surface-container);
+      border-left: var(--brass-rule-thick);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .note-band-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Footer */
+    .charter-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .charter-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .charter-footer a:hover {
+      border-bottom-color: var(--outline);
+    }
+
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .leaf-panel {
+        padding: var(--space-md);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="title-kicker">ISC2 AI Security Certification · Exam Preparation Index</div>
+      <h1>Executive <em>Study Charter</em> &amp; Field Dossiers</h1>
+      <p class="lede">
+        A structured index across all six certification domains—covering AI fundamentals, governance and risk, data and model security, secure architecture, operations, and adversarial lifecycle testing.
+      </p>
+    </div>
+  </header>
+
+  <nav class="chapter-nav" aria-label="Primary navigation">
+    <div class="chapter-nav-inner">
+      <span class="chapter-nav-label">Domains</span>
+      <ul class="chapter-links">
+        <li><a href="domain1.html">01 Concepts</a></li>
+        <li><a href="domain2.html">02 Governance</a></li>
+        <li><a href="domain3.html">03 Data &amp; Model</a></li>
+        <li><a href="domain4.html">04 Architecture</a></li>
+        <li><a href="domain5.html">05 Operations</a></li>
+        <li><a href="domain6.html">06 Threats &amp; Testing</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- Overview KPI Row -->
+    <section class="section-block" aria-label="Repository overview">
+      <div class="figure-grid">
+        <div class="figure-card">
+          <div class="figure-label">Study Modules</div>
+          <div class="figure-value">6</div>
+          <div class="figure-delta positive">Interactive HTML charters</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Domain 2 Weight</div>
+          <div class="figure-value">17%</div>
+          <div class="figure-delta">~27 of 160 exam items</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Repository</div>
+          <div class="figure-value">Public</div>
+          <div class="figure-delta">Hosted via GitHub Pages</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Format</div>
+          <div class="figure-value">Charter</div>
+          <div class="figure-delta">Desktop &amp; mobile ready</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Domain Cards Schedule -->
+    <section class="section-block">
+      <div class="section-head">
+        <span class="label-kicker">Schedule of Domains</span>
+        <h2>Select a Study Charter</h2>
+        <p class="section-subtitle">
+          Open any domain below to access its structured reference material, interactive labs, and exam preparation scenarios.
+        </p>
+      </div>
+
+      <div class="domain-grid">
+        <a class="leaf-panel" href="domain1.html">
+          <div class="card-top">
+            <span class="label-kicker">Domain 1</span>
+            <span class="stamp-tag">Dossier</span>
+          </div>
+          <h3>AI Concepts &amp; Security Foundations</h3>
+          <p class="card-desc">Core AI/ML architectures, generative AI fundamentals, terminology, and foundational security concepts.</p>
+          <div class="card-footer">
+            <span>Open Domain 1</span>
+            <span>&rarr;</span>
+          </div>
+        </a>
+
+        <a class="leaf-panel" href="domain2.html">
+          <div class="card-top">
+            <span class="label-kicker">Domain 2 · 17% of Exam</span>
+            <span class="stamp-tag good">Charter</span>
+          </div>
+          <h3>AI Governance, Ethics, Risk &amp; Compliance</h3>
+          <p class="card-desc">EU AI Act &amp; AI Omnibus, NIST AI RMF, ISO/IEC 42001, bias testing, risk quantification, privacy, supply chain, and 20 practice questions.</p>
+          <div class="card-footer">
+            <span>Open Domain 2</span>
+            <span>&rarr;</span>
+          </div>
+        </a>
+
+        <a class="leaf-panel" href="domain3.html">
+          <div class="card-top">
+            <span class="label-kicker">Domain 3</span>
+            <span class="stamp-tag">Charter</span>
+          </div>
+          <h3>AI Data, Privacy &amp; Model Security</h3>
+          <p class="card-desc">Protecting training pipelines, vector stores, embeddings, sensitive data handling, and model weights across the lifecycle.</p>
+          <div class="card-footer">
+            <span>Open Domain 3</span>
+            <span>&rarr;</span>
+          </div>
+        </a>
+
+        <a class="leaf-panel" href="domain4.html">
+          <div class="card-top">
+            <span class="label-kicker">Domain 4</span>
+            <span class="stamp-tag">Charter</span>
+          </div>
+          <h3>Secure AI Architecture &amp; Engineering</h3>
+          <p class="card-desc">Reference architectures, RAG guardrails, identity and access controls, isolation boundaries, and resilient deployment design.</p>
+          <div class="card-footer">
+            <span>Open Domain 4</span>
+            <span>&rarr;</span>
+          </div>
+        </a>
+
+        <a class="leaf-panel" href="domain5.html">
+          <div class="card-top">
+            <span class="label-kicker">Domain 5</span>
+            <span class="stamp-tag">Charter</span>
+          </div>
+          <h3>Secure AI Operations &amp; Incident Response</h3>
+          <p class="card-desc">Continuous monitoring, drift detection, logging and telemetry, kill switches, and AI-specific incident response playbooks.</p>
+          <div class="card-footer">
+            <span>Open Domain 5</span>
+            <span>&rarr;</span>
+          </div>
+        </a>
+
+        <a class="leaf-panel" href="domain6.html">
+          <div class="card-top">
+            <span class="label-kicker">Domain 6</span>
+            <span class="stamp-tag">Charter</span>
+          </div>
+          <h3>AI Threats, Testing &amp; Lifecycle Security</h3>
+          <p class="card-desc">Adversarial attacks, prompt injection, red teaming, evaluation methodologies, and decommissioning controls.</p>
+          <div class="card-footer">
+            <span>Open Domain 6</span>
+            <span>&rarr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Compact Index Table -->
+    <section class="section-block">
+      <div class="section-head">
+        <span class="label-kicker">Quick Reference</span>
+        <h2>Repository File Index</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Title</th>
+              <th>File</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Domain 1</strong></td>
+              <td>AI Concepts &amp; Security Foundations</td>
+              <td><code>domain1.html</code></td>
+              <td><a class="table-link" href="domain1.html">Open &rarr;</a></td>
+            </tr>
+            <tr>
+              <td><strong>Domain 2</strong></td>
+              <td>AI Governance, Ethics, Risk &amp; Compliance</td>
+              <td><code>domain2.html</code></td>
+              <td><a class="table-link" href="domain2.html">Open &rarr;</a></td>
+            </tr>
+            <tr>
+              <td><strong>Domain 3</strong></td>
+              <td>AI Data, Privacy &amp; Model Security</td>
+              <td><code>domain3.html</code></td>
+              <td><a class="table-link" href="domain3.html">Open &rarr;</a></td>
+            </tr>
+            <tr>
+              <td><strong>Domain 4</strong></td>
+              <td>Secure AI Architecture &amp; Engineering</td>
+              <td><code>domain4.html</code></td>
+              <td><a class="table-link" href="domain4.html">Open &rarr;</a></td>
+            </tr>
+            <tr>
+              <td><strong>Domain 5</strong></td>
+              <td>Secure AI Operations &amp; Incident Response</td>
+              <td><code>domain5.html</code></td>
+              <td><a class="table-link" href="domain5.html">Open &rarr;</a></td>
+            </tr>
+            <tr>
+              <td><strong>Domain 6</strong></td>
+              <td>AI Threats, Testing &amp; Lifecycle Security</td>
+              <td><code>domain6.html</code></td>
+              <td><a class="table-link" href="domain6.html">Open &rarr;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-band">
+        <div>
+          <div class="note-band-title">Source Repository</div>
+          <p style="font-size: 0.9375rem; margin: 0;">View raw files, commit history, or rename domain modules directly on GitHub.</p>
+        </div>
+        <a class="btn-primary" href="https://github.com/chinthakaek/ISC2-AICert-Prep" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+
+      <footer class="charter-footer">
+        <span>ISC2 AI Security Certification Study Charter &middot; Published with GitHub Pages</span>
+        <a href="https://github.com/chinthakaek/ISC2-AICert-Prep" target="_blank" rel="noopener">chinthakaek / ISC2-AICert-Prep</a>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
