@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Domain 2: AI Governance, Ethics, Risk, and Compliance — Executive Study Charter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --brass-on-navy: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --lede-on-navy: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --positive-bg: color-mix(in srgb, var(--secondary) 11%, var(--surface-container-low));
+      --warning-bg: color-mix(in srgb, var(--tertiary) 11%, var(--surface-container-low));
+      --error-bg: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+
+      /* Shared Semantic & Focus Tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .title-band :focus-visible {
+      outline: 2px solid var(--on-primary);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.28;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .label-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      display: block;
+    }
+
+    /* Treatment 1 & 2: Full-width Navy Title Band + Upright Caslon Title */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: var(--brass-rule-thick);
+    }
+    .title-band-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--brass-on-navy);
+      margin-bottom: var(--space-sm);
+    }
+    .title-band h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      color: var(--on-primary);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--brass-on-navy);
+      max-width: 24ch;
+    }
+    .title-band h1 em {
+      font-style: italic;
+      color: var(--brass-on-navy);
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--lede-on-navy);
+      max-width: 62ch;
+      margin-top: var(--space-md);
+    }
+
+    /* Chapter Jump Rail inside background under header */
+    .chapter-nav {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .chapter-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+    }
+    .chapter-nav-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .chapter-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .chapter-links a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-links a:hover,
+    .chapter-links a.active-link {
+      border-bottom-color: var(--outline);
+    }
+
+    /* Treatment 3 & 4: Brass top rule on figures + Statement figures */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.positive { color: var(--secondary); }
+    .figure-delta.negative { color: var(--error); }
+
+    /* Treatment 5: Brass section rule */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .section-head .section-subtitle {
+      margin-top: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+
+    /* Asymmetric Editorial Split: Main Column + Sidebar / Schedule */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .editorial-split-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Leaf Panels & Hairline Callouts */
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .note-band {
+      background: var(--surface-container);
+      border-left: var(--brass-rule-thick);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .note-band-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Squared Stamp Tags */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .stamp-tag.good {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--positive-bg);
+    }
+    .stamp-tag.warn {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: var(--warning-bg);
+    }
+    .stamp-tag.bad {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-bg);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn-primary,
+    .btn-secondary,
+    .btn-choice {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-choice {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      text-align: left;
+      justify-content: flex-start;
+    }
+    .btn-choice:hover {
+      background: var(--surface-container);
+    }
+    .btn-choice.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:disabled,
+    .btn-secondary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Form Controls */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    input[type="number"],
+    input[type="text"],
+    select {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Tables (Charter style: no vertical lines, high-container header band, tabular nums) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tbody tr:hover {
+      background: var(--surface-container);
+    }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .compact-card {
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-md);
+    }
+    .compact-card h4 {
+      margin-bottom: var(--space-xs);
+      font-size: 1rem;
+    }
+
+    /* Interactive Bar Meter */
+    .meter-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-container);
+      border: var(--hairline);
+      position: relative;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill.secondary { background: var(--data-2); }
+    .meter-fill.good { background: var(--secondary); }
+    .meter-fill.bad { background: var(--error); }
+    .threshold-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--error);
+    }
+
+    /* Collapsible / Details */
+    details.charter-details {
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.charter-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.charter-details[open] summary {
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Exam Simulator Specific */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      background: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--secondary);
+      color: var(--on-surface);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-opt-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .quiz-rationale {
+      background: var(--surface-container);
+      border-left: var(--brass-rule-thick);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+    }
+
+    /* Footer */
+    .charter-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .editorial-split,
+      .editorial-split-even {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .leaf-panel,
+      .quiz-item {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="title-kicker">ISC2 AI Security Certification · Domain 2 Study Charter · 17% of Exam</div>
+      <h1>The <em>Management Layer</em> of AI Security</h1>
+      <p class="lede">
+        Domain 2 governs the organizational machinery that decides whether an AI system should exist, under which laws and standards, with what accepted risk, under whose named accountability, and with what auditable evidence it remains compliant.
+      </p>
+    </div>
+  </header>
+
+  <nav class="chapter-nav" aria-label="Domain sections">
+    <div class="chapter-nav-inner">
+      <span class="chapter-nav-label">Schedules</span>
+      <ul class="chapter-links">
+        <li><a href="#sec-overview">00 Judgment</a></li>
+        <li><a href="#sec-2-1">2.1 Frameworks</a></li>
+        <li><a href="#sec-2-2">2.2 Ethics &amp; Bias</a></li>
+        <li><a href="#sec-2-3">2.3 Risk &amp; Impact</a></li>
+        <li><a href="#sec-2-4">2.4 Privacy &amp; IP</a></li>
+        <li><a href="#sec-2-5">2.5 Supply Chain</a></li>
+        <li><a href="#sec-2-6">2.6 Oversight &amp; Audit</a></li>
+        <li><a href="#sec-2-7">2.7 AI Literacy</a></li>
+        <li><a href="#sec-exam">Exam Lab (20)</a></li>
+        <li><a href="#sec-glossary">Glossary</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- OPENING KPI SCHEDULE & JUDGMENT PRINCIPLES -->
+    <section id="sec-overview" class="section-block">
+      <div class="figure-grid">
+        <div class="figure-card">
+          <div class="figure-label">Exam Weight</div>
+          <div class="figure-value">17%</div>
+          <div class="figure-delta">~27 of 160 exam items</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Sub-Domains</div>
+          <div class="figure-value">7</div>
+          <div class="figure-delta">Governance to AI literacy</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">EU AI Act Ceiling</div>
+          <div class="figure-value">€35M / 7%</div>
+          <div class="figure-delta negative">Prohibited practices max fine</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Annex III High-Risk</div>
+          <div class="figure-value">2 Dec 2027</div>
+          <div class="figure-delta positive">AI Omnibus date (orig. 2 Aug 2026)</div>
+        </div>
+      </div>
+
+      <div class="editorial-split">
+        <div class="leaf-panel">
+          <span class="label-kicker">How ISC2 Tests Domain 2</span>
+          <h3>Think Like a Risk Advisor to the Board</h3>
+          <p style="margin-top: var(--space-sm);">
+            ISC2 exams test <strong>judgment, not memorization</strong>. Business scenarios use qualifiers such as <strong>BEST</strong>, <strong>FIRST</strong>, <strong>MOST important</strong>, <strong>PRIMARY</strong>, or <strong>LEAST</strong>. Several answers will be technically true; the right choice follows five ordering rules:
+          </p>
+          <ol style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs);">
+            <li><strong>Business alignment &amp; executive accountability:</strong> Security advises; executives own and accept risk.</li>
+            <li><strong>Logical process order:</strong> Inventory before assessing, assess before treating, define policy before choosing tools, classify data before protecting it.</li>
+            <li><strong>Preventive &amp; systemic over reactive:</strong> A policy, framework, or inventory beats a single point control.</li>
+            <li><strong>Human rights &amp; legal obligations first:</strong> People’s safety comes first, compliance second, convenience last.</li>
+            <li><strong>Human accountability always:</strong> AI cannot be accountable; a named person or role always is.</li>
+          </ol>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sub-Domain</th>
+                <th>Core Governance Question</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>2.1</strong> Frameworks</td>
+                <td>Who decides, according to which rules and standards?</td>
+              </tr>
+              <tr>
+                <td><strong>2.2</strong> Responsible AI</td>
+                <td>Is this AI system fair, safe, transparent, and socially acceptable?</td>
+              </tr>
+              <tr>
+                <td><strong>2.3</strong> Risk &amp; Impact</td>
+                <td>How much risk does it create, and what do we do about it?</td>
+              </tr>
+              <tr>
+                <td><strong>2.4</strong> Privacy &amp; IP</td>
+                <td>Are we allowed to use this data, and can we honor obligations later?</td>
+              </tr>
+              <tr>
+                <td><strong>2.5</strong> Supply Chain</td>
+                <td>Can we trust the vendors, models, and infrastructure we rely on?</td>
+              </tr>
+              <tr>
+                <td><strong>2.6</strong> Oversight</td>
+                <td>Who can intervene, what evidence exists, and does it work?</td>
+              </tr>
+              <tr>
+                <td><strong>2.7</strong> Education</td>
+                <td>Do our people know how to use and secure AI responsibly?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.1 GOVERNANCE, FRAMEWORKS, AND POLICIES -->
+    <section id="sec-2-1" class="section-block reveal-item">
+      <div class="section-head">
+        <span class="label-kicker">Sub-Domain 2.1 · Establish AI Governance, Frameworks, and Policies</span>
+        <h2>Separate Binding Law, Voluntary Frameworks, and Certifiable Standards</h2>
+        <p class="section-subtitle">
+          Customers seeking independent third-party attestation need ISO/IEC 42001 certification—neither NIST AI RMF adoption (voluntary, uncertifiable) nor EU AI Act compliance (a legal duty) provides voluntary attestation.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Instrument</th>
+              <th>Type</th>
+              <th>Issuer</th>
+              <th>Scope</th>
+              <th>Certifiable?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>EU AI Act</strong> (2024/1689)</td>
+              <td>Regulation (law)</td>
+              <td>European Union</td>
+              <td>AI placed on market or used in EU, including non-EU providers (extraterritorial)</td>
+              <td>No (conformity assessment &amp; CE marking for high-risk)</td>
+            </tr>
+            <tr>
+              <td><strong>GDPR</strong> (2016/679)</td>
+              <td>Regulation (law)</td>
+              <td>European Union</td>
+              <td>Processing personal data of people in the EU (prompts, training, outputs, logs)</td>
+              <td>No (codes of conduct exist; max €20M / 4% turnover)</td>
+            </tr>
+            <tr>
+              <td><strong>NIST AI RMF 1.0</strong></td>
+              <td>Voluntary framework</td>
+              <td>US NIST (Jan 2023)</td>
+              <td>Any organization, any sector; 4 functions (GOVERN, MAP, MEASURE, MANAGE)</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><strong>NIST AI 600-1</strong></td>
+              <td>Voluntary profile</td>
+              <td>US NIST (Jul 2024)</td>
+              <td>Generative AI profile listing 12 risks unique to or worsened by GenAI</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><strong>ISO/IEC 42001:2023</strong></td>
+              <td>Management system</td>
+              <td>ISO/IEC (Dec 2023)</td>
+              <td>AI Management System (AIMS); Clauses 4–10 PDCA + 38 Annex A controls + SoA</td>
+              <td><strong>Yes</strong> (third-party certification)</td>
+            </tr>
+            <tr>
+              <td><strong>ISO/IEC 23894:2023</strong></td>
+              <td>Guidance standard</td>
+              <td>ISO/IEC</td>
+              <td>AI risk management guidance building on ISO 31000</td>
+              <td>No (guidance)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive EU AI Act Tier & Omnibus Timeline Explorer -->
+      <div class="leaf-panel">
+        <div class="editorial-split">
+          <div>
+            <span class="label-kicker">Interactive Explorer · EU AI Act Risk Pyramid &amp; GPAI</span>
+            <h3 style="margin-top: var(--space-xs);">Inspect Risk Tiers, Penalties &amp; Omnibus Deadlines</h3>
+            <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+              Select a regulatory tier below to inspect obligations and fines. Remember the provider trap: a deployer who substantially modifies a high-risk system or puts its own name on it becomes a <strong>provider</strong> and inherits provider obligations.
+            </p>
+            <div class="btn-row" style="margin-top: var(--space-md);" role="group" aria-label="EU AI Act Risk Tier Selector">
+              <button type="button" class="btn-choice is-selected" data-tier="unacceptable" onclick="selectEuTier('unacceptable', this)">Unacceptable (Banned)</button>
+              <button type="button" class="btn-choice" data-tier="high" onclick="selectEuTier('high', this)">High Risk (Annex I &amp; III)</button>
+              <button type="button" class="btn-choice" data-tier="limited" onclick="selectEuTier('limited', this)">Limited Risk (Art. 50)</button>
+              <button type="button" class="btn-choice" data-tier="minimal" onclick="selectEuTier('minimal', this)">Minimal Risk</button>
+              <button type="button" class="btn-choice" data-tier="gpai" onclick="selectEuTier('gpai', this)">GPAI &amp; Systemic Risk</button>
+            </div>
+            <div id="eu-tier-detail" class="note-band" style="margin-top: var(--space-md);">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <span class="label-kicker">Phased Application Timeline</span>
+              <div class="btn-row" role="group" aria-label="Timeline Date Mode">
+                <button type="button" class="btn-primary" id="btn-mode-omnibus" onclick="setTimelineMode('omnibus')">AI Omnibus (2026/1744)</button>
+                <button type="button" class="btn-secondary" id="btn-mode-original" onclick="setTimelineMode('original')">Original Exam Dates</button>
+              </div>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+              The AI Omnibus (in force 27 Jul 2026) delayed high-risk dates and added a nudification/CSAM ban, while extending SME simplifications to small mid-caps (SMCs). Learn both sets of dates for the exam.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>What Applies</th>
+                  </tr>
+                </thead>
+                <tbody id="eu-timeline-body">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NIST AI RMF + ISO 42001 + GDPR + IT vs AI Governance -->
+      <div class="editorial-split-even">
+        <div class="leaf-panel">
+          <span class="label-kicker">NIST AI RMF 1.0 &amp; GenAI Profile (AI 600-1)</span>
+          <h3 style="margin-top: var(--space-xs);">Four Core Functions &amp; 7 Trustworthy Characteristics</h3>
+          <p style="margin-top: var(--space-xs);">
+            <strong>GOVERN</strong> is cross-cutting—establishing culture, accountability, risk tolerance, and workforce diversity across <strong>MAP</strong> (context &amp; impacts), <strong>MEASURE</strong> (TEVV &amp; metrics), and <strong>MANAGE</strong> (risk treatment &amp; decommissioning).
+          </p>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Seven characteristics involve trade-offs (e.g., privacy minimization vs. accuracy): <em>Valid &amp; reliable</em> (base condition), <em>Safe</em>, <em>Secure &amp; resilient</em>, <em>Accountable &amp; transparent</em> (cross-cutting), <em>Explainable &amp; interpretable</em>, <em>Privacy-enhanced</em>, and <em>Fair with harmful bias managed</em>.
+          </p>
+          <details class="charter-details">
+            <summary>Inspect All 12 NIST AI 600-1 Generative AI Risks</summary>
+            <ol style="margin: 0; padding-left: var(--space-lg); font-size: 0.9375rem; display: grid; gap: var(--space-xs);">
+              <li>CBRN information or capabilities</li>
+              <li>Confabulation (hallucination)</li>
+              <li>Dangerous, violent, or hateful content</li>
+              <li>Data privacy</li>
+              <li>Environmental impacts</li>
+              <li>Harmful bias and homogenization (monoculture)</li>
+              <li>Human-AI configuration (automation bias, anthropomorphizing)</li>
+              <li>Information integrity (mis/disinformation)</li>
+              <li>Information security (prompt injection, poisoning, lowering cyberattack barriers)</li>
+              <li>Intellectual property</li>
+              <li>Obscene, degrading, or abusive content (CSAM, non-consensual imagery)</li>
+              <li>Value chain &amp; component integration (opaque third-party data/models)</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="leaf-panel">
+          <span class="label-kicker">ISO/IEC 42001 &amp; Enterprise Integration</span>
+          <h3 style="margin-top: var(--space-xs);">Policy First, Then Centralized Inventory, Under Named Roles</h3>
+          <p style="margin-top: var(--space-xs);">
+            AI breaks traditional deterministic IT assumptions: behavior is probabilistic, changes <em>without code releases</em> (data drift, silent vendor updates, RAG shifts), and creates a <strong>“many hands”</strong> accountability gap. Embed AI into existing GRC/ISMS rather than building an isolated silo.
+          </p>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg); font-size: 0.9375rem; display: grid; gap: var(--space-xs);">
+            <li><strong>Policy before tools:</strong> If staff paste source code into public chatbots, publish and communicate an AI AUP (senior-management approved) before blocking sites.</li>
+            <li><strong>Centralized AI Inventory:</strong> The <em>FIRST</em> step when starting governance—tracks owner, risk tier, foundation model, data lawful basis, and links to model card &amp; AI-BOM.</li>
+            <li><strong>Three Lines Model:</strong> 1st line (business/model owners), 2nd line (risk, DPO, AI governance, independent validators), 3rd line (internal audit reporting to the board).</li>
+            <li><strong>Key Roles:</strong> CAIO (executive sponsor), AI Ethics Officer (needs independence), AI Champions (culture/liaison in business units, not control owners).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.2 RESPONSIBLE AI AND ETHICS -->
+    <section id="sec-2-2" class="section-block reveal-item">
+      <div class="section-head">
+        <span class="label-kicker">Sub-Domain 2.2 · Apply Responsible AI Principles and Ethics</span>
+        <h2>Operationalize Fairness Across Protected Groups &amp; Document Societal Tradeoffs</h2>
+        <p class="section-subtitle">
+          Publishing an ethics statement without lifecycle gates is “ethics washing.” Removing protected attributes (“fairness through unawareness”) fails because models reconstruct protected traits through correlated proxies such as ZIP code.
+        </p>
+      </div>
+
+      <!-- Interactive Four-Fifths Fairness Calculator -->
+      <div class="leaf-panel">
+        <div class="editorial-split">
+          <div>
+            <span class="label-kicker">Interactive Lab · Four-Fifths (80%) Disparate Impact Heuristic</span>
+            <h3 style="margin-top: var(--space-xs);">Test Group Selection Outcomes for Disparate Impact</h3>
+            <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Pre-loaded with the source worked example: Group A selects 60 of 100 (60%); Group B selects 30 of 75 (40%). Adjust values to observe how the impact ratio reacts against the 0.80 threshold.
+            </p>
+            <div class="control-grid" style="margin-top: var(--space-md);">
+              <div class="field-group">
+                <label class="field-label" for="fair-a-sel">Group A Selected</label>
+                <input type="number" id="fair-a-sel" min="0" max="1000" value="60" oninput="calcFairness()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="fair-a-tot">Group A Applicants</label>
+                <input type="number" id="fair-a-tot" min="1" max="1000" value="100" oninput="calcFairness()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="fair-b-sel">Group B Selected</label>
+                <input type="number" id="fair-b-sel" min="0" max="1000" value="30" oninput="calcFairness()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="fair-b-tot">Group B Applicants</label>
+                <input type="number" id="fair-b-tot" min="1" max="1000" value="75" oninput="calcFairness()">
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top: var(--space-md);">
+              <button type="button" class="btn-secondary" onclick="presetFairness(60,100,30,75)">Source Example (0.67)</button>
+              <button type="button" class="btn-secondary" onclick="presetFairness(60,100,51,100)">Passing Ratio (0.85)</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="figure-grid" style="margin-bottom: var(--space-md);">
+              <div class="figure-card">
+                <div class="figure-label">Impact Ratio (B / A)</div>
+                <div class="figure-value" id="fair-ratio-val">0.67</div>
+                <div class="figure-delta negative" id="fair-status-msg">Below 0.80 — investigate disparate impact</div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">Selection Rates</div>
+                <div class="figure-value" id="fair-rates-val">60.0% vs 40.0%</div>
+                <div class="figure-delta">Screening heuristic, not proof</div>
+              </div>
+            </div>
+            <div style="display: grid; gap: var(--space-sm);">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8125rem; font-family: var(--font-label); margin-bottom: var(--space-xs);">
+                  <span>GROUP A RATE</span><span id="fair-bar-a-lbl">60.0%</span>
+                </div>
+                <div class="meter-track"><div id="fair-bar-a" class="meter-fill" style="width: 60%;"></div></div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8125rem; font-family: var(--font-label); margin-bottom: var(--space-xs);">
+                  <span>GROUP B RATE (80% THRESHOLD MARKED)</span><span id="fair-bar-b-lbl">40.0%</span>
+                </div>
+                <div class="meter-track">
+                  <div id="fair-bar-b" class="meter-fill secondary" style="width: 40%;"></div>
+                  <div id="fair-thresh-mark" class="threshold-marker" style="left: 48%;" title="80% of Group A rate"></div>
+                </div>
+              </div>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-md);">
+              <strong>Intersectional testing matters:</strong> Even when single-attribute tests pass, combined groups can fail. In the <em>Gender Shades</em> study (2018), commercial face-analysis error rates reached ~35% for darker-skinned women vs. &lt;1% for lighter-skinned men.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bias Sources, Harm Taxonomy & Explainability -->
+      <div class="editorial-split-even">
+        <div class="leaf-panel">
+          <span class="label-kicker">Three Harms &amp; Nine Sources of Bias</span>
+          <h3 style="margin-top: var(--space-xs);">Disparate Treatment vs. Disparate Impact</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            <strong>Allocation harm</strong> withholds jobs, credit, or care; <strong>Quality-of-service harm</strong> degrades accuracy for specific accents or skin tones; <strong>Representation harm</strong> reinforces stereotypes. Because fairness metrics mathematically conflict (impossibility trade-off between calibration and equalized odds when base rates differ), choosing the metric is a <strong>governance &amp; legal decision</strong>.
+          </p>
+          <div class="field-group" style="margin-top: var(--space-sm);">
+            <label class="field-label" for="bias-select">Inspect Bias Source</label>
+            <select id="bias-select" onchange="showBiasDetail(this.value)">
+              <option value="historical">Historical bias</option>
+              <option value="representation">Representation / sampling bias</option>
+              <option value="measurement">Measurement bias</option>
+              <option value="label">Label / annotation bias</option>
+              <option value="proxy">Proxy discrimination</option>
+              <option value="aggregation">Aggregation bias</option>
+              <option value="evaluation">Evaluation bias</option>
+              <option value="automation">Deployment / automation bias</option>
+              <option value="feedback">Feedback loop bias</option>
+            </select>
+          </div>
+          <div id="bias-detail-box" class="note-band" style="margin-top: var(--space-sm);"></div>
+        </div>
+
+        <div class="leaf-panel">
+          <span class="label-kicker">Transparency ≠ Explainability ≠ Interpretability</span>
+          <h3 style="margin-top: var(--space-xs);">Tailor Explanations Without Enabling Model Theft</h3>
+          <div class="table-wrap" style="margin-top: var(--space-sm);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Concept</th>
+                  <th>Audience Question</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Transparency</strong></td>
+                  <td>“Is AI being used, and what is it?”</td>
+                </tr>
+                <tr>
+                  <td><strong>Explainability</strong></td>
+                  <td>“Why did it decide this?” (SHAP, LIME, counterfactuals)</td>
+                </tr>
+                <tr>
+                  <td><strong>Interpretability</strong></td>
+                  <td>“How does it work inside?” (decision trees, linear models)</td>
+                </tr>
+                <tr>
+                  <td><strong>Traceability</strong></td>
+                  <td>“What produced this, and can we reproduce it?”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.9375rem; margin-top: var(--space-md);">
+            <strong>Security tradeoff:</strong> Overly detailed explanations aid <em>model extraction</em> or <em>gaming/evasion attacks</em>. Counterfactuals (“Had income been €5,000 higher, approved”) serve affected individuals best. For societal and environmental tradeoffs (inference energy/water exceeding training, monoculture/homogenization), leadership must document and approve tradeoffs explicitly.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.3 RISK MANAGEMENT AND IMPACT ASSESSMENTS -->
+    <section id="sec-2-3" class="section-block reveal-item">
+      <div class="section-head">
+        <span class="label-kicker">Sub-Domain 2.3 · Implement AI Risk Management and Assessments</span>
+        <h2>Quantify Risk Where Data Exists, Tier Use Cases, and Reassess on Triggers</h2>
+        <p class="section-subtitle">
+          Impact assessments (DPIA, FRIA, AIA, ISO 42001/42005) must occur <em>before deployment</em> and whenever behavior shifts. Risk transfer shifts financial loss—never organizational accountability.
+        </p>
+      </div>
+
+      <!-- Interactive Risk Quantification Calculators -->
+      <div class="editorial-split-even">
+        <div class="leaf-panel">
+          <span class="label-kicker">Calculator 1 · Control Cost-Benefit (ALE)</span>
+          <h3 style="margin-top: var(--space-xs);">Is an AI Security Control Cost-Justified?</h3>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+            Formula: <code>ALE = SLE × ARO</code> and <code>Control Value = ALE before − ALE after − Control Cost</code>. When historical loss data is scarce, use qualitative/scenario estimates informed by red-team metrics.
+          </p>
+          <div class="control-grid" style="margin-top: var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="ale-sle">SLE ($)</label>
+              <input type="number" id="ale-sle" min="0" step="50000" value="2000000" oninput="calcAle()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ale-aro-before">ARO Before</label>
+              <input type="number" id="ale-aro-before" min="0" max="10" step="0.01" value="0.10" oninput="calcAle()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ale-aro-after">ARO After</label>
+              <input type="number" id="ale-aro-after" min="0" max="10" step="0.01" value="0.02" oninput="calcAle()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ale-ctrl-cost">Annual Control Cost ($)</label>
+              <input type="number" id="ale-ctrl-cost" min="0" step="5000" value="60000" oninput="calcAle()">
+            </div>
+          </div>
+          <div class="figure-grid" style="margin-top: var(--space-md);">
+            <div class="figure-card">
+              <div class="figure-label">ALE Before / After</div>
+              <div class="figure-value" id="ale-before-after">$200K → $40K</div>
+              <div class="figure-delta" id="ale-reduction">Risk reduced by $160,000/yr</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">Net Control Value</div>
+              <div class="figure-value" id="ale-net-val">+$100,000/yr</div>
+              <div class="figure-delta positive" id="ale-verdict">Control is cost-justified</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="leaf-panel">
+          <span class="label-kicker">Calculator 2 · Error-Rate Business Risk</span>
+          <h3 style="margin-top: var(--space-xs);">Translate Model Error Rates Into Monthly Exposure</h3>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+            Formula: <code>Volume × Error Rate × Cost per Error</code>. Pre-loaded with the source chatbot example: 50,000 monthly conversations × 0.4% harmful or wrong answers.
+          </p>
+          <div class="control-grid" style="margin-top: var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="err-vol">Monthly Volume</label>
+              <input type="number" id="err-vol" min="0" step="1000" value="50000" oninput="calcErrorRisk()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="err-rate">Error Rate (%)</label>
+              <input type="number" id="err-rate" min="0" max="100" step="0.1" value="0.4" oninput="calcErrorRisk()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="err-cost">Avg Cost / Error ($)</label>
+              <input type="number" id="err-cost" min="0" step="25" value="250" oninput="calcErrorRisk()">
+            </div>
+          </div>
+          <div class="figure-grid" style="margin-top: var(--space-md);">
+            <div class="figure-card">
+              <div class="figure-label">Bad Outputs / Month</div>
+              <div class="figure-value" id="err-count-val">200</div>
+              <div class="figure-delta">At current evaluation rate</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">Estimated Monthly Loss</div>
+              <div class="figure-value" id="err-loss-val">$50,000</div>
+              <div class="figure-delta negative" id="err-annual-val">$600,000 annualized exposure</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Use-Case Risk Tiers & Reassessment Triggers -->
+      <div class="leaf-panel">
+        <div class="editorial-split">
+          <div>
+            <span class="label-kicker">Proportional Governance · Use-Case Risk Tiering</span>
+            <h3 style="margin-top: var(--space-xs);">Prevent Shadow AI With a Fast Path for Low-Risk Uses</h3>
+            <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+              If every request waits three months for full committee review, staff bypass governance. Tiering pairs <strong>human impact</strong> and <strong>technical complexity</strong> so scrutiny lands where risk lives. For autonomous agents, the rule is absolute: <em>the more irreversible the action, the tighter the permissions and human approval (HITL)</em>.
+            </p>
+            <div class="btn-row" style="margin-top: var(--space-md);" role="group" aria-label="Risk Tier Selector">
+              <button type="button" class="btn-choice is-selected" onclick="selectRiskTier('t0', this)">Tier 0: Prohibited</button>
+              <button type="button" class="btn-choice" onclick="selectRiskTier('t1', this)">Tier 1: High / Critical</button>
+              <button type="button" class="btn-choice" onclick="selectRiskTier('t2', this)">Tier 2: Medium</button>
+              <button type="button" class="btn-choice" onclick="selectRiskTier('t3', this)">Tier 3: Low</button>
+            </div>
+            <div id="risk-tier-detail" class="note-band" style="margin-top: var(--space-md);"></div>
+          </div>
+
+          <div>
+            <span class="label-kicker">Event-Driven Reassessment Triggers</span>
+            <h3 style="margin-top: var(--space-xs);">Never Rely Solely on Annual Calendar Reviews</h3>
+            <ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg); font-size: 0.9375rem; display: grid; gap: var(--space-xs);">
+              <li><strong>Model updates:</strong> Retraining, fine-tuning, or silent upstream vendor model swaps.</li>
+              <li><strong>Behavioral drift:</strong> Data drift, concept drift, or subgroup fairness degradation.</li>
+              <li><strong>Vulnerability disclosures:</strong> New jailbreaks, ML framework CVEs, supply-chain compromise.</li>
+              <li><strong>Change of purpose or context:</strong> New user population, geography, or autonomy/tool permissions.</li>
+              <li><strong>Data, incidents, or regulatory shifts:</strong> New RAG sources, near-misses, or vendor ToS changes.</li>
+            </ul>
+            <div class="note-band" style="margin-top: var(--space-md);">
+              <div class="note-band-title">Four Risk Treatments</div>
+              <p style="font-size: 0.9rem;">
+                <strong>Avoid</strong> (ban high-risk use) · <strong>Mitigate</strong> (guardrails, RAG grounding, HITL, least-privilege tools) · <strong>Transfer</strong> (insurance/indemnity—<em>never transfers accountability</em>) · <strong>Accept</strong> (formally documented by authorized risk owner with expiry date).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.4 DATA PRIVACY, PROTECTION & INTELLECTUAL PROPERTY -->
+    <section id="sec-2-4" class="section-block reveal-item">
+      <div class="section-head">
+        <span class="label-kicker">Sub-Domain 2.4 · Ensure Data Privacy, Protection, and IP Rights</span>
+        <h2>Gate Regulated Data Before Ingestion—Because Weights Cannot Easily Forget</h2>
+        <p class="section-subtitle">
+          Derived artifacts—inferences, vector embeddings, fine-tuned weights, and prompt logs—inherit the legal sensitivity of their sources. “Publicly available” never means free of GDPR or copyright obligations.
+        </p>
+      </div>
+
+      <!-- Interactive Regulatory Contamination & Erasure Simulator -->
+      <div class="leaf-panel">
+        <span class="label-kicker">Interactive Diagnostic · Regulatory Contamination &amp; GDPR Art. 17 Erasure</span>
+        <h3 style="margin-top: var(--space-xs);">Trace What Happens When Sensitive Data Enters an AI Pipeline</h3>
+        <div class="control-grid" style="margin-top: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="contam-data">Data Classification</label>
+            <select id="contam-data" onchange="updateContamination()">
+              <option value="phi">PHI (Protected Health Information — HIPAA)</option>
+              <option value="pci">Cardholder Data (PCI DSS)</option>
+              <option value="eu_pii">EU Personal Data / Special Category (GDPR)</option>
+              <option value="export">Export-Controlled Technical Data (ITAR / EAR)</option>
+              <option value="ip">Copyrighted / Copyleft Code &amp; TDM Opt-Outs</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="contam-dest">Pipeline / Target Artifact</label>
+            <select id="contam-dest" onchange="updateContamination()">
+              <option value="weights">Fine-Tuned Model Weights</option>
+              <option value="rag">RAG Vector Store &amp; Embeddings</option>
+              <option value="public_llm">Public / Consumer GenAI Tool</option>
+              <option value="logs">Prompt &amp; Telemetry Logs</option>
+            </select>
+          </div>
+        </div>
+        <div id="contam-output" class="note-band" style="margin-top: var(--space-md);"></div>
+      </div>
+
+      <div class="editorial-split-even">
+        <div class="leaf-panel">
+          <span class="label-kicker">IP &amp; Copyright Compliance</span>
+          <h3 style="margin-top: var(--space-xs);">Unsettled Law Demands Provenance &amp; Filtering</h3>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg); font-size: 0.9375rem; display: grid; gap: var(--space-xs);">
+            <li><strong>US Fair Use (17 U.S.C. §107):</strong> Weighs 4 factors; outcomes depend on transformative character and market harm. Purely AI-generated works lack human authorship for copyright.</li>
+            <li><strong>EU TDM Opt-Outs (Dir. 2019/790 Arts. 3–4):</strong> General text-and-data mining is permitted <em>unless</em> rights holders reserve rights (e.g., machine-readable opt-outs). GPAI providers must honor opt-outs and publish training summaries.</li>
+            <li><strong>Controls:</strong> Training provenance records, output filters for verbatim reproduction and GPL copyleft code, and vendor IP indemnification.</li>
+          </ul>
+        </div>
+
+        <div class="leaf-panel">
+          <span class="label-kicker">Consent, Legitimate Interests &amp; Scraping</span>
+          <h3 style="margin-top: var(--space-xs);">Why “Public Data” &amp; Employee Consent Trap Teams</h3>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg); font-size: 0.9375rem; display: grid; gap: var(--space-xs);">
+            <li><strong>GDPR Consent:</strong> Must be freely given, specific, informed, unambiguous, granular, and as easy to withdraw as to give. Rarely valid for employees due to power imbalance.</li>
+            <li><strong>Legitimate Interests (Art. 6):</strong> Often used for model training; requires a documented 3-part LIA (purpose, necessity, balancing test) + easy opt-out.</li>
+            <li><strong>Public Scraping Trap:</strong> Public web/social personal data remains personal data under GDPR (e.g., Clearview AI fines) and remains bound by ToS and copyright.</li>
+            <li><strong>Retention Conflicts:</strong> Legal holds override deletion schedules and Art. 17 erasure requests.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5 THIRD-PARTY AND AI SUPPLY CHAIN RISKS -->
+    <section id="sec-2-5" class="section-block reveal-item">
+      <div class="section-head">
+        <span class="label-kicker">Sub-Domain 2.5 · Manage Third-Party and AI Supply Chain Risks</span>
+        <h2>Customer Responsibility Always Includes Data, Access, Use Case, and Accountability</h2>
+        <p class="section-subtitle">
+          Even in fully managed SaaS AI, over-permissive internal document permissions cause AI assistants to leak executive files. Contracts must lock in data-use bans and breach windows shorter than your 72-hour GDPR deadline.
+        </p>
+      </div>
+
+      <!-- Interactive Shared Responsibility Matrix -->
+      <div class="leaf-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="label-kicker">Interactive Matrix · AI Shared Responsibility Model</span>
+            <h3 style="margin-top: var(--space-xs);">Inspect Ownership by Deployment Model</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Deployment Service Model">
+            <button type="button" class="btn-choice is-selected" onclick="selectRespModel('all', this)">Compare All</button>
+            <button type="button" class="btn-choice" onclick="selectRespModel('iaas', this)">IaaS (GPU)</button>
+            <button type="button" class="btn-choice" onclick="selectRespModel('paas', this)">PaaS / Model API</button>
+            <button type="button" class="btn-choice" onclick="selectRespModel('saas', this)">SaaS AI App</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Responsibility Layer</th>
+                <th data-col="onprem">On-Prem</th>
+                <th data-col="iaas">IaaS (GPU)</th>
+                <th data-col="paas">PaaS / Model API</th>
+                <th data-col="saas">SaaS AI App</th>
+              </tr>
+            </thead>
+            <tbody id="resp-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="compact-card">
+          <span class="label-kicker">Due Diligence &amp; Contracts</span>
+          <h4>Ask the Training &amp; Fourth-Party Questions</h4>
+          <p style="font-size: 0.9375rem;">
+            Confirm whether prompts/outputs train vendor models, check certification <strong>scope</strong> (SOC 2 / ISO 42001 must cover the AI service), trace fourth-party foundation model wrappers, and require model change notice + version pinning before signing.
+          </p>
+        </div>
+        <div class="compact-card">
+          <span class="label-kicker">SBOM vs. AI-BOM / ML-BOM</span>
+          <h4>Trace Models, Datasets &amp; Lineage</h4>
+          <p style="font-size: 0.9375rem;">
+            While SBOMs (SPDX, CycloneDX) list software libraries, an <strong>AI-BOM</strong> (CycloneDX 1.5+ ML-BOM, SPDX 3.0 AI/Dataset profiles) tracks base models, weights hashes, datasets, licenses, prompts, and MCP tools for rapid compromise scoping.
+          </p>
+        </div>
+        <div class="compact-card">
+          <span class="label-kicker">Data in Use Protection</span>
+          <h4>Confidential Computing (TEEs + Attestation)</h4>
+          <p style="font-size: 0.9375rem;">
+            Encryption at rest and in transit leaves memory exposed during inference. Hardware <strong>TEEs</strong> (Intel TDX/SGX, AMD SEV-SNP, NVIDIA H100+ GPU confidential computing) paired with cryptographic <strong>remote attestation</strong> protect weights and prompts even from cloud admins.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.6 & 2.7 OVERSIGHT, AUDITING, AND AI LITERACY -->
+    <section id="sec-2-6" class="section-block reveal-item">
+      <div class="section-head">
+        <span class="label-kicker">Sub-Domain 2.6 · Enforce Accountability, Human Oversight, and Auditing</span>
+        <h2>Make Human Oversight Meaningful, Pre-Delegate Kill Switches, and Enable Safe AI</h2>
+        <p class="section-subtitle">
+          A reviewer approving 99.8% of loan decisions in 20 seconds signals automation bias—not meaningful oversight under GDPR Art. 22 or the EU AI Act.
+        </p>
+      </div>
+
+      <div class="editorial-split-even">
+        <div class="leaf-panel">
+          <span class="label-kicker">Oversight &amp; Intervention Authorities</span>
+          <h3 style="margin-top: var(--space-xs);">HITL vs. HOTL vs. HOOTL</h3>
+          <div class="table-wrap" style="margin-top: var(--space-sm);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Mechanism &amp; Fit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>HITL</strong> (In-the-Loop)</td>
+                  <td>Human approves <em>each</em> decision before execution. Required for high-impact, irreversible actions (loan denials, agent payments).</td>
+                </tr>
+                <tr>
+                  <td><strong>HOTL</strong> (On-the-Loop)</td>
+                  <td>AI acts while human monitors real-time dashboards with override/halt power (SOC alert triage, fraud auto-blocks).</td>
+                </tr>
+                <tr>
+                  <td><strong>HOOTL</strong> (Out-of-the-Loop)</td>
+                  <td>Fully autonomous within set parameters; post-hoc review only for low-impact, reversible tasks (spam filters).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.9375rem; margin-top: var(--space-md);">
+            <strong>Separation of duties &amp; kill switches:</strong> Builders cannot be sole approvers of their own models. Pre-delegate emergency stop authority to operators—waiting for committee sign-off during an incident is a governance failure.
+          </p>
+        </div>
+
+        <div class="leaf-panel">
+          <span class="label-kicker">Shadow AI &amp; Governance Evidence</span>
+          <h3 style="margin-top: var(--space-xs);">Enablement Beats Blanket Bans; Logs Prove Compliance</h3>
+          <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+            <strong>Shadow AI Playbook:</strong> (1) Discover via CASB/SSE, DNS, SSPM, secret scanning, and expense logs → (2) Assess risk → (3) Sanction or block → (4) <strong>Provide approved enterprise alternatives</strong> → (5) Policy &amp; training → (6) DLP/CASB enforcement → (7) Monitor.
+          </p>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg); font-size: 0.9375rem; display: grid; gap: var(--space-xs);">
+            <li><strong>Decision Logs:</strong> EU AI Act requires automatic logging retained <strong>≥ 6 months</strong> (technical docs 10 years) to enable contestability.</li>
+            <li><strong>Exceptions:</strong> Must be documented, risk-owner approved, backed by compensating controls, and <strong>time-bound</strong>.</li>
+            <li><strong>Synthetic Labeling (Art. 50):</strong> Layer visible deepfake disclosure + <strong>C2PA</strong> signed provenance + watermarking.</li>
+            <li><strong>Audits:</strong> Independent internal audit checks compliance, bias, drift, security, and <em>business outcomes</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-2-7" class="section-block reveal-item">
+      <div class="section-head">
+        <span class="label-kicker">Sub-Domain 2.7 · Develop AI Security Education and Awareness</span>
+        <h2>Verify Competence Before Assignment &amp; Measure Behavior Over Completions</h2>
+        <p class="section-subtitle">
+          EU AI Act Article 4 (applicable since 2 Feb 2025) mandates AI literacy for staff operating AI. Training completion rates measure activity—reduced DLP alerts and higher voluntary reporting measure real culture change.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="compact-card">
+          <span class="label-kicker">Step 1 · Gap Analysis</span>
+          <h4>Role- &amp; Risk-Based Competence</h4>
+          <p style="font-size: 0.9375rem;">
+            Define role competencies first, assess current skills, prioritize Tier 1 overseer gaps, and <strong>verify competence</strong> (practical exercises/certification) before allowing staff to oversee high-risk systems.
+          </p>
+        </div>
+        <div class="compact-card">
+          <span class="label-kicker">Step 2 · Tailored Training</span>
+          <h4>Scenario-Driven &amp; Continuous</h4>
+          <p style="font-size: 0.9375rem;">
+            Executives learn board liability &amp; deepfake CEO fraud; ML devs practice OWASP LLM &amp; prompt-injection defense; overseers train against automation bias; all staff learn AUP &amp; AI phishing.
+          </p>
+        </div>
+        <div class="compact-card">
+          <span class="label-kicker">Step 3 · Kirkpatrick Metrics</span>
+          <h4>Levels 3–4 Behavior &amp; Outcomes</h4>
+          <p style="font-size: 0.9375rem;">
+            Track sustained drops in DLP sensitive-data alerts, reduced shadow AI, accurate HITL override rates, and increased <strong>voluntary reporting</strong> of near-misses (an early sign of healthy safety culture).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXAM READINESS SIMULATOR (ALL 20 PRACTICE QUESTIONS) -->
+    <section id="sec-exam" class="section-block reveal-item">
+      <div class="section-head">
+        <span class="label-kicker">Interactive Exam Simulator · All 20 Source Practice Questions</span>
+        <h2>Test Your Board-Advisor Judgment</h2>
+        <p class="section-subtitle">
+          Select an answer for any scenario below to verify your rationale immediately. Your progress is preserved automatically across sessions.
+        </p>
+      </div>
+
+      <div class="leaf-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div class="figure-grid" style="flex: 1 1 420px;">
+            <div class="figure-card">
+              <div class="figure-label">Answered</div>
+              <div class="figure-value" id="quiz-answered-stat">0 / 20</div>
+              <div class="figure-delta" id="quiz-status-msg">Start any question below</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">Accuracy</div>
+              <div class="figure-value" id="quiz-score-stat">0%</div>
+              <div class="figure-delta positive" id="quiz-correct-count">0 correct</div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: end;">
+            <div class="field-group">
+              <label class="field-label" for="quiz-filter">Filter Questions</label>
+              <select id="quiz-filter" onchange="setQuizFilter(this.value)">
+                <option value="all">All 20 Questions</option>
+                <option value="unanswered">Unanswered Only</option>
+                <option value="wrong">Incorrect Only</option>
+              </select>
+            </div>
+            <button type="button" class="btn-secondary" id="btn-reset-quiz" onclick="resetQuizAnswers(this)">Reset Progress</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-list" style="display: grid; gap: var(--space-md);">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section id="sec-glossary" class="section-block reveal-item">
+      <div class="section-head">
+        <span class="label-kicker">Reference Schedule · Domain 2 Glossary</span>
+        <h2>Essential Terminology Index</h2>
+      </div>
+      <div class="leaf-panel">
+        <div class="field-group" style="max-width: 420px; margin-bottom: var(--space-md);">
+          <label class="field-label" for="glossary-search">Filter 32 Key Terms</label>
+          <input type="text" id="glossary-search" placeholder="Search e.g. AI-BOM, FRIA, TEE, Omnibus…" oninput="filterGlossary(this.value)">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 28%;">Term</th>
+                <th>Definition</th>
+              </tr>
+            </thead>
+            <tbody id="glossary-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="charter-footer">
+        <strong>Sources &amp; Standards Referenced:</strong> ISC2 AI Security Certification Domain 2 Study Material (AI Governance, Ethics, Risk, and Compliance); EU AI Act (Regulation (EU) 2024/1689) as amended by the AI Omnibus (Regulation (EU) 2026/1744); GDPR (Regulation (EU) 2016/679) &amp; EDPB Opinion 28/2024; US NIST AI RMF 1.0 &amp; NIST AI 600-1; ISO/IEC 42001:2023, 23894:2023, 42005, and 42006; CycloneDX ML-BOM &amp; SPDX 3.0; C2PA Content Credentials; IIA Three Lines Model; MITRE ATLAS &amp; OWASP Top 10 for LLM Applications.
+      </footer>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA (All strings in backtick template literals)
+    // =========================================================================
+    const EU_TIERS = {
+      unacceptable: {
+        badge: `PROHIBITED · MAX FINE €35M OR 7% GLOBAL TURNOVER`,
+        badgeClass: `bad`,
+        title: `Unacceptable Risk (Banned Since 2 Feb 2025)`,
+        summary: `Practices posing a clear threat to fundamental rights are banned outright.`,
+        items: [
+          `Social scoring and manipulative/deceptive techniques causing significant harm`,
+          `Exploiting vulnerabilities of age, disability, or socio-economic situation`,
+          `Untargeted scraping of facial images to build facial recognition databases`,
+          `Emotion recognition in workplaces and schools (narrow exceptions) & biometric categorization inferring sensitive traits`,
+          `Predicting criminality solely via profiling; real-time remote biometric ID in public spaces (narrow law enforcement exceptions)`,
+          `Added by AI Omnibus (applies 2 Dec 2026): non-consensual sexually explicit/intimate content ("nudification") or CSAM generators`
+        ]
+      },
+      high: {
+        badge: `HIGH RISK · MAX FINE €15M OR 3% GLOBAL TURNOVER`,
+        badgeClass: `warn`,
+        title: `High-Risk Systems (Annex I Safety Components & Annex III Use Cases)`,
+        summary: `Systems significantly affecting health, safety, or fundamental rights. Annex III covers biometrics, critical infrastructure, education, employment/CV screening, essential services (credit scoring, triage), law enforcement, migration/asylum, and justice.`,
+        items: [
+          `Provider duties: risk management system, data governance, Annex IV technical documentation (kept 10 yrs), automatic logging, transparency/instructions, human oversight, accuracy/robustness/cybersecurity, QMS, conformity assessment, EU database registration, post-market monitoring, serious incident reporting`,
+          `Deployer duties: use per instructions, meaningful human oversight, monitoring, log retention (≥ 6 months), and Fundamental Rights Impact Assessment (FRIA) for public bodies, public-service providers, credit scoring, and health/life insurance pricing`
+        ]
+      },
+      limited: {
+        badge: `TRANSPARENCY OBLIGATIONS (ART. 50) · APPLIES 2 AUG 2026`,
+        badgeClass: `good`,
+        title: `Limited Risk (Transparency & Disclosure Duties)`,
+        summary: `Users must know when they interact with AI or encounter synthetic content.`,
+        items: [
+          `Chatbots: inform users they are interacting with an AI system unless obvious from context`,
+          `Synthetic audio, image, video, or text providers: mark outputs in a machine-readable, detectable format`,
+          `Deployers of deepfakes: disclose artificial generation or manipulation (lighter rules for artistic/satirical works)`,
+          `Deployers of emotion recognition or biometric categorization: inform exposed individuals`
+        ]
+      },
+      minimal: {
+        badge: `NO NEW STATUTORY OBLIGATIONS`,
+        badgeClass: `good`,
+        title: `Minimal Risk (Everything Else)`,
+        summary: `Everyday utility AI such as spam filters, video-game AI, and inventory forecasting.`,
+        items: [
+          `No mandatory EU AI Act obligations; voluntary codes of conduct are encouraged`,
+          `Existing laws (GDPR, product safety, consumer protection, copyright) still apply`
+        ]
+      },
+      gpai: {
+        badge: `FOUNDATION MODELS · APPLIES 2 AUG 2025`,
+        badgeClass: `warn`,
+        title: `General-Purpose AI (GPAI) & Systemic Risk (> 10²⁵ FLOPs)`,
+        summary: `Sits outside the four-tier pyramid with dedicated provider obligations (GPAI Code of Practice published 2025).`,
+        items: [
+          `All GPAI providers: technical documentation, downstream integrator info, EU copyright compliance policy (honoring TDM opt-outs), and a sufficiently detailed public summary of training content`,
+          `Systemic risk GPAI (cumulative training compute > 10^25 FLOPs or Commission-designated): adversarial red-team evaluations, systemic risk mitigation, serious incident reporting, and adequate cybersecurity`
+        ]
+      }
+    };
+
+    const EU_TIMELINE_OMNIBUS = [
+      { date: `1 Aug 2024`, desc: `Entry into force of Regulation (EU) 2024/1689` },
+      { date: `2 Feb 2025`, desc: `Prohibited practices banned; AI literacy obligation (Art. 4) applies` },
+      { date: `2 Aug 2025`, desc: `GPAI model obligations, governance structures (AI Office), penalties regime` },
+      { date: `27 Jul 2026`, desc: `AI Omnibus (Reg. (EU) 2026/1744) enters into force; SMC simplifications` },
+      { date: `2 Aug 2026`, desc: `Most remaining provisions, including transparency obligations (Art. 50)` },
+      { date: `2 Dec 2026`, desc: `New prohibition: non-consensual intimate/nudification & CSAM AI` },
+      { date: `2 Aug 2027`, desc: `Deadline for GPAI models placed on market before Aug 2025` },
+      { date: `2 Dec 2027`, desc: `Annex III high-risk obligations (employment, credit, biometrics, etc.)` },
+      { date: `2 Aug 2028`, desc: `Annex I high-risk safety components (medical devices, machinery, toys)` }
+    ];
+
+    const EU_TIMELINE_ORIGINAL = [
+      { date: `1 Aug 2024`, desc: `Entry into force of Regulation (EU) 2024/1689` },
+      { date: `2 Feb 2025`, desc: `Prohibited practices banned; AI literacy obligation (Art. 4) applies` },
+      { date: `2 Aug 2025`, desc: `GPAI model obligations, governance structures, penalties regime` },
+      { date: `2 Aug 2026`, desc: `Original date: Annex III high-risk obligations + Art. 50 transparency` },
+      { date: `2 Aug 2027`, desc: `Original date: Annex I product safety components + pre-Aug 2025 GPAI deadline` }
+    ];
+
+    const BIAS_SOURCES = {
+      historical: { title: `Historical Bias`, body: `Training data encodes past societal inequities. Example: historical hiring favored men, so the model learns and reproduces that preference.` },
+      representation: { title: `Representation / Sampling Bias`, body: `Subgroups are under-represented in training corpora. Example: facial recognition trained predominantly on lighter-skinned faces.` },
+      measurement: { title: `Measurement Bias`, body: `Chosen features or labels measure differently across groups. Example: using “arrests” as a proxy for “crime.”` },
+      label: { title: `Label / Annotation Bias`, body: `Human annotators inject prejudices into ground truth. Example: toxicity classifiers over-flagging specific dialects.` },
+      proxy: { title: `Proxy Discrimination`, body: `Neutral-looking features correlate with protected traits. Example: ZIP code acting as a stand-in for race or ethnicity (disparate impact).` },
+      aggregation: { title: `Aggregation Bias`, body: `A single model is applied to distinct populations with different distributions. Example: clinical models ignoring physiological differences.` },
+      evaluation: { title: `Evaluation Bias`, body: `Benchmarks fail to reflect the real deployment population. Example: validated in one region, deployed globally.` },
+      automation: { title: `Deployment / Automation Bias`, body: `Humans over-trust automated scores or deploy systems out of context. Example: staff rubber-stamping AI risk scores.` },
+      feedback: { title: `Feedback Loop Bias`, body: `Model outputs alter future training data. Example: predictive policing concentrates patrols in one area, generating more arrests that reinforce the prediction.` }
+    };
+
+    const RISK_TIERS = {
+      t0: {
+        badge: `TIER 0 · PROHIBITED`,
+        badgeClass: `bad`,
+        title: `Not Permitted Under Law or Policy`,
+        examples: `Social scoring of employees, workplace emotion recognition, or non-consensual intimate image tools.`,
+        controls: `Immediate rejection at intake; risk treatment is Avoid.`
+      },
+      t1: {
+        badge: `TIER 1 · HIGH / CRITICAL`,
+        badgeClass: `warn`,
+        title: `High Impact on Rights, Safety, Finances, or Autonomous Action`,
+        examples: `Credit decisioning, CV screening, clinical decision support, autonomous agents with payment authority.`,
+        controls: `Full DPIA / FRIA / Impact Assessment, AI Governance Committee approval, independent model validation, bias audit, pre-deployment red teaming, HITL oversight, enhanced logging (≥ 6 mos), frequent reassessment, executive sign-off.`
+      },
+      t2: {
+        badge: `TIER 2 · MEDIUM`,
+        badgeClass: `good`,
+        title: `Moderate Impact; Customer-Facing or Moderate Sensitivity`,
+        examples: `Customer service RAG chatbot on product docs, internal HR policy assistant.`,
+        controls: `Standard risk assessment, security review, input/output guardrails, Art. 50 AI transparency notice, drift monitoring, periodic review.`
+      },
+      t3: {
+        badge: `TIER 3 · LOW (FAST PATH)`,
+        badgeClass: `good`,
+        title: `Internal Productivity; No Sensitive Data; Easily Reversible`,
+        examples: `Drafting marketing copy with an enterprise-approved tool, code autocomplete with developer review.`,
+        controls: `Central inventory registration, AUP compliance, lightweight self-assessment checklist—prevents shadow AI caused by slow bottlenecks.`
+      }
+    };
+
+    const CONTAMINATION_MATRIX = {
+      phi: {
+        weights: { status: `bad`, tag: `SEVERE REGULATORY CONTAMINATION (HIPAA)`, text: `PHI baked into fine-tuned model weights brings the entire model artifact into HIPAA scope. Because surgical removal from weights is infeasible, remediation often requires deleting and retraining from a clean dataset—and requires a Business Associate Agreement (BAA) before any PHI touches a third-party service.` },
+        rag: { status: `warn`, tag: `HIPAA SCOPE EXTENSION (CONTROLLABLE VIA INDEX DELETION)`, text: `Ingesting PHI into a shared RAG vector store extends HIPAA scope to the vector index and retrieval pipeline. Embeddings are NOT anonymous and can often be inverted. However, unlike weights, individual records can be deleted from a RAG index.` },
+        public_llm: { status: `bad`, tag: `UNLAWFUL DISCLOSURE RISK (NO BAA)`, text: `Entering PHI into a public GenAI tool without a signed BAA and zero-data-retention terms creates an immediate HIPAA breach risk. Preventive control: data classification + DLP gating before prompts leave the perimeter.` },
+        logs: { status: `warn`, tag: `HIDDEN HIPAA SCOPE IN TELEMETRY`, text: `Prompt and completion logs containing PHI bring the logging/SIEM platform into HIPAA scope. Mask, tokenize, or exclude sensitive fields at ingestion.` }
+      },
+      pci: {
+        weights: { status: `bad`, tag: `PCI DSS SCOPE CONTAMINATION`, text: `Training or fine-tuning on cardholder data pulls the model pipeline and artifact into PCI DSS scope. Gate training pipelines with DLP scanning before ingestion.` },
+        rag: { status: `warn`, tag: `VECTOR STORE IN PCI SCOPE`, text: `Storing cardholder data in a RAG index puts the vector database in PCI scope because embeddings can reconstruct source text. Segregate regulated repositories.` },
+        public_llm: { status: `bad`, tag: `SEVERE PCI NON-COMPLIANCE`, text: `Pasting cardholder data into unapproved GenAI tools violates PCI DSS controls and exposes sensitive authentication/account data.` },
+        logs: { status: `bad`, tag: `LOGGING PLATFORM PULLED INTO PCI SCOPE`, text: `Cardholder data captured in prompt logs forces the entire logging infrastructure into PCI DSS compliance scope. Redact PANs before logging.` }
+      },
+      eu_pii: {
+        weights: { status: `bad`, tag: `GDPR ART. 17 ERASURE CRISIS`, text: `Per EDPB Opinion 28/2024, trained models are not automatically anonymous. Memorized personal data triggers GDPR obligations—and honoring a Right to Erasure (Art. 17) request on weights requires scheduled retraining, SISA sharding, or regulator-ordered algorithmic disgorgement.` },
+        rag: { status: `good`, tag: `PREFERRED ARCHITECTURE FOR VOLATILE PERSONAL DATA`, text: `Keeping personal data in the RAG layer rather than fine-tuning weights makes GDPR Art. 17 erasure manageable—records and embeddings can be purged directly, provided lineage tracking maps sources to indexes.` },
+        public_llm: { status: `bad`, tag: `UNLAWFUL PROCESSING & CROSS-BORDER EXPOSURE`, text: `Using public consumer AI for EU personal data lacks a GDPR Art. 28 DPA, valid cross-border transfer mechanism (SCCs), and purpose limitation.` },
+        logs: { status: `warn`, tag: `STORAGE LIMITATION & DATA SUBJECT ACCESS`, text: `Prompt logs with EU PII are subject to GDPR access, erasure, and storage limitation rules. Enforce strict retention schedules and masking.` }
+      },
+      export: {
+        weights: { status: `bad`, tag: `MODEL WEIGHTS BECOME EXPORT-CONTROLLED`, text: `Training or fine-tuning on ITAR/EAR technical data can render the resulting model weights themselves export-controlled—restricting hosting, transfers, and foreign-national access.` },
+        rag: { status: `bad`, tag: `FOREIGN CLOUD / SUPPORT ACCESS = UNLICENSED EXPORT`, text: `Storing controlled technical data in a cloud RAG index hosted abroad or accessible by foreign-national vendor engineers can constitute an unlicensed export.` },
+        public_llm: { status: `bad`, tag: `CRITICAL EXPORT VIOLATION RISK`, text: `Sending ITAR/EAR technical data to a public or foreign-hosted AI service is an immediate export-control hazard.` },
+        logs: { status: `bad`, tag: `CONTROLLED TELEMETRY SPILLAGE`, text: `Controlled technical prompts saved in global vendor support logs create unauthorized export exposure. Use sovereign/isolated tenants with residency controls.` }
+      },
+      ip: {
+        weights: { status: `warn`, tag: `IP TAINT & ALGORITHMIC DISGORGEMENT RISK`, text: `Training on unlicensed works or violating EU TDM opt-outs taints the model’s IP status and risks verbatim memorization or FTC-style algorithmic disgorgement.` },
+        rag: { status: `warn`, tag: `LICENSE & OUTPUT ATTRIBUTION OBLIGATIONS`, text: `RAG outputs reproducing licensed text or copyleft (GPL) code require license tracking, output filters, and clear human review.` },
+        public_llm: { status: `warn`, tag: `TRADE SECRET & PRIVILEGE WAIVER`, text: `Entering proprietary code or privileged legal advice into consumer AI tools without confidentiality terms can waive attorney-client privilege and forfeit trade-secret protection.` },
+        logs: { status: `good`, tag: `PROVENANCE & AUDIT TRAIL`, text: `Maintain documented provenance, TDM opt-out logs, and license records; keep vendor logs under zero-retention or strict enterprise confidentiality.` }
+      }
+    };
+
+    const RESP_ROWS = [
+      { layer: `Physical data center, hardware & GPUs`, onprem: `Customer`, iaas: `Provider`, paas: `Provider`, saas: `Provider` },
+      { layer: `Base model training & safety`, onprem: `Customer`, iaas: `Customer`, paas: `Provider`, saas: `Provider` },
+      { layer: `Model hosting & inference platform`, onprem: `Customer`, iaas: `Customer`, paas: `Provider`, saas: `Provider` },
+      { layer: `Fine-tuning, RAG data & grounding sources`, onprem: `Customer`, iaas: `Customer`, paas: `Customer`, saas: `Shared (Customer data)` },
+      { layer: `Guardrails & content filter configuration`, onprem: `Customer`, iaas: `Customer`, paas: `Shared`, saas: `Shared` },
+      { layer: `IAM, permissions & document access hygiene`, onprem: `Customer`, iaas: `Customer`, paas: `Customer`, saas: `Customer (Config)` },
+      { layer: `Data classification & what users input`, onprem: `Customer`, iaas: `Customer`, paas: `Customer`, saas: `Customer` },
+      { layer: `Usage policy, training & accountability`, onprem: `Customer`, iaas: `Customer`, paas: `Customer`, saas: `Customer` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        q: `A multinational company discovers that dozens of business units are using various GenAI tools, but no one knows which tools, for what purposes, or with which data. The CISO has been asked to start an AI governance program. What should be done FIRST?`,
+        opts: [
+          `Block all GenAI domains at the web proxy`,
+          `Conduct a full EU AI Act conformity assessment for each tool`,
+          `Discover and build a centralized inventory of AI use cases and tools`,
+          `Purchase an enterprise LLM license for all staff`
+        ],
+        ans: 2,
+        exp: `You cannot govern or assess what you don’t know about. Discovery and a centralized inventory come first. Blocking everything prematurely drives usage underground.`
+      },
+      {
+        id: 2,
+        q: `A bank wants independent, third-party evidence it can show customers that it operates a structured AI governance program. Which option BEST meets this need?`,
+        opts: [
+          `Adopt the NIST AI RMF`,
+          `Obtain ISO/IEC 42001 certification`,
+          `Publish responsible AI principles on its website`,
+          `Complete a GDPR DPIA`
+        ],
+        ans: 1,
+        exp: `ISO/IEC 42001 is the certifiable AI Management System (AIMS) standard that provides independent third-party attestation. The NIST AI RMF is voluntary with no certification.`
+      },
+      {
+        id: 3,
+        q: `Under the EU AI Act, an AI system used to screen job applicants' CVs would MOST likely be classified as:`,
+        opts: [
+          `High risk`,
+          `Prohibited`,
+          `Limited risk with transparency obligations only`,
+          `Minimal risk`
+        ],
+        ans: 0,
+        exp: `Employment and worker management—including recruitment and CV screening—is an explicit Annex III high-risk area under the EU AI Act.`
+      },
+      {
+        id: 4,
+        q: `A data science team removes race and gender columns from a lending dataset and declares the model fair. What is the PRIMARY concern with this approach?`,
+        opts: [
+          `It violates data minimization`,
+          `It reduces model accuracy below acceptable levels`,
+          `Proxy variables may still encode protected attributes, so outcomes can remain discriminatory`,
+          `It prevents the model from being explainable`
+        ],
+        ans: 2,
+        exp: `“Fairness through unawareness” fails because correlated proxies (such as ZIP code) can reproduce disparate impact. Outcomes must be tested across groups.`
+      },
+      {
+        id: 5,
+        q: `Which NIST AI RMF function is cross-cutting and focuses on establishing culture, policies, and accountability structures?`,
+        opts: [
+          `GOVERN`,
+          `MEASURE`,
+          `MANAGE`,
+          `MAP`
+        ],
+        ans: 0,
+        exp: `GOVERN is cross-cutting and informs MAP, MEASURE, and MANAGE by establishing policies, risk tolerance, culture, and accountability.`
+      },
+      {
+        id: 6,
+        q: `A company's hosted LLM provider announces it has replaced the underlying model with a new version. The company uses the model in a customer-facing claims-triage application. What is the BEST next step?`,
+        opts: [
+          `Trigger a reassessment of the use case, including re-testing for safety, accuracy, and bias, before relying on the new version`,
+          `Continue operations, since the provider is responsible for the model`,
+          `Terminate the contract with the provider`,
+          `Wait for the next annual risk review`
+        ],
+        ans: 0,
+        exp: `A model update is an event-driven reassessment trigger. AI behavior can change significantly without local code changes, and the deployer remains accountable.`
+      },
+      {
+        id: 7,
+        q: `An organization uses a SaaS AI assistant integrated with its document repository. After rollout, junior employees can retrieve executive compensation documents through the assistant. Under the shared responsibility model, what is the MOST likely root cause?`,
+        opts: [
+          `Over-permissive access controls on the customer's documents`,
+          `A flaw in the vendor's foundation model`,
+          `Lack of encryption at rest at the provider`,
+          `Prompt injection by an external attacker`
+        ],
+        ans: 0,
+        exp: `Even in SaaS AI, the customer owns data classification and access configuration. AI assistants amplify existing over-permissive repository permissions.`
+      },
+      {
+        id: 8,
+        q: `A hospital plans to use a cloud-based GenAI service to summarize patient records. Which action is MOST important before any PHI is sent to the service?`,
+        opts: [
+          `Enable multi-factor authentication for clinicians`,
+          `Implement watermarking of the summaries`,
+          `Train clinicians in prompt engineering`,
+          `Execute a Business Associate Agreement with the provider and confirm data-use terms`
+        ],
+        ans: 3,
+        exp: `HIPAA requires a signed Business Associate Agreement (BAA) before a vendor handles PHI, alongside confirming data-use terms (e.g., no training on patient data).`
+      },
+      {
+        id: 9,
+        q: `A vendor contract allows the AI provider 30 days to notify the customer of a data breach. The customer processes EU personal data through the service. What is the PRIMARY problem?`,
+        opts: [
+          `30 days is too short for a proper investigation`,
+          `The window exceeds the customer's GDPR 72-hour notification obligation to the supervisory authority`,
+          `Breach notification should be the vendor's responsibility alone`,
+          `GDPR does not apply to AI vendors`
+        ],
+        ans: 1,
+        exp: `Contractual vendor notification windows must be shorter than the customer’s own regulatory deadlines, such as GDPR’s 72-hour supervisory authority breach notification.`
+      },
+      {
+        id: 10,
+        q: `Employees are increasingly using unapproved AI tools because the governance review process takes three months for any AI request. What should the AI governance committee do?`,
+        opts: [
+          `Discipline employees who use unapproved tools`,
+          `Introduce a risk-tiered review process with a fast path for low-risk use cases`,
+          `Remove the review requirement entirely`,
+          `Block all AI tools until the backlog is cleared`
+        ],
+        ans: 1,
+        exp: `Proportional, risk-tiered governance removes friction for low-risk productivity uses while concentrating deep review on high-risk systems—addressing the root cause of shadow AI.`
+      },
+      {
+        id: 11,
+        q: `An AI agent can autonomously execute wire transfers up to $1 million based on email instructions. Which control BEST reduces the risk of irreversible harm?`,
+        opts: [
+          `Monthly review of agent logs`,
+          `Purchasing cyber insurance`,
+          `Training the agent on more financial data`,
+          `Requiring human approval (HITL) for transfers and limiting transaction amounts`
+        ],
+        ans: 3,
+        exp: `For high-impact, irreversible actions, limit autonomy and permissions and require human-in-the-loop approval. Post-hoc logs and insurance do not prevent harm.`
+      },
+      {
+        id: 12,
+        q: `Which statement about risk transfer for AI systems is MOST accurate?`,
+        opts: [
+          `Using a third-party model transfers regulatory accountability to the vendor`,
+          `Risk transfer is not applicable to AI`,
+          `Risk transfer eliminates residual risk`,
+          `Insurance and indemnities can transfer financial impact, but accountability remains with the organization`
+        ],
+        ans: 3,
+        exp: `Transferring risk via insurance or vendor indemnities shifts financial consequences only. Accountability to regulators and affected people cannot be transferred.`
+      },
+      {
+        id: 13,
+        q: `An organization learns that PHI was accidentally included in documents used to fine-tune an internal general-purpose model. What concept BEST describes the resulting situation?`,
+        opts: [
+          `Model drift`,
+          `Data minimization`,
+          `Concept drift`,
+          `Regulatory contamination`
+        ],
+        ans: 3,
+        exp: `Regulated data entering a model extends HIPAA obligations to the model artifact and pipeline—and is extremely difficult to purge from trained weights.`
+      },
+      {
+        id: 14,
+        q: `A company wants to protect proprietary model weights deployed on a third-party cloud from the cloud administrators. Which technology BEST addresses this?`,
+        opts: [
+          `TLS 1.3`,
+          `Full-disk encryption`,
+          `Confidential computing with TEEs and remote attestation`,
+          `Role-based access control in the application`
+        ],
+        ans: 2,
+        exp: `Trusted Execution Environments (TEEs) protect data and model weights in use from privileged infrastructure operators, while remote attestation verifies the enclave before releasing keys.`
+      },
+      {
+        id: 15,
+        q: `Reviewers in a HITL loan process approve 99.8% of AI recommendations, averaging 20 seconds per application. What is the MOST significant governance concern?`,
+        opts: [
+          `Automation bias may mean oversight is not meaningful`,
+          `Reviewers are too slow`,
+          `The model is too accurate`,
+          `The process violates the EU AI Act prohibition on credit scoring`
+        ],
+        ans: 0,
+        exp: `A near-total approval rate combined with very short review time strongly indicates rubber-stamping (automation bias), rendering oversight legally and operationally ineffective.`
+      },
+      {
+        id: 16,
+        q: `Which metric BEST indicates that an AI acceptable-use training program is changing behavior?`,
+        opts: [
+          `98% of employees completed the training`,
+          `Average satisfaction score of 4.5 out of 5`,
+          `A sustained reduction in DLP alerts for sensitive data submitted to unapproved AI services`,
+          `Number of training modules produced`
+        ],
+        ans: 2,
+        exp: `Kirkpatrick Levels 3–4 behavior and outcome metrics prove effectiveness. Completion and satisfaction rates measure activity and reaction only.`
+      },
+      {
+        id: 17,
+        q: `A model developer wants to approve their own model for production because they understand it best. What principle does this violate?`,
+        opts: [
+          `Least privilege`,
+          `Data minimization`,
+          `Separation of duties`,
+          `Defense in depth`
+        ],
+        ans: 2,
+        exp: `Having the builder approve their own model eliminates independent challenge and violates separation of duties. High-risk models require independent validation and sign-off.`
+      },
+      {
+        id: 18,
+        q: `A marketing team plans to publish a realistic AI-generated video of a fictional spokesperson in an EU advertising campaign. Which control MOST directly addresses EU AI Act transparency expectations?`,
+        opts: [
+          `Encrypting the video file`,
+          `Disclosing that the content is AI-generated and applying machine-readable provenance marking`,
+          `Performing a DPIA`,
+          `Registering the system in the EU high-risk database`
+        ],
+        ans: 1,
+        exp: `Under EU AI Act Art. 50, deployers must disclose deepfakes and providers must apply machine-readable marking (such as C2PA provenance and watermarks) to synthetic content.`
+      },
+      {
+        id: 19,
+        q: `When should an AI system impact assessment (or DPIA) for a new high-risk AI use case be performed?`,
+        opts: [
+          `After the first production incident`,
+          `During the annual audit`,
+          `Only when requested by a regulator`,
+          `Before deployment, ideally at the design stage, and revisited on significant change`
+        ],
+        ans: 3,
+        exp: `Impact assessments are proactive. They must be performed prior to processing or deployment—ideally at design—and updated on material changes.`
+      },
+      {
+        id: 20,
+        q: `A project team argues that personal data scraped from public social-media profiles can be used freely to train a model because it is publicly available. What is the BEST response?`,
+        opts: [
+          `Agree, because public data has no privacy protection`,
+          `Explain that public personal data remains personal data requiring a lawful basis, transparency, and respect for rights and terms of service`,
+          `Agree, provided the data is encrypted at rest`,
+          `Require consent from the social-media platform only`
+        ],
+        ans: 1,
+        exp: `Publicly available personal data remains protected under GDPR. Lawful basis, transparency, data-subject rights, copyright, and platform terms of service still apply.`
+      }
+    ];
+
+    const GLOSSARY_TERMS = [
+      { term: `AI Act (EU)`, def: `Regulation (EU) 2024/1689 (amended by AI Omnibus 2026/1744). Risk-based EU law on AI systems and GPAI models.` },
+      { term: `AI-BOM / ML-BOM`, def: `Bill of materials listing models, datasets, software, hardware, and provenance for an AI system (CycloneDX ML-BOM, SPDX 3.0).` },
+      { term: `AI Champion`, def: `Business-unit representative who promotes responsible AI use and acts as liaison to the governance office.` },
+      { term: `AI literacy`, def: `Skills, knowledge, and understanding needed to deploy and use AI responsibly (EU AI Act Art. 4, active 2 Feb 2025).` },
+      { term: `AIMS`, def: `AI Management System under ISO/IEC 42001:2023 (certifiable management system standard).` },
+      { term: `Algorithmic disgorgement`, def: `Regulator-ordered deletion of models or algorithms built on improperly obtained data.` },
+      { term: `Automation bias`, def: `Tendency of humans to over-rely on automated recommendations without critical review.` },
+      { term: `BAA`, def: `Business Associate Agreement, the HIPAA contract required before a vendor handles PHI.` },
+      { term: `Blast radius`, def: `Scope of damage if an AI system fails, misbehaves, or is compromised.` },
+      { term: `C2PA`, def: `Coalition for Content Provenance and Authenticity standard for cryptographically signed content origin manifests.` },
+      { term: `CAIO`, def: `Chief AI Officer, the executive owner of AI strategy, inventory, and governance.` },
+      { term: `Confidential computing`, def: `Protecting data and model weights in use via hardware-based, attested Trusted Execution Environments.` },
+      { term: `Deployer`, def: `Under the EU AI Act, an entity using an AI system under its authority in a professional capacity.` },
+      { term: `DPIA`, def: `Data Protection Impact Assessment required under GDPR Art. 35 before high-risk personal data processing.` },
+      { term: `Explainability`, def: `Ability to describe why a model produced a specific output in human-understandable terms.` },
+      { term: `FRIA`, def: `Fundamental Rights Impact Assessment required under the EU AI Act for specific deployers of high-risk AI.` },
+      { term: `GPAI`, def: `General-Purpose AI model (e.g., foundation models) carrying dedicated EU AI Act transparency and copyright duties.` },
+      { term: `HITL / HOTL`, def: `Human-in-the-Loop (approves each action) vs. Human-on-the-Loop (monitors and can intervene in real time).` },
+      { term: `Legitimate interests`, def: `GDPR Art. 6 lawful basis requiring a documented purpose, necessity, and balancing test (LIA) plus opt-out.` },
+      { term: `Model card`, def: `Standardized documentation of intended use, out-of-scope uses, metrics, training summary, and caveats (Mitchell et al.).` },
+      { term: `NIST AI RMF`, def: `Voluntary framework structured around GOVERN (cross-cutting), MAP, MEASURE, and MANAGE functions.` },
+      { term: `NIST AI 600-1`, def: `Generative AI Profile of the NIST AI RMF detailing 12 GenAI-specific risks.` },
+      { term: `Provider`, def: `Under the EU AI Act, entity developing an AI system and placing it on the market under its own name.` },
+      { term: `Regulatory contamination`, def: `Regulated data entering a dataset, model, or vector store and extending legal scope to the whole artifact.` },
+      { term: `Remote attestation`, def: `Cryptographic verification that a workload runs in a genuine TEE with expected code before releasing keys.` },
+      { term: `Residual risk`, def: `Risk remaining after controls/treatment; must be formally accepted with executive sign-off and review date.` },
+      { term: `SBOM`, def: `Software Bill of Materials listing software libraries and versions (SPDX, CycloneDX).` },
+      { term: `Shadow AI`, def: `Unsanctioned use of AI tools, browser extensions, or APIs outside governance and security oversight.` },
+      { term: `Statement of Applicability (SoA)`, def: `ISO/IEC 42001 document justifying inclusion or exclusion of all 38 Annex A controls.` },
+      { term: `TDM opt-out`, def: `Express rights reservation against text and data mining under EU Copyright Directive Art. 4.` },
+      { term: `TEE`, def: `Trusted Execution Environment, hardware-isolated encrypted memory area (CPU and GPU confidential computing).` },
+      { term: `Three Lines Model`, def: `IIA governance model: 1st line operational owners, 2nd line risk/compliance challenge, 3rd line independent internal audit.` }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let appState = {
+      euTier: `unacceptable`,
+      timelineMode: `omnibus`,
+      riskTier: `t0`,
+      respFilter: `all`,
+      quizFilter: `all`,
+      quizAnswers: {} // { "1": 2, ... }
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    // =========================================================================
+    // 2.1 EU AI ACT TIER & TIMELINE
+    // =========================================================================
+    function renderEuTier(tierKey) {
+      const box = document.getElementById(`eu-tier-detail`);
+      if (!box) return;
+      const data = EU_TIERS[tierKey] || EU_TIERS.unacceptable;
+      const listHtml = data.items.map(function(item) {
+        return `<li>` + item + `</li>`;
+      }).join(``);
+      box.innerHTML =
+        `<div style="margin-bottom: var(--space-xs);"><span class="stamp-tag ` + data.badgeClass + `">` + data.badge + `</span></div>` +
+        `<h4 style="margin-bottom: var(--space-xs);">` + data.title + `</h4>` +
+        `<p style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">` + data.summary + `</p>` +
+        `<ul style="margin: 0; padding-left: var(--space-lg); font-size: 0.9rem; display: grid; gap: var(--space-xs);">` + listHtml + `</ul>`;
+    }
+
+    function selectEuTier(tierKey, btn) {
+      appState.euTier = tierKey;
+      const buttons = document.querySelectorAll(`[data-tier]`);
+      buttons.forEach(function(b) {
+        b.classList.toggle(`is-selected`, b.dataset.tier === tierKey);
+      });
+      if (btn) btn.classList.add(`is-selected`);
+      renderEuTier(tierKey);
+      persistState();
+    }
+
+    function renderTimeline(mode) {
+      const tbody = document.getElementById(`eu-timeline-body`);
+      const btnOmn = document.getElementById(`btn-mode-omnibus`);
+      const btnOrig = document.getElementById(`btn-mode-original`);
+      if (!tbody) return;
+      const rows = mode === `original` ? EU_TIMELINE_ORIGINAL : EU_TIMELINE_OMNIBUS;
+      tbody.innerHTML = rows.map(function(r) {
+        return `<tr><td style="white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums;">` + r.date + `</td><td>` + r.desc + `</td></tr>`;
+      }).join(``);
+      if (btnOmn && btnOrig) {
+        btnOmn.className = mode === `omnibus` ? `btn-primary` : `btn-secondary`;
+        btnOrig.className = mode === `original` ? `btn-primary` : `btn-secondary`;
+      }
+    }
+
+    function setTimelineMode(mode) {
+      appState.timelineMode = mode;
+      renderTimeline(mode);
+      persistState();
+    }
+
+    // =========================================================================
+    // 2.2 FAIRNESS & BIAS LAB
+    // =========================================================================
+    function calcFairness() {
+      const aSelEl = document.getElementById(`fair-a-sel`);
+      const aTotEl = document.getElementById(`fair-a-tot`);
+      const bSelEl = document.getElementById(`fair-b-sel`);
+      const bTotEl = document.getElementById(`fair-b-tot`);
+      if (!aSelEl || !aTotEl || !bSelEl || !bTotEl) return;
+
+      const aTot = Math.max(1, Number(aTotEl.value) || 1);
+      const bTot = Math.max(1, Number(bTotEl.value) || 1);
+      const aSel = Math.min(aTot, Math.max(0, Number(aSelEl.value) || 0));
+      const bSel = Math.min(bTot, Math.max(0, Number(bSelEl.value) || 0));
+
+      const rateA = aSel / aTot;
+      const rateB = bSel / bTot;
+      const maxRate = Math.max(rateA, rateB);
+      const minRate = Math.min(rateA, rateB);
+      const ratio = maxRate > 0 ? minRate / maxRate : 1;
+
+      const ratioEl = document.getElementById(`fair-ratio-val`);
+      const statusEl = document.getElementById(`fair-status-msg`);
+      const ratesEl = document.getElementById(`fair-rates-val`);
+      const barA = document.getElementById(`fair-bar-a`);
+      const barB = document.getElementById(`fair-bar-b`);
+      const barALbl = document.getElementById(`fair-bar-a-lbl`);
+      const barBLbl = document.getElementById(`fair-bar-b-lbl`);
+      const threshEl = document.getElementById(`fair-thresh-mark`);
+
+      const pctA = (rateA * 100).toFixed(1);
+      const pctB = (rateB * 100).toFixed(1);
+
+      if (ratioEl) ratioEl.textContent = ratio.toFixed(2);
+      if (ratesEl) ratesEl.textContent = pctA + `% vs ` + pctB + `%`;
+      if (barA) barA.style.width = Math.min(100, rateA * 100) + `%`;
+      if (barB) {
+        barB.style.width = Math.min(100, rateB * 100) + `%`;
+        barB.className = `meter-fill ` + (ratio < 0.8 ? `bad` : `good`);
+      }
+      if (barALbl) barALbl.textContent = pctA + `%`;
+      if (barBLbl) barBLbl.textContent = pctB + `%`;
+      if (threshEl) threshEl.style.left = Math.min(99, maxRate * 80) + `%`;
+      if (statusEl) {
+        if (ratio < 0.8) {
+          statusEl.textContent = `Below 0.80 — investigate disparate impact`;
+          statusEl.className = `figure-delta negative`;
+        } else {
+          statusEl.textContent = `At or above 0.80 — passes 4/5 heuristic (check subgroups!)`;
+          statusEl.className = `figure-delta positive`;
+        }
+      }
+    }
+
+    function presetFairness(aS, aT, bS, bT) {
+      const aSelEl = document.getElementById(`fair-a-sel`);
+      const aTotEl = document.getElementById(`fair-a-tot`);
+      const bSelEl = document.getElementById(`fair-b-sel`);
+      const bTotEl = document.getElementById(`fair-b-tot`);
+      if (!aSelEl || !aTotEl || !bSelEl || !bTotEl) return;
+      aSelEl.value = aS;
+      aTotEl.value = aT;
+      bSelEl.value = bS;
+      bTotEl.value = bT;
+      calcFairness();
+    }
+
+    function showBiasDetail(key) {
+      const box = document.getElementById(`bias-detail-box`);
+      if (!box) return;
+      const item = BIAS_SOURCES[key] || BIAS_SOURCES.historical;
+      box.innerHTML = `<div class="note-band-title">` + item.title + `</div><p style="font-size: 0.9375rem;">` + item.body + `</p>`;
+    }
+
+    // =========================================================================
+    // 2.3 RISK QUANTIFICATION & TIERING
+    // =========================================================================
+    function formatCurrency(num) {
+      const abs = Math.abs(num);
+      const sign = num < 0 ? `-` : ``;
+      if (abs >= 1000000) return sign + `$` + (abs / 1000000).toFixed(2).replace(/\.00$/, ``) + `M`;
+      if (abs >= 10000) return sign + `$` + Math.round(abs).toLocaleString(`en-US`);
+      return sign + `$` + Math.round(abs).toLocaleString(`en-US`);
+    }
+
+    function calcAle() {
+      const sleEl = document.getElementById(`ale-sle`);
+      const aroBeforeEl = document.getElementById(`ale-aro-before`);
+      const aroAfterEl = document.getElementById(`ale-aro-after`);
+      const costEl = document.getElementById(`ale-ctrl-cost`);
+      if (!sleEl || !aroBeforeEl || !aroAfterEl || !costEl) return;
+
+      const sle = Math.max(0, Number(sleEl.value) || 0);
+      const aroBefore = Math.max(0, Number(aroBeforeEl.value) || 0);
+      const aroAfter = Math.max(0, Number(aroAfterEl.value) || 0);
+      const ctrlCost = Math.max(0, Number(costEl.value) || 0);
+
+      const aleBefore = sle * aroBefore;
+      const aleAfter = sle * aroAfter;
+      const reduction = aleBefore - aleAfter;
+      const netVal = reduction - ctrlCost;
+
+      const baEl = document.getElementById(`ale-before-after`);
+      const redEl = document.getElementById(`ale-reduction`);
+      const netEl = document.getElementById(`ale-net-val`);
+      const verdEl = document.getElementById(`ale-verdict`);
+
+      if (baEl) baEl.textContent = formatCurrency(aleBefore) + ` → ` + formatCurrency(aleAfter);
+      if (redEl) redEl.textContent = `Risk reduced by ` + formatCurrency(reduction) + `/yr`;
+      if (netEl) netEl.textContent = (netVal >= 0 ? `+` : ``) + formatCurrency(netVal) + `/yr`;
+      if (verdEl) {
+        if (netVal > 0) {
+          verdEl.textContent = `Control is cost-justified`;
+          verdEl.className = `figure-delta positive`;
+        } else if (netVal === 0) {
+          verdEl.textContent = `Break-even on cost alone`;
+          verdEl.className = `figure-delta`;
+        } else {
+          verdEl.textContent = `Control costs more than risk reduction`;
+          verdEl.className = `figure-delta negative`;
+        }
+      }
+    }
+
+    function calcErrorRisk() {
+      const volEl = document.getElementById(`err-vol`);
+      const rateEl = document.getElementById(`err-rate`);
+      const costEl = document.getElementById(`err-cost`);
+      if (!volEl || !rateEl || !costEl) return;
+
+      const vol = Math.max(0, Number(volEl.value) || 0);
+      const ratePct = Math.max(0, Number(rateEl.value) || 0);
+      const cost = Math.max(0, Number(costEl.value) || 0);
+
+      const badCount = vol * (ratePct / 100);
+      const monthlyLoss = badCount * cost;
+      const annualLoss = monthlyLoss * 12;
+
+      const cntEl = document.getElementById(`err-count-val`);
+      const lossEl = document.getElementById(`err-loss-val`);
+      const annEl = document.getElementById(`err-annual-val`);
+
+      if (cntEl) cntEl.textContent = Math.round(badCount).toLocaleString(`en-US`);
+      if (lossEl) lossEl.textContent = formatCurrency(monthlyLoss);
+      if (annEl) annEl.textContent = formatCurrency(annualLoss) + ` annualized exposure`;
+    }
+
+    function renderRiskTier(key) {
+      const box = document.getElementById(`risk-tier-detail`);
+      if (!box) return;
+      const t = RISK_TIERS[key] || RISK_TIERS.t0;
+      box.innerHTML =
+        `<div style="margin-bottom: var(--space-xs);"><span class="stamp-tag ` + t.badgeClass + `">` + t.badge + `</span></div>` +
+        `<h4 style="margin-bottom: var(--space-xs);">` + t.title + `</h4>` +
+        `<p style="font-size: 0.9rem; margin-bottom: var(--space-xs);"><strong>Examples:</strong> ` + t.examples + `</p>` +
+        `<p style="font-size: 0.9rem;"><strong>Required Governance:</strong> ` + t.controls + `</p>`;
+    }
+
+    function selectRiskTier(key, btn) {
+      appState.riskTier = key;
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.btn-choice`).forEach(function(b) { b.classList.remove(`is-selected`); });
+        btn.classList.add(`is-selected`);
+      }
+      renderRiskTier(key);
+      persistState();
+    }
+
+    // =========================================================================
+    // 2.4 REGULATORY CONTAMINATION SIMULATOR
+    // =========================================================================
+    function updateContamination() {
+      const dataEl = document.getElementById(`contam-data`);
+      const destEl = document.getElementById(`contam-dest`);
+      const outEl = document.getElementById(`contam-output`);
+      if (!dataEl || !destEl || !outEl) return;
+
+      const dKey = dataEl.value;
+      const dstKey = destEl.value;
+      const entry = (CONTAMINATION_MATRIX[dKey] && CONTAMINATION_MATRIX[dKey][dstKey]) || CONTAMINATION_MATRIX.phi.weights;
+
+      outEl.innerHTML =
+        `<div style="margin-bottom: var(--space-xs);"><span class="stamp-tag ` + entry.status + `">` + entry.tag + `</span></div>` +
+        `<p style="font-size: 0.9375rem;">` + entry.text + `</p>`;
+    }
+
+    // =========================================================================
+    // 2.5 SHARED RESPONSIBILITY MATRIX
+    // =========================================================================
+    function renderRespTable(filter) {
+      const tbody = document.getElementById(`resp-table-body`);
+      if (!tbody) return;
+
+      const cols = [`onprem`, `iaas`, `paas`, `saas`];
+      cols.forEach(function(c) {
+        const th = document.querySelector(`th[data-col="` + c + `"]`);
+        if (th) {
+          th.style.display = (filter === `all` || filter === c) ? `` : `none`;
+        }
+      });
+
+      tbody.innerHTML = RESP_ROWS.map(function(row) {
+        let cells = `<td><strong>` + row.layer + `</strong></td>`;
+        cols.forEach(function(c) {
+          if (filter === `all` || filter === c) {
+            const val = row[c];
+            const isCust = val.indexOf(`Customer`) === 0;
+            const cls = isCust ? `font-weight: 600; color: var(--primary);` : `color: var(--on-surface-variant);`;
+            cells += `<td style="` + cls + `">` + val + `</td>`;
+          }
+        });
+        return `<tr>` + cells + `</tr>`;
+      }).join(``);
+    }
+
+    function selectRespModel(filter, btn) {
+      appState.respFilter = filter;
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.btn-choice`).forEach(function(b) { b.classList.remove(`is-selected`); });
+        btn.classList.add(`is-selected`);
+      }
+      renderRespTable(filter);
+      persistState();
+    }
+
+    // =========================================================================
+    // EXAM SIMULATOR (20 QUESTIONS)
+    // =========================================================================
+    function renderQuiz() {
+      const listEl = document.getElementById(`quiz-list`);
+      const ansStat = document.getElementById(`quiz-answered-stat`);
+      const scoreStat = document.getElementById(`quiz-score-stat`);
+      const correctCountEl = document.getElementById(`quiz-correct-count`);
+      const statusMsgEl = document.getElementById(`quiz-status-msg`);
+      if (!listEl) return;
+
+      const total = QUIZ_QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+
+      QUIZ_QUESTIONS.forEach(function(q) {
+        const picked = appState.quizAnswers[String(q.id)];
+        if (typeof picked === `number`) {
+          answered += 1;
+          if (picked === q.ans) correct += 1;
+        }
+      });
+
+      if (ansStat) ansStat.textContent = answered + ` / ` + total;
+      if (scoreStat) scoreStat.textContent = answered > 0 ? Math.round((correct / answered) * 100) + `%` : `0%`;
+      if (correctCountEl) correctCountEl.textContent = correct + ` correct`;
+      if (statusMsgEl) {
+        if (answered === 0) statusMsgEl.textContent = `Start any question below`;
+        else if (answered === total) statusMsgEl.textContent = `All 20 scenarios completed`;
+        else statusMsgEl.textContent = (total - answered) + ` remaining`;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const filtered = QUIZ_QUESTIONS.filter(function(q) {
+        const picked = appState.quizAnswers[String(q.id)];
+        if (appState.quizFilter === `unanswered`) return typeof picked !== `number`;
+        if (appState.quizFilter === `wrong`) return typeof picked === `number` && picked !== q.ans;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="leaf-panel"><p>No questions match this filter. Switch the filter above to review all 20 scenarios.</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function(q) {
+        const picked = appState.quizAnswers[String(q.id)];
+        const isAnswered = typeof picked === `number`;
+
+        const optsHtml = q.opts.map(function(optText, idx) {
+          let cls = `quiz-opt-btn`;
+          if (isAnswered) {
+            if (idx === q.ans) cls += ` is-correct`;
+            else if (idx === picked && picked !== q.ans) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="` + cls + `" onclick="answerQuestion(` + q.id + `, ` + idx + `)">` +
+            `<span class="quiz-opt-letter">` + letters[idx] + `.</span>` +
+            `<span>` + optText + `</span>` +
+            `</button>`;
+        }).join(``);
+
+        let rationaleHtml = ``;
+        if (isAnswered) {
+          const isRight = picked === q.ans;
+          const badge = isRight
+            ? `<span class="stamp-tag good">CORRECT · ` + letters[q.ans] + `</span>`
+            : `<span class="stamp-tag bad">INCORRECT · ANSWER IS ` + letters[q.ans] + `</span>`;
+          rationaleHtml = `<div class="quiz-rationale"><div style="margin-bottom: var(--space-xs);">` + badge + `</div>` + q.exp + `</div>`;
+        }
+
+        return `<article class="quiz-item" id="quiz-q-` + q.id + `">` +
+          `<div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">` +
+          `<span class="label-kicker">Question ` + q.id + ` of 20</span>` +
+          `</div>` +
+          `<p style="font-weight: 600; margin: 0;">` + q.q + `</p>` +
+          `<div class="quiz-options">` + optsHtml + `</div>` +
+          rationaleHtml +
+          `</article>`;
+      }).join(``);
+    }
+
+    function answerQuestion(qId, optIndex) {
+      appState.quizAnswers[String(qId)] = optIndex;
+      renderQuiz();
+      persistState();
+    }
+
+    function setQuizFilter(val) {
+      appState.quizFilter = val;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuizAnswers(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState.quizAnswers = {};
+      appState.quizFilter = `all`;
+      const filterEl = document.getElementById(`quiz-filter`);
+      if (filterEl) filterEl.value = `all`;
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // GLOSSARY
+    // =========================================================================
+    function filterGlossary(query) {
+      const tbody = document.getElementById(`glossary-body`);
+      if (!tbody) return;
+      const q = (query || ``).trim().toLowerCase();
+      const matches = GLOSSARY_TERMS.filter(function(item) {
+        return !q || item.term.toLowerCase().indexOf(q) !== -1 || item.def.toLowerCase().indexOf(q) !== -1;
+      });
+      if (matches.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="2">No matching terms found. Clear the filter to view all 32 entries.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = matches.map(function(item) {
+        return `<tr><td><strong>` + item.term + `</strong></td><td>` + item.def + `</td></tr>`;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // REVEAL OBSERVER & INIT
+    // =========================================================================
+    function setupRevealObserver() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function(el) { obs.observe(el); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.euTier && EU_TIERS[saved.euTier]) appState.euTier = saved.euTier;
+            if (saved.timelineMode === `original` || saved.timelineMode === `omnibus`) appState.timelineMode = saved.timelineMode;
+            if (saved.riskTier && RISK_TIERS[saved.riskTier]) appState.riskTier = saved.riskTier;
+            if (saved.respFilter) appState.respFilter = saved.respFilter;
+            if (saved.quizFilter) appState.quizFilter = saved.quizFilter;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults if host shim unavailable
+      }
+
+      // Apply restored state to UI
+      document.querySelectorAll(`[data-tier]`).forEach(function(b) {
+        b.classList.toggle(`is-selected`, b.dataset.tier === appState.euTier);
+      });
+      renderEuTier(appState.euTier);
+      renderTimeline(appState.timelineMode);
+
+      calcFairness();
+      showBiasDetail(`historical`);
+      calcAle();
+      calcErrorRisk();
+      renderRiskTier(appState.riskTier);
+      updateContamination();
+      renderRespTable(appState.respFilter);
+
+      const filterEl = document.getElementById(`quiz-filter`);
+      if (filterEl) filterEl.value = appState.quizFilter;
+      renderQuiz();
+      filterGlossary(``);
+      setupRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

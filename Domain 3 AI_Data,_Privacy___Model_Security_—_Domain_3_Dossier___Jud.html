@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>AI Data, Privacy &amp; Model Security — Domain 3 Dossier &amp; Judgment Trainer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e7f2ec;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --error-bg: #fbeae8;
+      --info-bg: #e6eff2;
+      --focus: #1f4e5f;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --focus-ring: 2px solid var(--focus);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.35rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bar & editorial headers */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 68ch;
+    }
+
+    .prose {
+      max-width: 66ch;
+      color: var(--on-surface);
+    }
+    .prose p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Quick navigation index */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-md) 0 var(--space-xs);
+      border-top: var(--card-border);
+      margin-top: var(--space-lg);
+    }
+    .toc-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Cards & grids */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem);
+      line-height: 1.08;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card .note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.45;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .two-col-balanced {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .index-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .index-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .index-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Tags & badges */
+    .tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--warning-bg);
+      color: var(--tertiary);
+      display: inline-block;
+    }
+    .tag-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .tag-info {
+      background: var(--info-bg);
+      color: var(--secondary);
+    }
+
+    /* Section pacing */
+    section.dossier-section {
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Interactive controls & buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: var(--rounded);
+      padding: 0.55rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-choice {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      justify-content: flex-start;
+      padding: 0.65rem 0.9rem;
+      font-weight: 500;
+      line-height: 1.4;
+      width: 100%;
+    }
+    .btn-choice:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-choice.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-choice.is-correct {
+      background: var(--positive-bg);
+      color: var(--on-surface);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .btn-choice.is-wrong {
+      background: var(--error-bg);
+      color: var(--on-surface);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .pill-btn {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .pill-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    table.dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+    }
+    table.dossier-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    table.dossier-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    table.dossier-table tbody tr.is-highlighted {
+      background: var(--warning-bg);
+    }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-label);
+    }
+
+    /* Form controls with always-visible labels */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .select-input, .text-input {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      padding: 0.55rem 2.2rem 0.55rem 0.75rem;
+      min-height: 44px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .text-input {
+      padding-right: 0.75rem;
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Interactive lab panels */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0;
+    }
+
+    /* Lineage flow SVG */
+    .svg-diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .lineage-node {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .lineage-node.is-restricted {
+      fill: var(--warning-bg);
+      stroke: var(--tertiary);
+      stroke-width: 2;
+    }
+    .lineage-node.is-orphaned {
+      fill: var(--error-bg);
+      stroke: var(--error);
+      stroke-width: 2;
+    }
+    .lineage-node.is-purged {
+      fill: var(--positive-bg);
+      stroke: var(--positive);
+      stroke-width: 2;
+    }
+    .lineage-arrow {
+      stroke: var(--on-surface-variant);
+      stroke-width: 1.5;
+      fill: none;
+    }
+    .lineage-arrow.is-alert {
+      stroke: var(--error);
+      stroke-width: 2;
+      stroke-dasharray: 4 3;
+    }
+
+    /* Pipeline stepper */
+    .pipeline-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+    .gate-btn {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.55rem 0.65rem;
+      min-height: 44px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 0.15rem;
+    }
+    .gate-btn:hover {
+      border-color: var(--outline);
+    }
+    .gate-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .gate-btn .gate-code {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      opacity: 0.85;
+    }
+
+    /* Progress bars for quiz mastery */
+    .bar-track {
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill-good { background: var(--data-3); }
+    .bar-fill-warn { background: var(--data-2); }
+
+    /* Quiz cards */
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .explanation-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9375rem;
+    }
+    .explanation-box.is-correct {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .explanation-box.is-wrong {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+    }
+
+    /* Checklist */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--card-border);
+      cursor: pointer;
+    }
+    .checklist-item:last-child { border-bottom: 0; }
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 0.15rem;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Collapsible details */
+    details.dossier-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      list-style-position: outside;
+      padding: var(--space-xs) 0;
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .glossary-card {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .glossary-term {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    /* Subtle reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    @media (max-width: 760px) {
+      .two-col-asymmetric {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .lab-panel, .question-card, .figure-card {
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING BRIEFING HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BRIEFING · DOMAIN 03</span>
+          <span class="dossier-meta">ISC2 AI Security · Data, Privacy &amp; Model Governance</span>
+        </div>
+        <span class="dossier-meta">19% Exam Weight · 7 Sub-Domains</span>
+      </div>
+
+      <h1 class="title">A Model Is Its Training Data, Compressed</h1>
+      <p class="standfirst">Why data governance, privacy engineering, cryptography, and model security share one domain—and how to make the right judgment call from ingestion to decommissioning.</p>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="label">Exam Share</span>
+          <div class="value">19%</div>
+          <div class="note">Tied with Domain 5 as the heaviest domain (~30 of 160 questions).</div>
+        </div>
+        <div class="figure-card">
+          <span class="label">Core Premise</span>
+          <div class="value">Data = IP</div>
+          <div class="note">Weights compress training corpora plus proprietary recipes; losing either exposes both.</div>
+        </div>
+        <div class="figure-card">
+          <span class="label">Judgment Frame</span>
+          <div class="value">4 Rules</div>
+          <div class="note">Manager before tool; owner stays accountable; prevent before detect; match control to threat.</div>
+        </div>
+        <div class="figure-card">
+          <span class="label">Scenario Bank</span>
+          <div class="value" id="hero-score-value">0 / 20</div>
+          <div class="note" id="hero-score-note">Complete the 20 judgment cases below; progress saves automatically.</div>
+        </div>
+      </div>
+
+      <nav aria-label="Section index" class="toc-strip">
+        <a class="toc-link" href="#sec-3-1"><span>01</span> Governance &amp; Lineage</a>
+        <a class="toc-link" href="#sec-3-2"><span>02</span> Privacy &amp; DP</a>
+        <a class="toc-link" href="#sec-3-3"><span>03</span> Poisoning &amp; Collapse</a>
+        <a class="toc-link" href="#sec-3-4"><span>04</span> DSPM, Keys &amp; Sanitization</a>
+        <a class="toc-link" href="#sec-3-5"><span>05</span> Model Lifecycle</a>
+        <a class="toc-link" href="#sec-3-6"><span>06</span> Model CIA &amp; Supply Chain</a>
+        <a class="toc-link" href="#sec-exam"><span>07</span> 20-Case Judgment Trainer</a>
+      </nav>
+    </header>
+
+    <!-- EXAM JUDGMENT HABITS -->
+    <section class="aside-box reveal" aria-labelledby="habits-heading">
+      <h2 id="habits-heading" class="subhead">How Domain 3 Tests Judgment, Not Trivia</h2>
+      <ol class="index-list">
+        <li class="index-item">
+          <span class="index-num">01</span>
+          <div><strong>Think like a manager before a technician.</strong> Classifying data, assigning an owner, or completing a Data Protection Impact Assessment (DPIA) comes <em>before</em> picking an encryption key or DLP tool.</div>
+        </li>
+        <li class="index-item">
+          <span class="index-num">02</span>
+          <div><strong>Accountability cannot be outsourced.</strong> Execution can be delegated to a Data Custodian or cloud Data Processor, but legal and risk accountability always stays with the Data Owner or Controller.</div>
+        </li>
+        <li class="index-item">
+          <span class="index-num">03</span>
+          <div><strong>Prevention beats detection, and detection beats response</strong>—unless the scenario states the compromise or unauthorized transfer has already occurred.</div>
+        </li>
+        <li class="index-item">
+          <span class="index-num">04</span>
+          <div><strong>Look for the AI-specific wrinkle.</strong> Encryption at rest does not stop prompt leakage. A dataset hash proves data was not altered <em>after</em> hashing—never whether it was poisoned <em>before</em>. Deleting a CRM row never removes it from model weights.</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- SECTION 3.1 -->
+    <section id="sec-3-1" class="dossier-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · SUB-DOMAIN 3.1</span>
+          <span class="dossier-meta">Governance, Ownership, Sovereignty &amp; Lineage</span>
+        </div>
+        <span class="dossier-meta">High-Water Mark Rule</span>
+      </div>
+
+      <h2 class="section-title">Accountability Stays With the Owner—Even When Weights Cross Borders</h2>
+
+      <div class="two-col-asymmetric">
+        <div class="prose">
+          <p>Traditional governance tracks structured database tables. AI governance must track massive unstructured corpora, transformation chains (tokenization, deduplication, synthetic augmentation), and derived artifacts—embeddings, vector indexes, LoRA adapters, and model weights—that preserve information from their sources.</p>
+          <p>Two principles govern every downstream artifact. First, the <strong>high-water mark principle</strong>: derived artifacts inherit the classification and residency sensitivity of the most sensitive source data they touch, unless effective, verified de-identification has been demonstrated. Second, <strong>AI deletion propagation</strong>: deleting a customer record from a source database leaves snapshots, feature stores, vector embeddings, prompt logs, and memorized weights untouched unless lineage maps every dependency.</p>
+          <p>Cross-border rules compound this. Training clusters often run in different regions from storage lakes, hosted inference endpoints route globally unless region-pinned, and regulators treat memorized personal data inside weights conservatively as personal data under GDPR Chapter V (requiring adequacy decisions such as the 2023 EU–U.S. Data Privacy Framework, Standard Contractual Clauses backed by a Transfer Impact Assessment after <em>Schrems II</em>, or Binding Corporate Rules).</p>
+        </div>
+
+        <!-- Interactive 1A: Role & Accountability Resolver -->
+        <div class="lab-panel" id="role-resolver-panel">
+          <div class="lab-header">
+            <h3 class="lab-title">Accountability Resolver</h3>
+            <span class="tag tag-info">Who Decides vs. Who Builds</span>
+          </div>
+          <p class="note" style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">Select a governance decision to inspect the exact accountable or responsible role and common exam distractors.</p>
+          <div class="pill-group" id="role-scenarios"></div>
+          <div id="role-output" class="aside-box" style="border-radius:var(--rounded);"></div>
+        </div>
+      </div>
+
+      <!-- Interactive 1B: Lineage & Deletion Propagation Diagram -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h3 class="lab-title">Lineage Blast Radius &amp; High-Water Mark Simulator</h3>
+            <span style="font-size:0.875rem; color:var(--on-surface-variant);">Test how source classification and deletion requests behave across an AI pipeline.</span>
+          </div>
+          <div class="pill-group">
+            <button type="button" class="pill-btn is-active" id="lineage-btn-normal" onclick="setLineageMode('normal')">1. Restricted Source Ingested</button>
+            <button type="button" class="pill-btn" id="lineage-btn-crm" onclick="setLineageMode('crm_only')">2. Delete Source Row Only</button>
+            <button type="button" class="pill-btn" id="lineage-btn-full" onclick="setLineageMode('full_lineage')">3. Lineage-Propagated Erasure</button>
+          </div>
+        </div>
+
+        <svg class="svg-diagram" viewBox="0 0 920 190" role="img" aria-label="AI Data Lineage Diagram from Source to Model Weights and Logs">
+          <defs>
+            <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <!-- Connectors -->
+          <path id="edge-1" class="lineage-arrow" d="M 160 85 L 205 85" marker-end="url(#arrow-head)"></path>
+          <path id="edge-2" class="lineage-arrow" d="M 355 85 L 400 85" marker-end="url(#arrow-head)"></path>
+          <path id="edge-3" class="lineage-arrow" d="M 550 65 L 605 50" marker-end="url(#arrow-head)"></path>
+          <path id="edge-4" class="lineage-arrow" d="M 550 105 L 605 125" marker-end="url(#arrow-head)"></path>
+          <path id="edge-5" class="lineage-arrow" d="M 755 50 L 790 85" marker-end="url(#arrow-head)"></path>
+          <path id="edge-6" class="lineage-arrow" d="M 755 125 L 790 95" marker-end="url(#arrow-head)"></path>
+
+          <!-- Node 1: Source CRM -->
+          <rect id="node-1" class="lineage-node is-restricted" x="10" y="45" width="150" height="80" rx="6"></rect>
+          <text x="85" y="72" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="currentColor">01 SOURCE DB</text>
+          <text id="node-1-sub" x="85" y="92" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="currentColor">Restricted PII</text>
+          <text id="node-1-tag" x="85" y="112" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="currentColor">EU Residency</text>
+
+          <!-- Node 2: Snapshot -->
+          <rect id="node-2" class="lineage-node is-restricted" x="205" y="45" width="150" height="80" rx="6"></rect>
+          <text x="280" y="72" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="currentColor">02 SNAPSHOT</text>
+          <text id="node-2-sub" x="280" y="92" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="currentColor">Inherits Restricted</text>
+          <text id="node-2-tag" x="280" y="112" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="currentColor">DVC / WORM Hash</text>
+
+          <!-- Node 3: Feature & Transform -->
+          <rect id="node-3" class="lineage-node is-restricted" x="400" y="45" width="150" height="80" rx="6"></rect>
+          <text x="475" y="72" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="currentColor">03 FEATURES</text>
+          <text id="node-3-sub" x="475" y="92" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="currentColor">Tag Propagated</text>
+          <text id="node-3-tag" x="475" y="112" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="currentColor">OpenLineage Graph</text>
+
+          <!-- Node 4A: Vector Store -->
+          <rect id="node-4a" class="lineage-node is-restricted" x="605" y="12" width="150" height="72" rx="6"></rect>
+          <text x="680" y="36" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="currentColor">04A VECTOR DB</text>
+          <text id="node-4a-sub" x="680" y="55" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="currentColor">Invertible Embeddings</text>
+          <text id="node-4a-tag" x="680" y="73" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="currentColor">ACL Metadata</text>
+
+          <!-- Node 4B: Model Weights -->
+          <rect id="node-4b" class="lineage-node is-restricted" x="605" y="96" width="150" height="72" rx="6"></rect>
+          <text x="680" y="120" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="currentColor">04B WEIGHTS</text>
+          <text id="node-4b-sub" x="680" y="139" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="currentColor">Memorized Signal</text>
+          <text id="node-4b-tag" x="680" y="157" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="currentColor">Retrain / Unlearn</text>
+
+          <!-- Node 5: Inference & Logs -->
+          <rect id="node-5" class="lineage-node is-restricted" x="790" y="45" width="120" height="80" rx="6"></rect>
+          <text x="850" y="72" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="currentColor">05 LOGS</text>
+          <text id="node-5-sub" x="850" y="92" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="currentColor">Restricted Output</text>
+          <text id="node-5-tag" x="850" y="112" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="currentColor">Retention Limit</text>
+        </svg>
+
+        <div id="lineage-caption" class="explanation-box"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Governance Dimension</th>
+              <th>Provenance vs. Lineage vs. Chain of Custody</th>
+              <th>Required AI Control</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Provenance (Origin)</strong></td>
+              <td>Answers <em>“Where did this come from and under what license/consent?”</em></td>
+              <td>Datasheets for Datasets, Data &amp; Trust Alliance standards, C2PA credentials, license audit.</td>
+            </tr>
+            <tr>
+              <td><strong>Lineage (Journey)</strong></td>
+              <td>Answers <em>“What transformations ran and which models depend on it?”</em></td>
+              <td>OpenLineage metadata graphs, DVC/lakeFS immutable hashes, synthetic-origin tagging.</td>
+            </tr>
+            <tr>
+              <td><strong>Chain of Custody</strong></td>
+              <td>Answers <em>“Who possessed or modified the artifact at each handoff?”</em></td>
+              <td>Cryptographic hashes + digital signatures + WORM/Rekor logs + two-person production approvals.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3.2 -->
+    <section id="sec-3-2" class="dossier-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · SUB-DOMAIN 3.2</span>
+          <span class="dossier-meta">Privacy by Design, PETs &amp; Global Compliance</span>
+        </div>
+        <span class="dossier-meta">GDPR · HIPAA · PCI DSS · BIPA</span>
+      </div>
+
+      <h2 class="section-title">Tokenization Is Still Personal Data; Differential Privacy Bounds What Weights Reveal</h2>
+
+      <div class="prose">
+        <p>Privacy by Design (Ann Cavoukian; codified in GDPR Article 25 as <em>data protection by design and by default</em>) requires embedding controls during architecture—never bolting them on after deployment. Keep the distinction sharp: <strong>purpose limitation</strong> restricts <em>why</em> data is processed (preventing support transcripts from being repurposed into marketing models without compatibility checks), whereas <strong>data minimization</strong> restricts <em>how much</em> is collected or placed in a context window.</p>
+        <p>When supporting GDPR Article 17 (Right to Erasure) in LLM applications, architecture dictates feasibility. Removing a user’s data from fine-tuned model weights demands expensive retraining or verified machine unlearning (such as <strong>SISA</strong>—Sharded, Isolated, Sliced, Aggregated training), whereas <strong>RAG architectures</strong> allow clean deletion directly from the vector store.</p>
+      </div>
+
+      <!-- Interactive 2A: Privacy Technique Matcher + Differential Privacy Explorer -->
+      <div class="two-col-balanced">
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="lab-title">De-Identification &amp; PET Selector</h3>
+            <span class="tag tag-info">Scenario Fit</span>
+          </div>
+          <div class="field-group">
+            <label for="pet-goal-select" class="field-label">Select Privacy Requirement</label>
+            <select id="pet-goal-select" class="select-input" onchange="updatePetSelector(this.value)">
+              <option value="restore">Restore original card/SSN in authorized downstream billing</option>
+              <option value="publish">Publish open dataset outside GDPR scope (irreversible)</option>
+              <option value="dp">Provide mathematical bound against membership inference</option>
+              <option value="dynamic">Show partial masked values to analysts by role at query time</option>
+              <option value="rag">Scrub unstructured emails before RAG vector indexing</option>
+              <option value="tabular">Generalize tabular quasi-identifiers across groups</option>
+            </select>
+          </div>
+          <div id="pet-result" class="aside-box" style="border-radius:var(--rounded);"></div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="lab-title">Differential Privacy (DP-SGD) Epsilon Explorer</h3>
+            <span class="tag" id="dp-strength-badge">Strong Bound</span>
+          </div>
+          <div class="field-group">
+            <label for="dp-epsilon-slider" class="field-label">Privacy Loss Parameter ε (Lower = Stronger Privacy, More Gradient Noise)</label>
+            <div style="display:grid; grid-template-columns: minmax(0, 1fr) 90px; gap:var(--space-sm); align-items:end;">
+              <input type="range" id="dp-epsilon-slider" class="range-input" min="0.5" max="10" step="0.5" value="1.5" oninput="syncEpsilonSlider(this.value)">
+              <input type="number" id="dp-epsilon-number" class="text-input num-cell" min="0.5" max="10" step="0.5" value="1.5" oninput="syncEpsilonNumber(this.value)">
+            </div>
+          </div>
+
+          <div style="display:grid; gap:var(--space-sm);">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.2rem;">
+                <span>Membership Inference Protection</span>
+                <strong class="num-cell" id="dp-privacy-pct">88%</strong>
+              </div>
+              <div class="bar-track"><div id="dp-privacy-bar" class="bar-fill bar-fill-good" style="width:88%;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.2rem;">
+                <span>Aggregate Model Utility (Signal Preservation)</span>
+                <strong class="num-cell" id="dp-utility-pct">74%</strong>
+              </div>
+              <div class="bar-track"><div id="dp-utility-bar" class="bar-fill" style="width:74%;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.2rem;">
+                <span>Underrepresented Subgroup Accuracy Risk</span>
+                <strong class="num-cell" id="dp-fairness-risk">Elevated</strong>
+              </div>
+              <div class="bar-track"><div id="dp-fairness-bar" class="bar-fill bar-fill-warn" style="width:68%;"></div></div>
+            </div>
+          </div>
+
+          <p id="dp-note" style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);"></p>
+        </div>
+      </div>
+
+      <!-- Global Privacy Regulatory Matrix -->
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Framework</th>
+              <th>Status &amp; Breach Clock</th>
+              <th>AI-Specific Trigger</th>
+              <th>Critical Exam Nuance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GDPR (EU)</strong></td>
+              <td>Law · <span class="num-cell">72h</span> to supervisory authority</td>
+              <td>Art. 22 automated decisions; Art. 35 DPIA; Art. 17 erasure; Art. 9 special categories.</td>
+              <td>Penalties up to €20M or 4% global turnover. Under <em>EDPS v. SRB</em> (2025), senders still treat pseudonymized data as personal data.</td>
+            </tr>
+            <tr>
+              <td><strong>HIPAA (US)</strong></td>
+              <td>Law · <span class="num-cell">60 days</span> (500+ to HHS &amp; media)</td>
+              <td>Minimum necessary in prompts/RAG; Safe Harbor (18 identifiers) or Expert Determination.</td>
+              <td>Requires a signed <strong>BAA</strong> before sending PHI to any hosted LLM API—even if zero retention is promised.</td>
+            </tr>
+            <tr>
+              <td><strong>PCI DSS v4.0.1</strong></td>
+              <td>Contractual standard (not law)</td>
+              <td>PAN must be unreadable everywhere; SAD (CVV/PIN) never stored post-auth.</td>
+              <td>If chatbots or transcripts capture PANs, the AI stack enters PCI scope. Tokenize or redact before ingestion.</td>
+            </tr>
+            <tr>
+              <td><strong>CCPA / CPRA &amp; BIPA</strong></td>
+              <td>State laws (CA ADMT 2026–2028; IL BIPA)</td>
+              <td>Pre-use ADMT notice &amp; opt-out (compliance Jan 2027); written consent for voice/face biometrics.</td>
+              <td>Illinois BIPA grants a private right of action ($1k negligent / $5k reckless per violation).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3.3 -->
+    <section id="sec-3-3" class="dossier-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · SUB-DOMAIN 3.3</span>
+          <span class="dossier-meta">Training Data Integrity, Poisoning &amp; Model Collapse</span>
+        </div>
+        <span class="dossier-meta">OWASP LLM05:2026 · MITRE ATLAS</span>
+      </div>
+
+      <h2 class="section-title">A Few Poisoned Documents Outlast Safety Fine-Tuning</h2>
+
+      <div class="prose">
+        <p>Training data defines model behavior. Attackers exploit web-scale pipelines via <strong>split-view poisoning</strong> (buying expired domains referenced in URL datasets) and <strong>frontrunning</strong> (timing edits to crowdsourced wikis before snapshot crawls). Crucially, research on “sleeper agent” LLMs (2024) demonstrated that implanted backdoors survive standard supervised fine-tuning, RLHF, and adversarial training—which can inadvertently teach the model to conceal its trigger better.</p>
+        <p>Integrity threats are not exclusively malicious. <strong>Recursive training</strong>—feeding AI-generated outputs back into future training cycles—triggers <strong>model collapse</strong> (Shumailov et al., 2024): models progressively lose the tails of the original distribution, erasing rare patterns and minority edge cases until outputs degrade into bland distortion.</p>
+      </div>
+
+      <!-- Interactive 3A: Attack vs Defense Diagnostic -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <h3 class="lab-title">Threat-to-Control Diagnostic</h3>
+          <span class="tag tag-error">Match Control to Threat</span>
+        </div>
+        <div class="pill-group" id="threat-buttons"></div>
+        <div id="threat-detail" class="two-col-balanced" style="padding-top:var(--space-xs);"></div>
+      </div>
+
+      <!-- Interactive 3B: Model Collapse Distribution Visualizer -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h3 class="lab-title">Recursive Training &amp; Model Collapse Simulator</h3>
+            <span style="font-size:0.875rem; color:var(--on-surface-variant);">Observe how tail events vanish across recursive generations unless verified human data remains in the mix.</span>
+          </div>
+        </div>
+
+        <div class="two-col-balanced">
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="field-group">
+              <label for="collapse-gen-slider" class="field-label">Recursive Training Generation (Gen 0 = Original Real Corpus → Gen 6)</label>
+              <div style="display:grid; grid-template-columns: minmax(0, 1fr) 72px; gap:var(--space-sm); align-items:end;">
+                <input type="range" id="collapse-gen-slider" class="range-input" min="0" max="6" step="1" value="3" oninput="syncCollapseGenSlider(this.value)">
+                <input type="number" id="collapse-gen-number" class="text-input num-cell" min="0" max="6" step="1" value="3" oninput="syncCollapseGenNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Training Corpus Strategy</span>
+              <div class="pill-group">
+                <button type="button" class="pill-btn is-active" id="mix-btn-pure" onclick="setCollapseMix('pure')">Pure Synthetic Loop (Unlabeled Web Scrape)</button>
+                <button type="button" class="pill-btn" id="mix-btn-mixed" onclick="setCollapseMix('mixed')">Tagged Synthetic + Real Human Reservoir</button>
+              </div>
+            </div>
+
+            <div class="aside-box" id="collapse-metrics" style="border-radius:var(--rounded);"></div>
+          </div>
+
+          <div>
+            <svg id="collapse-svg" class="svg-diagram" viewBox="0 0 460 220" role="img" aria-label="Distribution curve showing model collapse across recursive generations" style="min-height:210px; background:var(--background); border:var(--card-border); border-radius:var(--rounded);">
+              <line x1="35" y1="185" x2="435" y2="185" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <line x1="35" y1="25" x2="35" y2="185" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <path id="collapse-baseline-path" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 3"></path>
+              <path id="collapse-current-path" fill="none" stroke="var(--data-1)" stroke-width="3"></path>
+              <text x="235" y="205" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">DATA DISTRIBUTION (LEFT/RIGHT TAILS = RARE &amp; MINORITY PATTERNS)</text>
+              <text x="48" y="38" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">--- Gen 0 Real Baseline</text>
+              <text id="collapse-legend-cur" x="48" y="54" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--data-1)">— Gen 3 Model Distribution</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3.4 -->
+    <section id="sec-3-4" class="dossier-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · SUB-DOMAIN 3.4</span>
+          <span class="dossier-meta">DSPM, Semantic DLP, Keys, Confidential Compute &amp; Sanitization</span>
+        </div>
+        <span class="dossier-meta">NIST SP 800-88 Rev. 2 · FIPS 203/204/205</span>
+      </div>
+
+      <h2 class="section-title">Embeddings Are Not Encryption, and Regex Cannot Catch a Paraphrase</h2>
+
+      <div class="prose">
+        <p><strong>DSPM</strong> maps where sensitive data actually sits—including shadow AI buckets and unsanctioned vector databases—whereas CSPM checks infrastructure configuration. Once found, AI flows demand <strong>semantic DLP</strong> (embedding similarity, NER, and LLM-as-a-judge classifiers) across prompts, RAG ingestion, permission-filtered retrieval, outputs, and outbound agent tool calls, because LLMs effortlessly paraphrase around regex rules.</p>
+        <p>For data <strong>in use</strong> during cloud inference or multi-party training, encryption at rest (AES-256) and in transit (TLS 1.3 / mTLS) leaves memory exposed to the host hypervisor. Only <strong>confidential computing</strong> (hardware TEEs and confidential GPUs with <strong>remote attestation</strong>) shields weights and prompts while executing. Looking ahead, long-lived training corpora and stolen weights face “harvest now, decrypt later” exposure—motivating crypto-agility toward NIST’s August 2024 post-quantum standards (<strong>FIPS 203 ML-KEM</strong>, <strong>FIPS 204 ML-DSA</strong>, <strong>FIPS 205 SLH-DSA</strong>).</p>
+        <p>For autonomous agents, never inject API keys into system prompts or issue broad DB service accounts. Use an <strong>agentic AI data catalog</strong> with brokered credentials and on-behalf-of user delegation so the agent cannot exceed the caller’s permissions (confused deputy prevention).</p>
+      </div>
+
+      <!-- Interactive 4A: Cloud Key Custody Spectrum -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <h3 class="lab-title">Key Management Custody &amp; Control Explorer</h3>
+          <span class="tag tag-info">NIST SP 800-57 · Envelope Encryption</span>
+        </div>
+        <div class="pill-group" id="key-custody-pills"></div>
+        <div id="key-custody-detail" class="two-col-balanced"></div>
+      </div>
+
+      <!-- Interactive 4B: NIST SP 800-88 Rev. 2 Media Sanitization Selector -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <h3 class="lab-title">High-Density AI Storage Sanitization Guide (NIST SP 800-88 Rev. 2)</h3>
+          <span class="tag">Clear / Purge / Destroy</span>
+        </div>
+        <div class="two-col-balanced">
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="field-group">
+              <label for="san-media-select" class="field-label">Storage Media Type</label>
+              <select id="san-media-select" class="select-input" onchange="updateSanitization()">
+                <option value="nvme">NVMe SSD / GPU Server Flash Array</option>
+                <option value="hdd">High-Coercivity Magnetic HDD</option>
+                <option value="cloud">Cloud Object Bucket / Managed Vector Volume</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="san-disp-select" class="field-label">Classification &amp; Disposition</label>
+              <select id="san-disp-select" class="select-input" onchange="updateSanitization()">
+                <option value="leaving_high">Restricted Weights / PII Leaving Org Control (Recycle / Return Lease)</option>
+                <option value="internal_reuse">Internal Redeployment Across Trusted Teams</option>
+              </select>
+            </div>
+          </div>
+          <div id="san-output" class="aside-box" style="border-radius:var(--rounded);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3.5 -->
+    <section id="sec-3-5" class="dossier-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · SUB-DOMAIN 3.5</span>
+          <span class="dossier-meta">Lifecycle Governance, Registries, Pipelines &amp; Audit Logs</span>
+        </div>
+        <span class="dossier-meta">SR 11-7 Effective Challenge</span>
+      </div>
+
+      <h2 class="section-title">No Data Scientist Deploys a High-Risk Model Without Independent Challenge</h2>
+
+      <div class="prose">
+        <p>Model governance adapts financial Model Risk Management (Federal Reserve <strong>SR 11-7</strong>) to AI: every model requires a named business <strong>Model Owner</strong>, a risk tier (Tier 1 High to Tier 3 Low), and a gated approval workflow enforcing <strong>separation of duties</strong> between builder and validator. Even silent vendor updates to a hosted LLM API constitute material changes requiring reassessment.</p>
+        <p>Security in the deployment pipeline requires safe tensor formats (<strong>safetensors</strong> instead of executable Python <strong>pickle</strong> files), artifact scanning, cryptographic signing (Sigstore / OpenSSF Model Signing), admission control pulling exclusively from an <strong>approved model registry</strong>, and treating all model outputs as <strong>untrusted input</strong> to downstream tools (<strong>OWASP LLM10</strong>). Audit logs must balance forensics with GDPR minimization: log structured metadata, mask or keyed-hash PII with controlled unmasking approvals, encrypt at rest, and write to tamper-evident WORM storage.</p>
+      </div>
+
+      <!-- Interactive 5: Gated 8-Stage Model Lifecycle Inspector -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <h3 class="lab-title">Gated Model Promotion &amp; Telemetry Pipeline</h3>
+          <span class="tag tag-positive">Click Any Gate to Inspect Controls</span>
+        </div>
+        <div class="pipeline-rail" id="pipeline-gates"></div>
+        <div id="pipeline-detail" class="aside-box" style="border-radius:var(--rounded);"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3.6 & 3.7 -->
+    <section id="sec-3-6" class="dossier-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · SUB-DOMAINS 3.6 &amp; 3.7</span>
+          <span class="dossier-meta">Model CIA Triad &amp; AI Supply Chain Risk</span>
+        </div>
+        <span class="dossier-meta">OWASP LLM04 &amp; LLM06:2026</span>
+      </div>
+
+      <h2 class="section-title">Signatures Prove Who Built a Model—Never That It Is Safe</h2>
+
+      <div class="prose">
+        <p>Applying the CIA triad to models means defending weights and recipes (<strong>Confidentiality</strong>—never placing secrets inside system prompts), blocking API-level <strong>model extraction</strong> (authentication, quotas, returning labels instead of full logits, and query-distribution monitoring), proving <strong>Integrity</strong> via SHA-256 manifests and digital signatures, and defending <strong>Availability</strong> against <strong>OWASP LLM06:2026 Unbounded Consumption</strong> (sponge examples, token floods, recursive agent loops, and denial of wallet) with token quotas, step caps, and safe <strong>graceful degradation</strong> that fails closed for security decisions.</p>
+        <p>Because most enterprises adopt pre-trained foundation models or public datasets rather than training from scratch (<strong>OWASP LLM04:2026 Supply Chain</strong>), upstream risks—pickle payloads, typosquatted publishers, opaque copyright/license laundering, and inherited backdoors—propagate downstream. Never train from live external URLs: snapshot, verify out-of-band signatures, scan in an egress-blocked sandbox, track lineage in an <strong>AI-BOM</strong> (CycloneDX ML-BOM / SPDX 3.0), and re-run safety evaluations after every fine-tune.</p>
+      </div>
+
+      <!-- Interactive 6: Verification Techniques + Landmark Supply Chain Cases -->
+      <div class="two-col-balanced">
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="lab-title">Attribution &amp; Integrity Techniques</h3>
+            <span class="tag tag-info">Compare Mechanisms</span>
+          </div>
+          <div class="table-wrap">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>Mechanism</th>
+                  <th>Alters Model?</th>
+                  <th>Prevents Theft?</th>
+                  <th>Primary Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>File Hash (SHA-256)</strong></td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>Integrity check only (unchanged since hash; cannot prove publisher).</td>
+                </tr>
+                <tr>
+                  <td><strong>Digital Signature (OMS / Sigstore)</strong></td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>Integrity + Authenticity + Non-repudiation of publisher.</td>
+                </tr>
+                <tr>
+                  <td><strong>Model Watermark</strong></td>
+                  <td>Yes (embedded)</td>
+                  <td>No</td>
+                  <td>Post-theft ownership proof via secret trigger set or weights.</td>
+                </tr>
+                <tr>
+                  <td><strong>Model Fingerprint</strong></td>
+                  <td>No (passive)</td>
+                  <td>No</td>
+                  <td>Identify derived/stolen model or verify vendor serves claimed version.</td>
+                </tr>
+                <tr>
+                  <td><strong>Output Watermark &amp; C2PA</strong></td>
+                  <td>Changes generation / metadata</td>
+                  <td>No</td>
+                  <td>AI content disclosure (SynthID) &amp; signed media provenance.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="lab-title">Landmark Supply Chain Post-Mortems</h3>
+            <span class="tag tag-error">Real-World Precedents</span>
+          </div>
+          <div class="pill-group" id="case-buttons"></div>
+          <div id="case-detail" class="aside-box" style="border-radius:var(--rounded);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: EXAM JUDGMENT TRAINER (20 SCENARIOS) -->
+    <section id="sec-exam" class="dossier-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">07 · JUDGMENT TRAINER</span>
+          <span class="dossier-meta">20 Official Domain 3 Scenarios · Persistent Progress</span>
+        </div>
+        <span class="dossier-meta" id="quiz-progress-label">0 of 20 Answered</span>
+      </div>
+
+      <h2 class="section-title">Test Your Judgment Across All 20 Domain 3 Scenarios</h2>
+
+      <!-- Mastery Scoreboard & Controls -->
+      <div class="lab-panel">
+        <div class="two-col-balanced" style="align-items:center;">
+          <div>
+            <div style="display:flex; gap:var(--space-lg); flex-wrap:wrap; align-items:baseline;">
+              <div>
+                <span class="field-label">Mastery Score</span>
+                <div id="quiz-score-big" style="font-family:var(--font-headline); font-size:2.1rem; font-weight:600; font-variant-numeric:tabular-nums;">0 / 20</div>
+              </div>
+              <div>
+                <span class="field-label">Accuracy on Answered</span>
+                <div id="quiz-accuracy-big" style="font-family:var(--font-headline); font-size:2.1rem; font-weight:600; font-variant-numeric:tabular-nums; color:var(--secondary);">—</div>
+              </div>
+            </div>
+            <p class="note" style="margin:var(--space-xs) 0 0; font-size:0.875rem; color:var(--on-surface-variant);" id="quiz-empty-hint">Select an answer on any scenario below to receive immediate rationale and track sub-domain mastery.</p>
+          </div>
+
+          <div style="display:grid; gap:var(--space-sm);">
+            <div class="field-group">
+              <label for="quiz-filter-select" class="field-label">Filter Scenarios</label>
+              <select id="quiz-filter-select" class="select-input" onchange="setQuizFilter(this.value)">
+                <option value="all">All 20 Scenarios</option>
+                <option value="unanswered">Unanswered Only</option>
+                <option value="missed">Missed (Review)</option>
+                <option value="3.1-3.2">Governance &amp; Privacy (Q1–Q4, Q13)</option>
+                <option value="3.3-3.4">Training Data &amp; Crypto (Q5–Q8, Q15–Q17)</option>
+                <option value="3.5-3.7">Lifecycle, CIA &amp; Supply Chain (Q9–Q12, Q14, Q18–Q20)</option>
+              </select>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="btn btn-secondary" onclick="exportProgressReport()">Export Study Report</button>
+              <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="resetQuizProgress(this)">Reset Progress</button>
+            </div>
+            <div id="quiz-action-status" class="inline-status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Sub-domain Mastery Breakdown -->
+        <div id="subdomain-breakdown" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap:var(--space-md); border-top:var(--card-border); padding-top:var(--space-md);"></div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questions-container" style="display:grid; gap:var(--space-md);"></div>
+    </section>
+
+    <!-- PRACTITIONER READINESS CHECKLIST & GLOSSARY -->
+    <section class="dossier-section reveal">
+      <div class="two-col-balanced">
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="lab-title">Domain 3 Readiness Checklist</h3>
+            <span class="tag tag-positive" id="checklist-count">0 / 7 Checked</span>
+          </div>
+          <div id="checklist-container"></div>
+        </div>
+
+        <div class="aside-box">
+          <h3 class="subhead">Primary Standards &amp; Research Cited</h3>
+          <ul style="margin:0; padding-left:1.2rem; display:grid; gap:0.4rem; font-size:0.9rem; color:var(--on-surface-variant);">
+            <li><strong>NIST SP 800-88 Rev. 2 (2025)</strong> — Guidelines for Media Sanitization</li>
+            <li><strong>NIST SP 800-57 &amp; FIPS 203/204/205</strong> — Key Lifecycle &amp; Post-Quantum Standards</li>
+            <li><strong>NIST AI 100-2 (E2025) &amp; SP 800-226</strong> — Adversarial ML &amp; Differential Privacy</li>
+            <li><strong>OWASP LLM Top 10 (2026)</strong> — LLM02, LLM04, LLM05, LLM06, LLM08, LLM10</li>
+            <li><strong>GDPR, EU AI Act (Art. 10), HIPAA, PCI DSS v4.0.1, Illinois BIPA, CPPA ADMT</strong></li>
+            <li><strong>OpenSSF Model Signing v1.0, Sigstore, SLSA, CycloneDX ML-BOM, C2PA</strong></li>
+            <li><strong>Research</strong> — Mitchell et al. (Model Cards), Gebru et al. (Datasheets), Shumailov et al. (Model Collapse, Nature 2024), Hubinger et al. (Sleeper Agents 2024), Bourtoule et al. (SISA)</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="dossier-details">
+        <summary>Domain 3 Glossary (38 Core Terms — Expand to Search &amp; Review)</summary>
+        <div style="margin-top:var(--space-md);">
+          <div class="field-group" style="max-width:360px;">
+            <label for="glossary-search" class="field-label">Filter Glossary Terms</label>
+            <input type="text" id="glossary-search" class="text-input" placeholder="e.g. safetensors, HYOK, SISA…" oninput="filterGlossary(this.value)">
+          </div>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA MODELS (All strings use backtick template literals for safety)
+    // =========================================================================
+
+    const ROLE_SCENARIOS = [
+      {
+        id: `owner`,
+        label: `Approve Transcript Reuse`,
+        question: `Who decides whether customer support transcripts may be reused to fine-tune an LLM?`,
+        role: `Data / Information Owner (Internal) & Data Controller (Legal)`,
+        why: `The Data Owner is a senior business leader accountable for classification, risk acceptance, and approved purposes. Under GDPR, the legal entity acting as Data Controller determines purposes and means.`,
+        trap: `Exam Trap: Never pick the Data Custodian, Data Scientist, or Cloud Provider.`
+      },
+      {
+        id: `custodian`,
+        label: `Encrypt Training Buckets`,
+        question: `Who implements AES-256 encryption, backups, and IAM enforcement on the feature store and vector DB?`,
+        role: `Data Custodian`,
+        why: `IT, platform, or MLOps engineers act as Custodians—responsible for implementing the technical security controls defined by the Data Owner's policies.`,
+        trap: `Exam Trap: Implementation is delegated to the Custodian, but accountability remains with the Owner.`
+      },
+      {
+        id: `steward`,
+        label: `Verify Datasheets & Labels`,
+        question: `Who maintains the data catalog, metadata tags, label-quality metrics, and Datasheets for Datasets?`,
+        role: `Data Steward`,
+        why: `The Data Steward manages day-to-day data quality, metadata definitions, and policy compliance on the Data Owner's behalf.`,
+        trap: `Exam Trap: Stewards handle quality and metadata—not final risk acceptance.`
+      },
+      {
+        id: `processor`,
+        label: `Vendor Trains on Prompts`,
+        question: `What happens legally if a hosted LLM vendor uses your API prompts to train its own foundation model?`,
+        role: `Vendor Becomes a Data Controller`,
+        why: `By deciding its own purpose (improving its commercial model), the vendor stops acting solely on your instructions as a Data Processor. Enterprise contracts require explicit "no training on customer data" clauses.`,
+        trap: `Exam Trap: Encrypting prompts in transit does not resolve the legal controller/transfer question.`
+      },
+      {
+        id: `dpo`,
+        label: `Review AI DPIA`,
+        question: `Who independently advises on GDPR compliance and reviews the DPIA for a high-risk profiling AI?`,
+        role: `Data Protection Officer (DPO)`,
+        why: `The DPO provides independent privacy oversight, monitors compliance, and serves as the contact point for supervisory authorities.`,
+        trap: `Exam Trap: The DPO advises and monitors, while the Controller remains legally accountable.`
+      }
+    ];
+
+    const PET_OPTIONS = {
+      restore: {
+        name: `Tokenization`,
+        reversible: `Yes (via secure Token Vault)`,
+        gdprStatus: `Still Personal Data (Pseudonymization)`,
+        detail: `Replaces sensitive values such as PANs or SSNs with surrogate tokens mapped in an isolated vault. Ideal when downstream billing systems need the real value later.`,
+        weakness: `The token vault itself is a high-value target, and surrounding context in free text may still re-identify individuals.`
+      },
+      publish: {
+        name: `True Anonymization`,
+        reversible: `No (Irreversible)`,
+        gdprStatus: `Outside GDPR Scope (if verified)`,
+        detail: `Must withstand all three EU Article 29 Working Party tests—Singling Out, Linkability, and Inference—plus the UK ICO "motivated intruder" test.`,
+        weakness: `Extremely difficult on rich or high-dimensional corpora; linkage attacks (e.g., Netflix Prize) frequently break naive anonymization.`
+      },
+      dp: {
+        name: `Differential Privacy (DP-SGD)`,
+        reversible: `No`,
+        gdprStatus: `Leading PET with Formal Guarantee`,
+        detail: `Per-example gradient clipping plus calibrated noise bounded by ε (epsilon) limits how much any single individual influences model weights—directly mitigating membership inference and extraction.`,
+        weakness: `Repeated queries consume the privacy budget (composition), and noise can disproportionately reduce accuracy on underrepresented groups.`
+      },
+      dynamic: {
+        name: `Dynamic Data Masking`,
+        reversible: `Underlying source remains intact`,
+        gdprStatus: `Yes (Source Unchanged)`,
+        detail: `Masks sensitive fields at query or display time (such as ***-**-1234) based on the user's or agent's role without altering the database.`,
+        weakness: `Does not protect the underlying storage or stop direct query bypass if raw database access is granted.`
+      },
+      rag: {
+        name: `PII Detection + Redaction / Tokenization Pre-Embedding`,
+        reversible: `Redaction: No · Tokenization: Yes`,
+        gdprStatus: `Reduces RAG exposure; check residual context`,
+        detail: `Scrubs PII from unstructured documents before embedding into vector stores, paired with document-level ACL metadata filtering at retrieval.`,
+        weakness: `NER/pattern recall errors in unstructured prose can miss edge-case identifiers.`
+      },
+      tabular: {
+        name: `Generalization (k-Anonymity, l-Diversity, t-Closeness)`,
+        reversible: `No`,
+        gdprStatus: `Possibly personal data if inference risk remains`,
+        detail: `Coarsens quasi-identifiers (such as age bands) so every record is indistinguishable from at least k−1 others; l-diversity and t-closeness defend against homogeneous sensitive attributes.`,
+        weakness: `Degrades rapidly on high-dimensional feature spaces.`
+      }
+    };
+
+    const THREAT_CASES = [
+      {
+        id: `backdoor`,
+        label: `Backdoor / Trojan`,
+        mechanism: `Attacker embeds a hidden trigger (a yellow sticker on a stop sign or secret prompt phrase) so normal benchmarks pass while triggered inputs produce attacker-chosen outputs.`,
+        whyNaiveFails: `Standard safety fine-tuning (SFT, RLHF, adversarial training) does NOT remove sleeper-agent backdoors—and can train the model to hide triggers more effectively.`,
+        controls: `Strict provenance + curated sources, DP-SGD / bagging to bound sample influence, Neural Cleanse (post-training trigger reverse-engineering), and STRIP (runtime perturbation checking low-entropy locked outputs).`
+      },
+      {
+        id: `cleanlabel`,
+        label: `Clean-Label & Split-View Poisoning`,
+        mechanism: `Clean-label poisoning adds subtly perturbed samples whose labels are technically correct, evading human review. Web-scale split-view poisoning buys expired domains listed in public URL datasets.`,
+        whyNaiveFails: `Computing a hash after download only proves data was not modified after hashing—it says nothing about poisoning before acquisition.`,
+        controls: `Pin content hashes at collection time, reject mutable external URLs, run statistical outlier and activation-clustering scans, and validate against trusted held-out "golden" sets.`
+      },
+      {
+        id: `ragpoison`,
+        label: `RAG Knowledge-Base Poisoning`,
+        mechanism: `Malicious wiki pages or documents containing indirect prompt injections are indexed into a vector database, hijacking assistant responses or exfiltrating secrets via tool/URL calls.`,
+        whyNaiveFails: `Encryption at rest and network firewalls do not inspect retrieved semantic text.`,
+        controls: `Restrict write access to knowledge bases, scan ingested documents for embedded instructions, treat all retrieved text as untrusted input, and inspect outbound agent actions.`
+      },
+      {
+        id: `labels`,
+        label: `Outsourced Label Flipping`,
+        mechanism: `Malicious crowd workers or compromised annotation vendors flip "fraud" labels to "legitimate" to create blind spots.`,
+        whyNaiveFails: `Encrypting the database does not stop an authorized labeler from submitting bad annotations.`,
+        controls: `Separation of duties (labelers cannot approve final stores), consensus labeling with inter-annotator agreement (Cohen's/Fleiss' kappa), hidden gold-standard honeypot items, and immutable label versioning.`
+      },
+      {
+        id: `extraction`,
+        label: `Memorization & Membership Inference`,
+        mechanism: `Divergence attacks prompt models to regurgitate verbatim training secrets, while membership inference detects whether a patient's record was in a sensitive training set.`,
+        whyNaiveFails: `Traditional regex DLP misses memorized phrasing or structural secrets; overfitting drives memorization.`,
+        controls: `Deduplicate training corpora (duplicated strings memorize far more), scrub PII/secrets pre-training, train with DP-SGD, limit confidence vectors/logits, and add output filtering + rate limits.`
+      },
+      {
+        id: `pickle`,
+        label: `Malicious Dataset / Pickle Loaders`,
+        mechanism: `Public models or datasets distributed as Python pickle files or remote loading scripts execute arbitrary reverse-shell code upon deserialization.`,
+        whyNaiveFails: `Digital signatures prove who uploaded the file—not that a community contributor's pickle payload is safe.`,
+        controls: `Prefer data-only and tensor-only formats (safetensors, Parquet, Arrow), disable remote code execution flags, scan files for unsafe ops, and load in egress-blocked sandboxes.`
+      }
+    ];
+
+    const KEY_CUSTODY_MODELS = [
+      {
+        id: `provider`,
+        label: `Provider-Managed`,
+        whoGen: `Cloud / AI Provider`,
+        whereLives: `Provider KMS`,
+        revocation: `None (Provider controls lifecycle)`,
+        tradeoff: `Zero operational overhead, but the cloud provider can technically decrypt your datasets and weights.`,
+        examFit: `Acceptable only for low-sensitivity / public data without strict sovereignty or customer-control mandates.`
+      },
+      {
+        id: `cmk`,
+        label: `CMK (Customer-Managed)`,
+        whoGen: `Provider KMS (under customer policy)`,
+        whereLives: `Provider KMS / HSM`,
+        revocation: `High — disable key as a cloud "kill switch" and audit access logs`,
+        tradeoff: `Strong policy and rotation control, though key material still resides inside the provider's infrastructure.`,
+        examFit: `Baseline enterprise control for standard regulated AI workloads.`
+      },
+      {
+        id: `byok`,
+        label: `BYOK (Bring Your Own Key)`,
+        whoGen: `Customer (on-premises HSM)`,
+        whereLives: `Imported into Provider KMS`,
+        revocation: `Can delete imported key material and prove key origin`,
+        tradeoff: `Satisfies key-origin compliance, but once imported, the provider's KMS holds the key copy.`,
+        examFit: `Choose when compliance mandates customer-generated key origin while keeping native cloud latency.`
+      },
+      {
+        id: `hyok`,
+        label: `HYOK / External Key Mgmt`,
+        whoGen: `Customer (on-premises HSM)`,
+        whereLives: `Outside Provider (External EKM / XKS)`,
+        revocation: `Instant, absolute — provider calls out per crypto op and never stores keys`,
+        tradeoff: `Adds network latency and availability dependency (if your EKM goes down, AI workloads halt).`,
+        examFit: `Mandatory answer when a scenario states: "The cloud provider must NEVER possess our key material."`
+      }
+    ];
+
+    const PIPELINE_GATES = [
+      {
+        code: `GATE 01`,
+        title: `Registration & Risk Tier`,
+        owner: `Model Owner + Governance`,
+        checks: `Assign named Model Owner, classify Tier 1 (High: credit/health/autonomous) to Tier 3 (Low), trigger DPIA/AI Impact Assessment.`,
+        trap: `Orphaned models with no named owner or silent vendor upgrades bypassing tiering.`
+      },
+      {
+        code: `GATE 02`,
+        title: `Artifact & Format Scan`,
+        owner: `SecOps / MLOps`,
+        checks: `Enforce safetensors over pickle, scan for unsafe Keras Lambda layers, pin container base images, generate CycloneDX ML-BOM.`,
+        trap: `Loading untrusted public weights directly in developer environments with credentials.`
+      },
+      {
+        code: `GATE 03`,
+        title: `Independent Validation`,
+        owner: `Independent Validator (SoD)`,
+        checks: `SR 11-7 "effective challenge": subgroup fairness audit, jailbreak/red-team suite, backdoor scanning, holdout regression test.`,
+        trap: `Letting the model developer approve their own deployment to production.`
+      },
+      {
+        code: `GATE 04`,
+        title: `Documentation & Registry`,
+        owner: `Steward & Registry`,
+        checks: `Complete Model Card (intended & out-of-scope uses, subgroup metrics) + Datasheets; link model version ↔ dataset hash ↔ commit.`,
+        trap: `Treating a Model Card as an optional PDF instead of binding it to registry metadata.`
+      },
+      {
+        code: `GATE 05`,
+        title: `Cryptographic Signing`,
+        owner: `Build Pipeline (OIDC)`,
+        checks: `Sign artifact manifest & container (Sigstore/cosign, OpenSSF Model Signing) using short-lived workload identity and HSM-backed keys.`,
+        trap: `Long-lived static CI keys or trusting an unsigned SHA-256 hash on the same download page.`
+      },
+      {
+        code: `GATE 06`,
+        title: `Admission & Serving`,
+        owner: `Platform Custodian`,
+        checks: `Admission controller rejects unsigned/unapproved models; non-root read-only containers; TLS, rate limits, input/output guardrails.`,
+        trap: `Exposing Ray or inference APIs directly to the internet without gateway auth.`
+      },
+      {
+        code: `GATE 07`,
+        title: `Drift & Security Telemetry`,
+        owner: `SOC + MLOps`,
+        checks: `Monitor data drift, concept drift, behavioral refusal drift, subgroup bias parity, token spikes, and runtime hash integrity.`,
+        trap: `Assuming stable aggregate accuracy means subgroup fairness has not drifted.`
+      },
+      {
+        code: `GATE 08`,
+        title: `Tested Rollback & Logs`,
+        owner: `Incident Response`,
+        checks: `Canary/blue-green rollback restoring compatible weights + tokenizer + prompt + RAG index; privacy-preserving WORM audit logs.`,
+        trap: `Rolling back weights without matching prompt/RAG snapshots, or logging raw PII forever.`
+      }
+    ];
+
+    const SUPPLY_CASES = [
+      {
+        id: `poisongpt`,
+        label: `PoisonGPT (2023)`,
+        what: `Researchers surgically edited open GPT-J weights to inject targeted misinformation while passing standard accuracy benchmarks, then uploaded it under a look-alike hub name ("EleuterAI" vs. EleutherAI).`,
+        lesson: `Verify publisher accounts, enforce digital signatures, and never assume standard benchmarks detect targeted tampering.`
+      },
+      {
+        id: `laion`,
+        label: `LAION-5B (2023)`,
+        what: `A widely used public image-text dataset was discovered to contain links to child sexual abuse material (CSAM) and had to be withdrawn and cleaned.`,
+        lesson: `Popular does not mean safe. Screen external corpora for illegal/PII content, pin immutable snapshots, and retain lineage to know which models were exposed.`
+      },
+      {
+        id: `shadowray`,
+        label: `ShadowRay (2024)`,
+        what: `Internet-exposed Ray AI compute clusters with unauthenticated job APIs were hijacked for cryptomining, credential harvesting, and data theft.`,
+        lesson: `Never expose MLOps dashboards or cluster job APIs directly to the internet; enforce authentication and include AI infrastructure in AI-SPM scans.`
+      },
+      {
+        id: `laundering`,
+        label: `License Laundering`,
+        what: `A dataset or derivative model is published under a permissive license (MIT/Apache 2.0) despite incorporating copyrighted scrapes or outputs from models whose terms prohibit commercial derivative training.`,
+        lesson: `Audit licensing across the full upstream provenance chain—not just the final download card.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        subdomain: `3.1–3.2`,
+        prompt: `A retail company wants to reuse three years of customer-service chat transcripts to fine-tune an LLM for marketing recommendations. The transcripts were collected under a notice stating they would be used "to resolve your inquiry." What should the privacy officer do FIRST?`,
+        options: [
+          `A. Tokenize all customer names in the transcripts`,
+          `B. Encrypt the fine-tuning dataset with customer-managed keys`,
+          `C. Assess purpose compatibility and the lawful basis for the new use, documented in a DPIA`,
+          `D. Ask the data custodian to approve the transfer to the ML team`
+        ],
+        correct: 2,
+        explanation: `The new use (marketing) may be incompatible with the original purpose. Purpose limitation and lawful basis must be assessed first (documented in a DPIA). Technical controls come after the use is legitimate, and custodians do not approve data use.`
+      },
+      {
+        id: 2,
+        subdomain: `3.1–3.2`,
+        prompt: `A data science team stores sentence embeddings of confidential HR documents in a vector database. The team says the vector store can be classified as "Internal" because "embeddings aren't readable text." What is the BEST response?`,
+        options: [
+          `A. Agree, because embeddings are a form of one-way hashing`,
+          `B. Disagree. Embeddings derived from confidential data inherit its classification because they can leak or be partially inverted`,
+          `C. Agree, if the embedding model is proprietary`,
+          `D. Disagree. Embeddings must always be classified as Restricted regardless of source`
+        ],
+        correct: 1,
+        explanation: `Derived artifacts inherit source classification (high-water mark principle). Embeddings can leak semantic content and be partially inverted; they are neither cryptographic hashes nor encryption.`
+      },
+      {
+        id: 3,
+        subdomain: `3.1–3.2`,
+        prompt: `An organization needs to give the strongest provable guarantee that a model trained on patient records cannot reveal whether a specific patient was in the training data. Which technique BEST meets this requirement?`,
+        options: [
+          `A. Pseudonymizing patient identifiers before training`,
+          `B. Applying k-anonymity with k=5 to the training data`,
+          `C. Encrypting the training dataset at rest with AES-256`,
+          `D. Training with differential privacy (DP-SGD) at an appropriate epsilon`
+        ],
+        correct: 3,
+        explanation: `Differential privacy gives a formal, mathematical bound on what the model reveals about any individual. Pseudonymization, encryption at rest, and k-anonymity give no formal guarantee against membership inference on a trained model.`
+      },
+      {
+        id: 4,
+        subdomain: `3.1–3.2`,
+        prompt: `A hospital wants to use a hosted LLM API to summarize clinical notes that contain PHI. The provider says it does not retain prompts. Which action is REQUIRED before sending PHI?`,
+        options: [
+          `A. Obtain a SOC 2 Type I report from the provider`,
+          `B. Execute a Business Associate Agreement (BAA) with the provider`,
+          `C. Enable TLS 1.3 on all API calls`,
+          `D. Apply the Safe Harbor method to the summaries after they are generated`
+        ],
+        correct: 1,
+        explanation: `A HIPAA covered entity must have a Business Associate Agreement (BAA) with any vendor handling PHI on its behalf, regardless of zero-retention claims. TLS is necessary but not sufficient.`
+      },
+      {
+        id: 5,
+        subdomain: `3.3–3.4`,
+        prompt: `After a poisoned open-source dataset is disclosed, the CISO asks which production models were trained on any version of it. Which capability MOST directly answers this?`,
+        options: [
+          `A. Data provenance documentation from the dataset publisher`,
+          `B. Data lineage tracking linking dataset versions to model versions`,
+          `C. DSPM discovery scans of object storage`,
+          `D. Model watermarking`
+        ],
+        correct: 1,
+        explanation: `Lineage maps dataset versions through transformations to downstream models. Provenance describes origin, and DSPM discovers stores but does not link dataset versions to trained models.`
+      },
+      {
+        id: 6,
+        subdomain: `3.3–3.4`,
+        prompt: `An LLM-based internal assistant is found paraphrasing contents of board-level strategy documents to employees without access to them. Existing regex-based DLP is not triggering. What is the BEST control to add?`,
+        options: [
+          `A. Permission-aware retrieval combined with semantic output filtering`,
+          `B. Additional regular expressions for strategy-related keywords`,
+          `C. Encrypting the strategy documents at rest`,
+          `D. Increasing the model's temperature setting`
+        ],
+        correct: 0,
+        explanation: `Paraphrased leakage defeats pattern-based DLP. Permission-aware retrieval stops unauthorized documents from entering context, and semantic filtering catches meaning-level leakage.`
+      },
+      {
+        id: 7,
+        subdomain: `3.3–3.4`,
+        prompt: `A company is decommissioning a rack of NVMe SSDs that held proprietary model weights and training data. The drives will be sent to a third-party recycler. Which approach is MOST appropriate?`,
+        options: [
+          `A. Single-pass overwrite with zeros, then send to the recycler`,
+          `B. Degauss the drives, then send them to the recycler`,
+          `C. Cryptographic erase or firmware sanitize, followed by physical destruction (e.g., disintegration) with certificates`,
+          `D. Delete the partitions and reformat the drives`
+        ],
+        correct: 2,
+        explanation: `Overwriting is unreliable on SSDs due to wear leveling, and degaussing does not work on flash (nor is it an approved destroy technique in NIST SP 800-88 Rev. 2). High-sensitivity media leaving org control should be purged and destroyed via an approved method with certificates.`
+      },
+      {
+        id: 8,
+        subdomain: `3.3–3.4`,
+        prompt: `A security architect requires that a SaaS AI provider must never possess the key material used to encrypt the company's fine-tuning data. Which key management model meets this requirement?`,
+        options: [
+          `A. Provider-managed keys`,
+          `B. Customer-managed keys stored in the provider's KMS`,
+          `C. Hold Your Own Key (HYOK) / external key management`,
+          `D. Bring Your Own Key (BYOK)`
+        ],
+        correct: 2,
+        explanation: `With HYOK / external key management, key material remains in the customer's own HSM or key manager outside the provider. With BYOK, the imported key material resides inside the provider's KMS.`
+      },
+      {
+        id: 9,
+        subdomain: `3.5–3.7`,
+        prompt: `An engineer downloads a pre-trained model from a public model hub to evaluate it. The model is distributed as a pickle-based file. What is the GREATEST immediate risk?`,
+        options: [
+          `A. The model may have been trained on biased data`,
+          `B. Loading the file may execute arbitrary code on the engineer's system`,
+          `C. The model may hallucinate during evaluation`,
+          `D. The model license may restrict commercial use`
+        ],
+        correct: 1,
+        explanation: `Pickle deserialization can execute embedded arbitrary code upon load. Use safe formats such as safetensors, scan artifacts, and load untrusted models in an isolated sandbox.`
+      },
+      {
+        id: 10,
+        subdomain: `3.5–3.7`,
+        prompt: `Which statement about model signing is MOST accurate?`,
+        options: [
+          `A. A valid signature proves the model is free of backdoors`,
+          `B. A SHA-256 hash provides the same assurance as a digital signature`,
+          `C. A valid signature proves the model was produced by the claimed signer and hasn't been altered since signing`,
+          `D. Signing is unnecessary if the model is stored in an encrypted registry`
+        ],
+        correct: 2,
+        explanation: `Digital signatures provide integrity, authenticity, and non-repudiation. They do not prove the model is safe or free of backdoors, and a bare hash cannot prove authenticity.`
+      },
+      {
+        id: 11,
+        subdomain: `3.5–3.7`,
+        prompt: `An attacker sends hundreds of thousands of systematically varied queries to a fraud-scoring API that returns full probability scores, aiming to build a copy of the model. Which combination BEST mitigates this attack?`,
+        options: [
+          `A. Authentication, rate limiting/quotas, returning only labels or coarse scores, and query-pattern monitoring`,
+          `B. Model watermarking and encryption at rest`,
+          `C. Differential privacy during training and dataset versioning`,
+          `D. Retraining the model monthly`
+        ],
+        correct: 0,
+        explanation: `Model extraction is an API-level attack. Authentication, rate limits/quotas, output minimization (coarse scores or labels), and query-pattern monitoring are the primary preventive and detective controls.`
+      },
+      {
+        id: 12,
+        subdomain: `3.5–3.7`,
+        prompt: `A data scientist built a credit-decision model and deployed it directly to production after confirming its accuracy. From a model governance perspective, what is the MOST significant problem?`,
+        options: [
+          `A. The model wasn't containerized`,
+          `B. The model wasn't watermarked`,
+          `C. The accuracy metric wasn't published in a press release`,
+          `D. There was no independent validation and approval workflow (lack of separation of duties)`
+        ],
+        correct: 3,
+        explanation: `Model governance requires independent validation ("effective challenge") and formal approval workflows—especially for Tier 1 high-risk models such as credit decisions.`
+      },
+      {
+        id: 13,
+        subdomain: `3.1–3.2`,
+        prompt: `A customer submits a GDPR erasure request. Their records were included in a dataset used to fine-tune a production LLM six months ago. Which is the MOST complete remediation?`,
+        options: [
+          `A. Delete the customer's record from the CRM database`,
+          `B. Add an output filter blocking the customer's name`,
+          `C. Pseudonymize the customer's record in the training dataset`,
+          `D. Delete the data from source and derived datasets, and retrain or apply verified machine unlearning to affected models`
+        ],
+        correct: 3,
+        explanation: `Erasure must reach derived artifacts. Personal data memorized in model weights requires retraining or verified machine unlearning; output filtering is only an interim compensating control.`
+      },
+      {
+        id: 14,
+        subdomain: `3.5–3.7`,
+        prompt: `An enterprise is deploying autonomous AI agents that need to query customer data across several systems. Which design BEST prevents over-broad data access?`,
+        options: [
+          `A. Give agents scoped access through a governed data catalog/API that enforces purpose, the delegated user's permissions, and masking`,
+          `B. Give each agent a service account with read access to all customer databases`,
+          `C. Embed database credentials in the agent's system prompt with instructions to only query what is needed`,
+          `D. Let agents query any data, and review logs monthly`
+        ],
+        correct: 0,
+        explanation: `Governed, scoped, delegated access via an agentic AI data catalog prevents excessive agency and confused-deputy risks. Credentials in system prompts and broad service accounts are dangerous anti-patterns.`
+      },
+      {
+        id: 15,
+        subdomain: `3.3–3.4`,
+        prompt: `A team plans to train a new model on a mix of web-scraped text, a growing share of which is likely AI-generated. Which risk is MOST specifically associated with this practice, and what is the BEST mitigation?`,
+        options: [
+          `A. Model collapse. Tag synthetic content and keep verified human-generated data in the training mix`,
+          `B. Concept drift. Retrain more frequently`,
+          `C. Model extraction. Rate-limit the API`,
+          `D. Membership inference. Apply k-anonymity`
+        ],
+        correct: 0,
+        explanation: `Recursive training on AI-generated data causes model collapse (progressive loss of distribution tails and diversity). Provenance tagging and keeping real human data in the training mix mitigate it.`
+      },
+      {
+        id: 16,
+        subdomain: `3.3–3.4`,
+        prompt: `Outsourced labelers are suspected of deliberately flipping labels on a subset of fraud training data. Which control would BEST detect this behavior?`,
+        options: [
+          `A. Encrypting the labeling platform's database`,
+          `B. Increasing the size of the training set`,
+          `C. Converting the dataset to safetensors format`,
+          `D. Inserting gold-standard items with known labels and measuring inter-annotator agreement`
+        ],
+        correct: 3,
+        explanation: `Gold-standard (honeypot) items and inter-annotator agreement metrics are the strongest detective controls for label manipulation. Encryption does not stop an authorized malicious insider.`
+      },
+      {
+        id: 17,
+        subdomain: `3.3–3.4`,
+        prompt: `A company wants to verify that a dataset delivered by a data vendor is authentic and unmodified. The vendor published a SHA-256 hash on the same file-sharing page as the dataset. What is the BEST improvement?`,
+        options: [
+          `A. Recompute the hash and compare it with the one on the page`,
+          `B. Store the dataset in an encrypted bucket`,
+          `C. Scan the dataset with antivirus software`,
+          `D. Require the vendor to digitally sign the dataset manifest and verify the signature against the vendor's trusted identity`
+        ],
+        correct: 3,
+        explanation: `A hash published on the same channel can be replaced by an attacker who compromises that page. A digital signature verified against the vendor's trusted identity provides authenticity.`
+      },
+      {
+        id: 18,
+        subdomain: `3.5–3.7`,
+        prompt: `A public-facing LLM application is experiencing a surge of requests asking for maximum-length outputs, driving cloud costs far beyond budget. Which OWASP LLM Top 10 (2026) category does this BEST represent, and which control is MOST effective?`,
+        options: [
+          `A. LLM06 Unbounded Consumption. Per-user token quotas, output length caps, and cost anomaly alerts`,
+          `B. LLM01 Prompt Injection. Input sanitization`,
+          `C. LLM05 Data and Model Poisoning. Dataset versioning`,
+          `D. LLM07 Misinformation. Grounding with RAG`
+        ],
+        correct: 0,
+        explanation: `Excessive resource and cost consumption maps to OWASP LLM06:2026 Unbounded Consumption, mitigated directly by token quotas, output length caps, and cost anomaly alerts.`
+      },
+      {
+        id: 19,
+        subdomain: `3.5–3.7`,
+        prompt: `A security team wants full forensic capability over LLM interactions while meeting GDPR minimization requirements. Which approach is BEST?`,
+        options: [
+          `A. Disable prompt/completion logging entirely`,
+          `B. Log full prompts and completions in plaintext indefinitely`,
+          `C. Log structured metadata, pseudonymize/mask PII in content with controlled re-identification, encrypt logs, enforce retention limits, and use tamper-evident storage`,
+          `D. Log only failed requests`
+        ],
+        correct: 2,
+        explanation: `Structured metadata + masked/pseudonymized content with controlled unmasking, encryption, retention limits, and WORM tamper-evidence balances forensic accountability with GDPR minimization.`
+      },
+      {
+        id: 20,
+        subdomain: `3.5–3.7`,
+        prompt: `An organization fine-tuned an open-weight foundation model on internal (benign) customer-support data. Which action is MOST important before production release?`,
+        options: [
+          `A. Assume the base model's safety alignment is intact, because the fine-tuning data was benign`,
+          `B. Re-run safety, jailbreak, and security evaluations on the fine-tuned model, because fine-tuning can degrade safety behavior and doesn't remove inherited backdoors`,
+          `C. Delete the base model to save storage`,
+          `D. Publish the fine-tuned weights to a public hub for community review`
+        ],
+        correct: 1,
+        explanation: `Even benign fine-tuning can weaken safety alignment, and inherited backdoors persist across fine-tuning. Full safety and security re-evaluation is mandatory before production release.`
+      }
+    ];
+
+    const READINESS_ITEMS = [
+      `Confirm Data Owner / Controller sign-off and DPIA before ingesting personal data into training or RAG.`,
+      `Tag all derived embeddings, checkpoints, and RAG indexes with the source high-water mark classification.`,
+      `Prefer RAG with deletable vector entries over fine-tuning for volatile or erasure-subject personal data.`,
+      `Require safetensors, sandboxed scanning, and OpenSSF/Sigstore signature verification on third-party models.`,
+      `Enforce semantic DLP on prompts, retrieval, outputs, and agent tool actions—never store secrets in prompts.`,
+      `Mandate independent validation (SoD), version pinning, and tested rollback runbooks before production deploy.`,
+      `Execute NIST SP 800-88 Rev. 2 Purge (crypto-erase) + Destroy (disintegration/incineration) on decommissioned AI NVMe arrays.`
+    ];
+
+    const GLOSSARY_ITEMS = [
+      { term: `AI-BOM / ML-BOM`, def: `Machine-readable inventory of an AI system's models, datasets, software, and hardware dependencies (CycloneDX ML-BOM, SPDX 3.0).` },
+      { term: `Anonymization`, def: `Irreversible de-identification such that individuals cannot be identified by reasonably likely means; outside GDPR scope if truly achieved.` },
+      { term: `BYOK`, def: `Bring Your Own Key. The customer generates key material on-prem and imports it into the provider's KMS.` },
+      { term: `Chain of Custody`, def: `Documented, unbroken record of possession, access, and handling of data or model artifacts over time.` },
+      { term: `Clean-Label Poisoning`, def: `Poisoning with correctly labeled yet subtly perturbed samples that evade human label review.` },
+      { term: `Confidential Computing`, def: `Protecting data and model weights in use via hardware Trusted Execution Environments (TEEs) and remote attestation.` },
+      { term: `Controller / Processor`, def: `GDPR roles: the Controller decides purposes and means; the Processor acts solely on the Controller's instructions.` },
+      { term: `Cryptographic Erasure`, def: `Sanitizing encrypted media by destroying all copies of encryption keys (NIST SP 800-88 Purge technique).` },
+      { term: `Data Lineage`, def: `Record of a dataset's transformations, pipeline steps, and downstream model dependencies.` },
+      { term: `Data Provenance`, def: `Record of data's origin, creation, ownership, consent, and licensing.` },
+      { term: `Data Sovereignty`, def: `Data being subject to the laws of the jurisdiction where it resides (or the provider's extraterritorial laws).` },
+      { term: `Datasheets for Datasets`, def: `Standardized documentation covering dataset motivation, composition, collection, uses, and maintenance.` },
+      { term: `Differential Privacy (ε)`, def: `Formal mathematical bound ensuring outputs change negligibly with any single individual's inclusion; lower ε means stronger privacy.` },
+      { term: `DP-SGD`, def: `Differentially private stochastic gradient descent using per-example gradient clipping plus calibrated noise.` },
+      { term: `DPIA`, def: `Data Protection Impact Assessment required under GDPR Art. 35 for high-risk processing.` },
+      { term: `DSPM`, def: `Data Security Posture Management: data-centric discovery, classification, access mapping, and posture risk analysis.` },
+      { term: `Envelope Encryption`, def: `Data encrypted by DEKs, which are wrapped by KEKs inside a KMS for rapid key rotation.` },
+      { term: `Federated Learning`, def: `Training across decentralized data sources where only gradient updates—not raw data—are shared.` },
+      { term: `HYOK / EKM`, def: `Hold Your Own Key / External Key Management. Key material never enters the cloud provider's KMS.` },
+      { term: `k-Anonymity`, def: `Each record is indistinguishable from at least k−1 other records across quasi-identifiers.` },
+      { term: `Machine Unlearning`, def: `Techniques to remove the influence of specific training records from a trained model (e.g., SISA).` },
+      { term: `Membership Inference`, def: `Attack determining whether a specific individual's record was present in a model's training set.` },
+      { term: `Model Card`, def: `Structured documentation of intended uses, out-of-scope uses, limitations, and subgroup performance (Mitchell et al.).` },
+      { term: `Model Collapse`, def: `Progressive loss of distribution tails and diversity caused by recursive training on AI-generated outputs.` },
+      { term: `Model Extraction`, def: `Reconstructing a substitute model or parameters through systematic API prediction queries.` },
+      { term: `Model Fingerprinting`, def: `Identifying a model passively via inherent boundary behavior or weight traits without modifying it.` },
+      { term: `Model Registry`, def: `Access-controlled repository storing model artifacts, versions, lineage, and approval lifecycle states.` },
+      { term: `Model Watermarking`, def: `Embedding a hidden, verifiable signal into a model to prove ownership after theft.` },
+      { term: `Pickle`, def: `Python serialization format capable of executing arbitrary code on load; unsafe for untrusted model artifacts.` },
+      { term: `Pseudonymization`, def: `Replacing identifiers so records cannot be attributed without separately held keys; still personal data under GDPR.` },
+      { term: `Purpose-Based Access`, def: `Granting access based on the declared, approved purpose of use rather than identity or role alone.` },
+      { term: `Safetensors`, def: `Tensor-only model serialization format containing zero executable code.` },
+      { term: `Semantic Filtering`, def: `Meaning-aware NLP/embedding/LLM classification catching paraphrased leaks that bypass regex DLP.` },
+      { term: `SISA Training`, def: `Sharded, Isolated, Sliced, Aggregated training architecture enabling targeted unlearning by shard.` },
+      { term: `Sponge Examples`, def: `Inputs crafted to maximize inference compute latency and energy consumption.` },
+      { term: `TEE`, def: `Trusted Execution Environment isolating CPU/GPU memory so host OS and cloud admins cannot inspect plaintext workloads.` },
+      { term: `Tokenization (Security)`, def: `Replacing sensitive values with surrogate tokens mapped in a secure vault (distinct from NLP subword tokenization).` },
+      { term: `Unbounded Consumption`, def: `OWASP LLM06:2026 covering model DoS, denial of wallet, and extraction via excessive querying.` }
+    ];
+
+    // =========================================================================
+    // PERSISTENT APPLICATION STATE
+    // =========================================================================
+
+    const DEFAULT_STATE = {
+      roleId: `owner`,
+      lineageMode: `normal`,
+      petGoal: `restore`,
+      epsilon: 1.5,
+      threatId: `backdoor`,
+      collapseGen: 3,
+      collapseMix: `pure`,
+      keyCustodyId: `hyok`,
+      sanMedia: `nvme`,
+      sanDisp: `leaving_high`,
+      pipelineIdx: 0,
+      caseId: `poisongpt`,
+      qFilter: `all`,
+      answers: {},
+      checklist: []
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful no-op outside host
+        }
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE HANDLERS (Hoisted function declarations)
+    // =========================================================================
+
+    function selectRoleScenario(id) {
+      appState.roleId = id;
+      renderRoleResolver();
+      persistState();
+    }
+
+    function renderRoleResolver() {
+      const btnWrap = document.getElementById(`role-scenarios`);
+      const out = document.getElementById(`role-output`);
+      if (!btnWrap || !out) return;
+
+      btnWrap.innerHTML = ROLE_SCENARIOS.map(function(item) {
+        const active = item.id === appState.roleId ? ` is-active` : ``;
+        return `<button type="button" class="pill-btn${active}" onclick="selectRoleScenario('${item.id}')">${item.label}</button>`;
+      }).join(``);
+
+      const cur = ROLE_SCENARIOS.find(function(x) { return x.id === appState.roleId; }) || ROLE_SCENARIOS[0];
+      out.innerHTML = `
+        <div class="field-label" style="margin-bottom:0.35rem;">Scenario Question</div>
+        <p style="margin:0 0 0.6rem; font-weight:600;">${cur.question}</p>
+        <div style="margin-bottom:0.5rem;"><span class="tag tag-positive">${cur.role}</span></div>
+        <p style="margin:0 0 0.5rem; font-size:0.92rem;">${cur.why}</p>
+        <p style="margin:0; font-size:0.85rem; color:var(--tertiary); font-weight:600;">${cur.trap}</p>
+      `;
+    }
+
+    function setLineageMode(mode) {
+      appState.lineageMode = mode;
+      renderLineage();
+      persistState();
+    }
+
+    function renderLineage() {
+      const modes = [`normal`, `crm_only`, `full_lineage`];
+      const btnMap = {
+        normal: `lineage-btn-normal`,
+        crm_only: `lineage-btn-crm`,
+        full_lineage: `lineage-btn-full`
+      };
+      modes.forEach(function(m) {
+        const b = document.getElementById(btnMap[m]);
+        if (b) b.classList.toggle(`is-active`, appState.lineageMode === m);
+      });
+
+      const nodeIds = [`node-1`, `node-2`, `node-3`, `node-4a`, `node-4b`, `node-5`];
+      const edges = [`edge-1`, `edge-2`, `edge-3`, `edge-4`, `edge-5`, `edge-6`];
+
+      nodeIds.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(`class`, `lineage-node`);
+      });
+      edges.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(`class`, `lineage-arrow`);
+      });
+
+      const cap = document.getElementById(`lineage-caption`);
+      const n1Sub = document.getElementById(`node-1-sub`);
+      const n2Sub = document.getElementById(`node-2-sub`);
+      const n3Sub = document.getElementById(`node-3-sub`);
+      const n4aSub = document.getElementById(`node-4a-sub`);
+      const n4bSub = document.getElementById(`node-4b-sub`);
+      const n5Sub = document.getElementById(`node-5-sub`);
+
+      if (appState.lineageMode === `normal`) {
+        nodeIds.forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add(`is-restricted`);
+        });
+        if (n1Sub) n1Sub.textContent = `Restricted PII`;
+        if (n2Sub) n2Sub.textContent = `Inherits Restricted`;
+        if (n3Sub) n3Sub.textContent = `Tag Propagated`;
+        if (n4aSub) n4aSub.textContent = `Invertible Embeddings`;
+        if (n4bSub) n4bSub.textContent = `Memorized Signal`;
+        if (n5Sub) n5Sub.textContent = `Restricted Output`;
+        if (cap) {
+          cap.className = `explanation-box`;
+          cap.innerHTML = `<strong>High-Water Mark Applied:</strong> Because 01 Source DB contains Restricted EU PII, every derived snapshot, feature table, vector store, weight checkpoint, and prompt log inherits Restricted classification and residency rules.`;
+        }
+      } else if (appState.lineageMode === `crm_only`) {
+        const n1 = document.getElementById(`node-1`);
+        if (n1) n1.classList.add(`is-purged`);
+        [`node-2`, `node-3`, `node-4a`, `node-4b`, `node-5`].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add(`is-orphaned`);
+        });
+        edges.forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add(`is-alert`);
+        });
+        if (n1Sub) n1Sub.textContent = `Row Deleted`;
+        if (n2Sub) n2Sub.textContent = `ORPHANED PII!`;
+        if (n3Sub) n3Sub.textContent = `ORPHANED PII!`;
+        if (n4aSub) n4aSub.textContent = `STALE EMBEDDING!`;
+        if (n4bSub) n4bSub.textContent = `MEMORIZED IN WEIGHTS!`;
+        if (n5Sub) n5Sub.textContent = `STILL IN LOGS!`;
+        if (cap) {
+          cap.className = `explanation-box is-wrong`;
+          cap.innerHTML = `<strong>AI Deletion Failure (GDPR Art. 17 Gap):</strong> Deleting the record only from the source CRM leaves five downstream artifacts exposed. Without lineage propagation, snapshots, vector stores, weights, and logs continue holding the subject's data.`;
+        }
+      } else {
+        nodeIds.forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add(`is-purged`);
+        });
+        if (n1Sub) n1Sub.textContent = `Deleted / Crypto-Erased`;
+        if (n2Sub) n2Sub.textContent = `Per-Tenant Key Shred`;
+        if (n3Sub) n3Sub.textContent = `Cache Purged`;
+        if (n4aSub) n4aSub.textContent = `Vector Chunks Deleted`;
+        if (n4bSub) n4bSub.textContent = `SISA Unlearned / Retrained`;
+        if (n5Sub) n5Sub.textContent = `Logs Expired / Masked`;
+        if (cap) {
+          cap.className = `explanation-box is-correct`;
+          cap.innerHTML = `<strong>Complete Lineage-Driven Erasure:</strong> Data map + lineage identifies every dependent vector index, snapshot, and model version—enabling vector deletion, per-dataset crypto-shredding, and scheduled retraining or SISA unlearning.`;
+        }
+      }
+    }
+
+    function updatePetSelector(val) {
+      appState.petGoal = val;
+      renderPetSelector();
+      persistState();
+    }
+
+    function renderPetSelector() {
+      const sel = document.getElementById(`pet-goal-select`);
+      const res = document.getElementById(`pet-result`);
+      if (sel) sel.value = appState.petGoal;
+      if (!res) return;
+
+      const info = PET_OPTIONS[appState.petGoal] || PET_OPTIONS.restore;
+      res.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.5rem;">
+          <span class="tag tag-positive">${info.name}</span>
+          <span class="tag tag-info">Reversible: ${info.reversible}</span>
+        </div>
+        <p style="margin:0 0 0.45rem; font-size:0.9rem;"><strong>GDPR Status:</strong> ${info.gdprStatus}</p>
+        <p style="margin:0 0 0.45rem; font-size:0.9rem;">${info.detail}</p>
+        <p style="margin:0; font-size:0.85rem; color:var(--tertiary);"><strong>Watch out:</strong> ${info.weakness}</p>
+      `;
+    }
+
+    function syncEpsilonSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      appState.epsilon = Math.min(10, Math.max(0.5, num));
+      const numInput = document.getElementById(`dp-epsilon-number`);
+      if (numInput) numInput.value = appState.epsilon;
+      renderEpsilonExplorer();
+      persistState();
+    }
+
+    function syncEpsilonNumber(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      appState.epsilon = Math.min(10, Math.max(0.5, num));
+      const sliderInput = document.getElementById(`dp-epsilon-slider`);
+      if (sliderInput) sliderInput.value = appState.epsilon;
+      renderEpsilonExplorer();
+      persistState();
+    }
+
+    function renderEpsilonExplorer() {
+      const eps = appState.epsilon;
+      const sliderInput = document.getElementById(`dp-epsilon-slider`);
+      const numInput = document.getElementById(`dp-epsilon-number`);
+      if (sliderInput) sliderInput.value = eps;
+      if (numInput) numInput.value = eps;
+
+      const privacyPct = Math.round(Math.max(18, Math.min(97, 102 - eps * 8.4)));
+      const utilityPct = Math.round(Math.max(55, Math.min(96, 62 + eps * 3.4)));
+      const fairnessPct = Math.round(Math.max(18, Math.min(92, 95 - eps * 7.6)));
+
+      const privEl = document.getElementById(`dp-privacy-pct`);
+      const privBar = document.getElementById(`dp-privacy-bar`);
+      const utilEl = document.getElementById(`dp-utility-pct`);
+      const utilBar = document.getElementById(`dp-utility-bar`);
+      const fairEl = document.getElementById(`dp-fairness-risk`);
+      const fairBar = document.getElementById(`dp-fairness-bar`);
+      const badge = document.getElementById(`dp-strength-badge`);
+      const note = document.getElementById(`dp-note`);
+
+      if (privEl) privEl.textContent = `${privacyPct}%`;
+      if (privBar) privBar.style.width = `${privacyPct}%`;
+      if (utilEl) utilEl.textContent = `${utilityPct}%`;
+      if (utilBar) utilBar.style.width = `${utilityPct}%`;
+      if (fairBar) fairBar.style.width = `${fairnessPct}%`;
+
+      if (eps <= 1.5) {
+        if (badge) { badge.textContent = `Strong Guarantee (ε ≤ 1.5)`; badge.className = `tag tag-positive`; }
+        if (fairEl) fairEl.textContent = `High`;
+        if (note) note.textContent = `Strongest mathematical defense against membership inference and training-data extraction, at the cost of substantial gradient noise that disproportionately dampens rare subgroup signals.`;
+      } else if (eps <= 5.0) {
+        if (badge) { badge.textContent = `Moderate Guarantee (ε = ${eps})`; badge.className = `tag`; }
+        if (fairEl) fairEl.textContent = `Moderate`;
+        if (note) note.textContent = `Balanced DP-SGD regime. Remember that repeated training runs and queries accumulate total ε under composition—track your privacy budget.`;
+      } else {
+        if (badge) { badge.textContent = `Weak Practical Guarantee (ε = ${eps})`; badge.className = `tag tag-error`; }
+        if (fairEl) fairEl.textContent = `Low`;
+        if (note) note.textContent = `Common in large deep-learning deployments (ε ~ 8–10) to preserve high accuracy, but provides a much looser bound on individual memorization.`;
+      }
+    }
+
+    function selectThreatCase(id) {
+      appState.threatId = id;
+      renderThreatDiagnostic();
+      persistState();
+    }
+
+    function renderThreatDiagnostic() {
+      const btnWrap = document.getElementById(`threat-buttons`);
+      const detail = document.getElementById(`threat-detail`);
+      if (!btnWrap || !detail) return;
+
+      btnWrap.innerHTML = THREAT_CASES.map(function(t) {
+        const active = t.id === appState.threatId ? ` is-active` : ``;
+        return `<button type="button" class="pill-btn${active}" onclick="selectThreatCase('${t.id}')">${t.label}</button>`;
+      }).join(``);
+
+      const cur = THREAT_CASES.find(function(x) { return x.id === appState.threatId; }) || THREAT_CASES[0];
+      detail.innerHTML = `
+        <div class="aside-box" style="border-radius:var(--rounded);">
+          <div class="field-label" style="margin-bottom:0.3rem;">Attack Mechanism</div>
+          <p style="margin:0 0 0.7rem; font-size:0.93rem;">${cur.mechanism}</p>
+          <div class="field-label" style="margin-bottom:0.3rem; color:var(--error);">Why Common Controls Fail</div>
+          <p style="margin:0; font-size:0.9rem;">${cur.whyNaiveFails}</p>
+        </div>
+        <div class="aside-box" style="border-radius:var(--rounded); border-top-color:var(--positive);">
+          <div class="field-label" style="margin-bottom:0.3rem; color:var(--positive);">Effective Layered Controls</div>
+          <p style="margin:0; font-size:0.93rem;">${cur.controls}</p>
+        </div>
+      `;
+    }
+
+    function syncCollapseGenSlider(val) {
+      const g = parseInt(val, 10);
+      if (isNaN(g)) return;
+      appState.collapseGen = Math.min(6, Math.max(0, g));
+      const numEl = document.getElementById(`collapse-gen-number`);
+      if (numEl) numEl.value = appState.collapseGen;
+      renderCollapseChart();
+      persistState();
+    }
+
+    function syncCollapseGenNumber(val) {
+      const g = parseInt(val, 10);
+      if (isNaN(g)) return;
+      appState.collapseGen = Math.min(6, Math.max(0, g));
+      const slEl = document.getElementById(`collapse-gen-slider`);
+      if (slEl) slEl.value = appState.collapseGen;
+      renderCollapseChart();
+      persistState();
+    }
+
+    function setCollapseMix(mix) {
+      appState.collapseMix = mix;
+      renderCollapseChart();
+      persistState();
+    }
+
+    function gaussianY(x, mean, std, scale) {
+      const z = (x - mean) / std;
+      return scale * Math.exp(-0.5 * z * z);
+    }
+
+    function buildCurvePath(std, amp) {
+      let d = ``;
+      for (let i = 0; i <= 60; i++) {
+        const t = -3.2 + (6.4 * i) / 60;
+        const px = 45 + (i / 60) * 380;
+        const density = gaussianY(t, 0, std, amp) + 0.22 * gaussianY(t, -2.0, std * 0.9, amp) + 0.22 * gaussianY(t, 2.0, std * 0.9, amp);
+        const py = 185 - Math.min(135, density * 115);
+        d += (i === 0 ? `M ` : ` L `) + px.toFixed(1) + ` ` + py.toFixed(1);
+      }
+      return d;
+    }
+
+    function renderCollapseChart() {
+      const g = appState.collapseGen;
+      const mix = appState.collapseMix;
+      const slEl = document.getElementById(`collapse-gen-slider`);
+      const numEl = document.getElementById(`collapse-gen-number`);
+      if (slEl) slEl.value = g;
+      if (numEl) numEl.value = g;
+
+      const btnPure = document.getElementById(`mix-btn-pure`);
+      const btnMixed = document.getElementById(`mix-btn-mixed`);
+      if (btnPure) btnPure.classList.toggle(`is-active`, mix === `pure`);
+      if (btnMixed) btnMixed.classList.toggle(`is-active`, mix === `mixed`);
+
+      const basePath = document.getElementById(`collapse-baseline-path`);
+      const curPath = document.getElementById(`collapse-current-path`);
+      const legCur = document.getElementById(`collapse-legend-cur`);
+      const metrics = document.getElementById(`collapse-metrics`);
+
+      const baseD = buildCurvePath(0.85, 0.9);
+      if (basePath) basePath.setAttribute(`d`, baseD);
+
+      let std = 0.85;
+      let amp = 0.9;
+      let tailRetention = 100;
+      if (mix === `pure`) {
+        std = Math.max(0.24, 0.85 - g * 0.10);
+        amp = 0.9 + g * 0.08;
+        tailRetention = Math.max(6, Math.round(100 * Math.pow(0.64, g)));
+      } else {
+        std = Math.max(0.68, 0.85 - g * 0.025);
+        amp = 0.9 + g * 0.015;
+        tailRetention = Math.max(76, Math.round(100 - g * 3.8));
+      }
+
+      if (curPath) {
+        curPath.setAttribute(`d`, buildCurvePath(std, amp));
+        curPath.setAttribute(`stroke`, mix === `pure` && g >= 3 ? `var(--data-4)` : `var(--data-1)`);
+      }
+      if (legCur) {
+        legCur.textContent = `— Gen ${g} (${mix === `pure` ? `Pure Synthetic` : `Real Mixed`})`;
+      }
+      if (metrics) {
+        metrics.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+            <span class="field-label">Rare / Tail Pattern Retention</span>
+            <strong class="num-cell" style="font-size:1.1rem; color:${tailRetention < 50 ? `var(--error)` : `var(--positive)`};">${tailRetention}%</strong>
+          </div>
+          <p style="margin:0; font-size:0.88rem;">${
+            mix === `pure`
+              ? `At Generation ${g} of unlabeled synthetic recursion, rare bimodal tails collapse toward a narrow, distorted mean—erasing minority edge cases and amplifying generator errors.`
+              : `At Generation ${g} with provenance tagging and a verified human data reservoir retained in the mix, tail variance stays preserved and model collapse is mitigated.`
+          }</p>
+        `;
+      }
+    }
+
+    function selectKeyCustody(id) {
+      appState.keyCustodyId = id;
+      renderKeyCustody();
+      persistState();
+    }
+
+    function renderKeyCustody() {
+      const wrap = document.getElementById(`key-custody-pills`);
+      const detail = document.getElementById(`key-custody-detail`);
+      if (!wrap || !detail) return;
+
+      wrap.innerHTML = KEY_CUSTODY_MODELS.map(function(m) {
+        const active = m.id === appState.keyCustodyId ? ` is-active` : ``;
+        return `<button type="button" class="pill-btn${active}" onclick="selectKeyCustody('${m.id}')">${m.label}</button>`;
+      }).join(``);
+
+      const cur = KEY_CUSTODY_MODELS.find(function(x) { return x.id === appState.keyCustodyId; }) || KEY_CUSTODY_MODELS[3];
+      detail.innerHTML = `
+        <div class="aside-box" style="border-radius:var(--rounded);">
+          <div style="display:grid; gap:0.45rem; font-size:0.92rem;">
+            <div><strong>Key Generation:</strong> ${cur.whoGen}</div>
+            <div><strong>Key Material Location:</strong> ${cur.whereLives}</div>
+            <div><strong>Revocation Control:</strong> ${cur.revocation}</div>
+          </div>
+        </div>
+        <div class="aside-box" style="border-radius:var(--rounded);">
+          <p style="margin:0 0 0.5rem; font-size:0.92rem;"><strong>Trade-off:</strong> ${cur.tradeoff}</p>
+          <p style="margin:0; font-size:0.88rem; color:var(--secondary); font-weight:600;">Exam Cue: ${cur.examFit}</p>
+        </div>
+      `;
+    }
+
+    function updateSanitization() {
+      const mediaEl = document.getElementById(`san-media-select`);
+      const dispEl = document.getElementById(`san-disp-select`);
+      if (mediaEl) appState.sanMedia = mediaEl.value;
+      if (dispEl) appState.sanDisp = dispEl.value;
+      renderSanitization();
+      persistState();
+    }
+
+    function renderSanitization() {
+      const mediaEl = document.getElementById(`san-media-select`);
+      const dispEl = document.getElementById(`san-disp-select`);
+      const out = document.getElementById(`san-output`);
+      if (mediaEl) mediaEl.value = appState.sanMedia;
+      if (dispEl) dispEl.value = appState.sanDisp;
+      if (!out) return;
+
+      const m = appState.sanMedia;
+      const d = appState.sanDisp;
+      let badge = `Purge`;
+      let rec = ``;
+      let warn = ``;
+
+      if (m === `cloud`) {
+        badge = `Crypto-Shredding (Purge)`;
+        rec = `Use per-dataset or per-tenant CMK/HYOK keys and destroy all key copies (including backups/escrow), backed by provider SOC 2 / ISO 27001 physical media destruction attestations.`;
+        warn = `Ensure data was encrypted from initial write so no plaintext remnants exist.`;
+      } else if (m === `nvme` && d === `leaving_high`) {
+        badge = `Purge + Destroy`;
+        rec = `Execute Cryptographic Erase or NVMe Firmware Sanitize (Purge), followed by Disintegration, Incineration, or Melting (Destroy) with serialized Certificates of Destruction.`;
+        warn = `NIST SP 800-88 Rev. 2 warning: Overwriting fails due to SSD wear leveling; degaussing fails on flash; shredding/pulverizing alone should be avoided above the lowest security categories.`;
+      } else if (m === `nvme` && d === `internal_reuse`) {
+        badge = `Purge (Cryptographic / Firmware Sanitize)`;
+        rec = `Run NVMe Sanitize or Cryptographic Erase on self-encrypting drives (SEDs) and perform sample verification before reassigning GPU scratch arrays internally.`;
+        warn = `Do not rely on standard OS file deletion or single-pass overwrites.`;
+      } else if (m === `hdd` && d === `leaving_high`) {
+        badge = `Purge + Destroy`;
+        rec = `Cryptographic Erase / Firmware Sanitize or physical Disintegration / Incineration with chain-of-custody certificates.`;
+        warn = `Rev. 2 notes degaussing is NOT an approved Destroy technique and many degaussers fail on modern high-coercivity platters.`;
+      } else {
+        badge = `Clear or Purge`;
+        rec = `Overwrite all addressable sectors (Clear) or execute ATA Sanitize / Cryptographic Erase (Purge) prior to internal reuse.`;
+        warn = `Verify sanitization logs before re-provisioning.`;
+      }
+
+      out.innerHTML = `
+        <div style="margin-bottom:0.45rem;"><span class="tag tag-positive">Recommended: ${badge}</span></div>
+        <p style="margin:0 0 0.5rem; font-size:0.92rem;">${rec}</p>
+        <p style="margin:0; font-size:0.85rem; color:var(--error); font-weight:600;">${warn}</p>
+      `;
+    }
+
+    function selectPipelineGate(idx) {
+      appState.pipelineIdx = idx;
+      renderPipeline();
+      persistState();
+    }
+
+    function renderPipeline() {
+      const rail = document.getElementById(`pipeline-gates`);
+      const detail = document.getElementById(`pipeline-detail`);
+      if (!rail || !detail) return;
+
+      rail.innerHTML = PIPELINE_GATES.map(function(g, i) {
+        const active = i === appState.pipelineIdx ? ` is-active` : ``;
+        return `<button type="button" class="gate-btn${active}" onclick="selectPipelineGate(${i})"><span class="gate-code">${g.code}</span><span>${g.title}</span></button>`;
+      }).join(``);
+
+      const cur = PIPELINE_GATES[appState.pipelineIdx] || PIPELINE_GATES[0];
+      detail.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center; margin-bottom:0.5rem;">
+          <span class="tag tag-info">${cur.code} · ${cur.title}</span>
+          <span class="dossier-meta">Accountable / Executor: ${cur.owner}</span>
+        </div>
+        <p style="margin:0 0 0.5rem; font-size:0.94rem;"><strong>Required Controls:</strong> ${cur.checks}</p>
+        <p style="margin:0; font-size:0.88rem; color:var(--tertiary); font-weight:600;">Common Governance Failure: ${cur.trap}</p>
+      `;
+    }
+
+    function selectSupplyCase(id) {
+      appState.caseId = id;
+      renderSupplyCases();
+      persistState();
+    }
+
+    function renderSupplyCases() {
+      const wrap = document.getElementById(`case-buttons`);
+      const detail = document.getElementById(`case-detail`);
+      if (!wrap || !detail) return;
+
+      wrap.innerHTML = SUPPLY_CASES.map(function(c) {
+        const active = c.id === appState.caseId ? ` is-active` : ``;
+        return `<button type="button" class="pill-btn${active}" onclick="selectSupplyCase('${c.id}')">${c.label}</button>`;
+      }).join(``);
+
+      const cur = SUPPLY_CASES.find(function(x) { return x.id === appState.caseId; }) || SUPPLY_CASES[0];
+      detail.innerHTML = `
+        <p style="margin:0 0 0.55rem; font-size:0.93rem;"><strong>Incident:</strong> ${cur.what}</p>
+        <p style="margin:0; font-size:0.9rem; color:var(--secondary); font-weight:600;">Domain 3 Lesson: ${cur.lesson}</p>
+      `;
+    }
+
+    // =========================================================================
+    // 20-SCENARIO JUDGMENT TRAINER & READINESS CHECKLIST
+    // =========================================================================
+
+    function answerQuestion(qId, optIdx) {
+      appState.answers[String(qId)] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function setQuizFilter(val) {
+      appState.qFilter = val;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuizProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        const status = document.getElementById(`quiz-action-status`);
+        if (status) status.textContent = `Reset armed: click once more to clear all 20 scenario responses.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState.answers = {};
+      appState.qFilter = `all`;
+      const filterEl = document.getElementById(`quiz-filter-select`);
+      if (filterEl) filterEl.value = `all`;
+      const status = document.getElementById(`quiz-action-status`);
+      if (status) status.textContent = `All scenario answers cleared.`;
+      renderQuiz();
+      persistState();
+    }
+
+    function exportProgressReport() {
+      const answeredCount = Object.keys(appState.answers).length;
+      let correctCount = 0;
+      const lines = [
+        `DOMAIN 3: AI DATA, PRIVACY & MODEL SECURITY — STUDY REPORT`,
+        `===========================================================`,
+        ``
+      ];
+      QUIZ_QUESTIONS.forEach(function(q) {
+        const chosen = appState.answers[String(q.id)];
+        const isAnswered = typeof chosen === `number`;
+        const isCorrect = isAnswered && chosen === q.correct;
+        if (isCorrect) correctCount++;
+        const status = !isAnswered ? `UNANSWERED` : (isCorrect ? `CORRECT` : `MISSED`);
+        lines.push(`Q${q.id} [${q.subdomain}] (${status}): ${q.prompt}`);
+        if (isAnswered) lines.push(`  Your choice: ${q.options[chosen]}`);
+        lines.push(`  Correct answer: ${q.options[q.correct]}`);
+        lines.push(`  Rationale: ${q.explanation}`);
+        lines.push(``);
+      });
+      lines.splice(2, 0, `Score: ${correctCount} / 20 (${answeredCount} answered)`, ``);
+      const report = lines.join(`\n`);
+
+      const statusEl = document.getElementById(`quiz-action-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `domain3-study-report.txt`
+        });
+        if (statusEl) statusEl.textContent = `Downloaded domain3-study-report.txt (${correctCount}/20 correct).`;
+      } else {
+        if (statusEl) statusEl.textContent = `Summary ready: ${correctCount}/20 correct across ${answeredCount} answered scenarios.`;
+      }
+    }
+
+    function renderQuiz() {
+      let answered = 0;
+      let correct = 0;
+      const groups = {
+        '3.1-3.2': { label: `3.1–3.2 Governance & Privacy`, total: 0, correct: 0, answered: 0 },
+        '3.3-3.4': { label: `3.3–3.4 Training Data & Crypto`, total: 0, correct: 0, answered: 0 },
+        '3.5-3.7': { label: `3.5–3.7 Lifecycle, CIA & Supply`, total: 0, correct: 0, answered: 0 }
+      };
+
+      QUIZ_QUESTIONS.forEach(function(q) {
+        const g = groups[q.subdomain];
+        if (g) g.total++;
+        const chosen = appState.answers[String(q.id)];
+        if (typeof chosen === `number`) {
+          answered++;
+          if (g) g.answered++;
+          if (chosen === q.correct) {
+            correct++;
+            if (g) g.correct++;
+          }
+        }
+      });
+
+      const heroVal = document.getElementById(`hero-score-value`);
+      const heroNote = document.getElementById(`hero-score-note`);
+      const progLbl = document.getElementById(`quiz-progress-label`);
+      const scoreBig = document.getElementById(`quiz-score-big`);
+      const accBig = document.getElementById(`quiz-accuracy-big`);
+      const emptyHint = document.getElementById(`quiz-empty-hint`);
+      const filterEl = document.getElementById(`quiz-filter-select`);
+
+      if (filterEl) filterEl.value = appState.qFilter;
+      if (heroVal) heroVal.textContent = `${correct} / 20`;
+      if (heroNote) {
+        heroNote.textContent = answered === 0
+          ? `Complete the 20 judgment cases below; progress saves automatically.`
+          : `${answered} of 20 answered (${Math.round((correct / answered) * 100)}% accuracy).`;
+      }
+      if (progLbl) progLbl.textContent = `${answered} of 20 Answered`;
+      if (scoreBig) scoreBig.textContent = `${correct} / 20`;
+      if (accBig) accBig.textContent = answered > 0 ? `${Math.round((correct / answered) * 100)}%` : `—`;
+      if (emptyHint) {
+        emptyHint.textContent = answered === 0
+          ? `No scenarios answered yet. Pick an option on any case below to test your manager/advisor judgment.`
+          : `Showing ${appState.qFilter === `all` ? `all 20 scenarios` : `filtered scenarios`}. Your responses persist across sessions.`;
+      }
+
+      const breakdownEl = document.getElementById(`subdomain-breakdown`);
+      if (breakdownEl) {
+        breakdownEl.innerHTML = Object.keys(groups).map(function(k) {
+          const g = groups[k];
+          const pct = Math.round((g.correct / g.total) * 100);
+          return `
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:0.25rem;">
+                <span style="font-weight:600;">${g.label}</span>
+                <span class="num-cell">${g.correct}/${g.total}</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill ${pct >= 70 ? `bar-fill-good` : ``}" style="width:${pct}%;"></div></div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const filtered = QUIZ_QUESTIONS.filter(function(q) {
+        const chosen = appState.answers[String(q.id)];
+        const isAns = typeof chosen === `number`;
+        if (appState.qFilter === `unanswered`) return !isAns;
+        if (appState.qFilter === `missed`) return isAns && chosen !== q.correct;
+        if (appState.qFilter === `3.1-3.2` || appState.qFilter === `3.3-3.4` || appState.qFilter === `3.5-3.7`) {
+          return q.subdomain === appState.qFilter;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="figure-card">
+            <p style="margin:0 0 0.75rem;">No scenarios match this filter.</p>
+            <button type="button" class="btn btn-secondary" onclick="setQuizFilter('all')">Show All 20 Scenarios</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(function(q) {
+        const chosen = appState.answers[String(q.id)];
+        const isAnswered = typeof chosen === `number`;
+        const isCorrect = isAnswered && chosen === q.correct;
+        const statusTag = !isAnswered
+          ? `<span class="tag tag-info">Sub-domain ${q.subdomain}</span>`
+          : (isCorrect ? `<span class="tag tag-positive">Correct · ${q.subdomain}</span>` : `<span class="tag tag-error">Review Needed · ${q.subdomain}</span>`);
+
+        const optsHtml = q.options.map(function(opt, idx) {
+          let cls = `btn btn-choice`;
+          if (isAnswered) {
+            if (idx === q.correct) cls += ` is-correct`;
+            else if (idx === chosen) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuestion(${q.id}, ${idx})">${opt}</button>`;
+        }).join(``);
+
+        const expHtml = isAnswered
+          ? `<div class="explanation-box ${isCorrect ? `is-correct` : `is-wrong`}"><strong>${isCorrect ? `Correct:` : `Explanation:`}</strong> ${q.explanation}</div>`
+          : ``;
+
+        return `
+          <article class="question-card" id="question-${q.id}">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <span class="index-num">SCENARIO ${String(q.id).padStart(2, `0`)}</span>
+              ${statusTag}
+            </div>
+            <p style="margin:0; font-weight:600; font-size:1.02rem; line-height:1.5;">${q.prompt}</p>
+            <div style="display:grid; gap:0.45rem;">${optsHtml}</div>
+            ${expHtml}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleChecklistItem(idx) {
+      const pos = appState.checklist.indexOf(idx);
+      if (pos === -1) appState.checklist.push(idx);
+      else appState.checklist.splice(pos, 1);
+      renderChecklist();
+      persistState();
+    }
+
+    function renderChecklist() {
+      const wrap = document.getElementById(`checklist-container`);
+      const countEl = document.getElementById(`checklist-count`);
+      if (countEl) countEl.textContent = `${appState.checklist.length} / ${READINESS_ITEMS.length} Checked`;
+      if (!wrap) return;
+
+      wrap.innerHTML = READINESS_ITEMS.map(function(text, i) {
+        const checked = appState.checklist.indexOf(i) !== -1 ? ` checked` : ``;
+        return `
+          <label class="checklist-item">
+            <input type="checkbox"${checked} onchange="toggleChecklistItem(${i})">
+            <span style="font-size:0.93rem;">${text}</span>
+          </label>
+        `;
+      }).join(``);
+    }
+
+    function filterGlossary(query) {
+      const grid = document.getElementById(`glossary-grid`);
+      if (!grid) return;
+      const q = (query || ``).trim().toLowerCase();
+      const matches = GLOSSARY_ITEMS.filter(function(item) {
+        return item.term.toLowerCase().indexOf(q) !== -1 || item.def.toLowerCase().indexOf(q) !== -1;
+      });
+      if (matches.length === 0) {
+        grid.innerHTML = `<p style="margin:0; color:var(--on-surface-variant);">No glossary terms match "${query}". Clear the filter to show all ${GLOSSARY_ITEMS.length} terms.</p>`;
+        return;
+      }
+      grid.innerHTML = matches.map(function(item) {
+        return `
+          <div class="glossary-card">
+            <div class="glossary-term">${item.term}</div>
+            <div style="font-size:0.88rem; line-height:1.48;">${item.def}</div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & APP BOOTSTRAP
+    // =========================================================================
+
+    function setupScrollReveals() {
+      const nodes = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        nodes.forEach(function(n) { n.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function(n) { obs.observe(n); });
+    }
+
+    function renderAll() {
+      renderRoleResolver();
+      renderLineage();
+      renderPetSelector();
+      renderEpsilonExplorer();
+      renderThreatDiagnostic();
+      renderCollapseChart();
+      renderKeyCustody();
+      renderSanitization();
+      renderPipeline();
+      renderSupplyCases();
+      renderQuiz();
+      renderChecklist();
+      filterGlossary(``);
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+            if (!appState.answers || typeof appState.answers !== `object`) appState.answers = {};
+            if (!Array.isArray(appState.checklist)) appState.checklist = [];
+          }
+        } catch (err) {
+          // Use default state on load error
+        }
+      }
+
+      renderAll();
+      setupScrollReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

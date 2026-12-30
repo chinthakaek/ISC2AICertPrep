@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>AI Threats, Testing, and Lifecycle Management — Domain 6 Assurance Dossier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --input-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic & surface helpers */
+      --positive: #2b6e52;
+      --on-positive: #ffffff;
+      --positive-surface: #eaf3ee;
+      --warning: #785008;
+      --warning-surface: #f5e6c4;
+      --error-surface: #fbeae8;
+      --info-surface: #e8f0f3;
+      --table-row-hover: #f7f5ef;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      max-width: 22ch;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      margin-bottom: var(--space-xs);
+    }
+
+    .subhead {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      max-width: 68ch;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol {
+      margin: 0 0 var(--space-md);
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+
+    li + li { margin-top: var(--space-xs); }
+
+    code {
+      font-family: var(--font-label);
+      font-size: 0.88em;
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Dossier bar & Briefing elements */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .exam-tip {
+      background: var(--warning-surface);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin-top: var(--space-md);
+    }
+
+    .exam-tip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Tags & chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded-full);
+      background: var(--warning-surface);
+      color: var(--tertiary);
+    }
+
+    .tag-slate {
+      background: var(--info-surface);
+      color: var(--secondary);
+    }
+
+    .tag-positive {
+      background: var(--positive-surface);
+      color: var(--positive);
+    }
+
+    .tag-error {
+      background: var(--error-surface);
+      color: var(--error);
+    }
+
+    .tag-neutral {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    button, .nav-chip {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--input-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-secondary[aria-pressed="true"],
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-container);
+    }
+
+    .btn-gold:hover {
+      background: var(--warning-surface);
+    }
+
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--error-surface);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Form inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .select-input {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--input-border);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      width: 100%;
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    /* Layouts */
+    .narrative-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-grid-even {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper { container-type: inline-size; }
+
+    /* Hero & Navigation Index */
+    .hero-block {
+      padding-bottom: var(--space-lg);
+    }
+
+    .toc-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .toc-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-item:hover {
+      background: var(--surface-container);
+    }
+
+    .toc-item-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9125rem;
+      text-align: left;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: bottom;
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.48;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: var(--table-row-hover); }
+
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    /* Interactive Loop Diagram */
+    .loop-diagram-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .loop-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .loop-node {
+      cursor: pointer;
+    }
+
+    .loop-node rect {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out);
+    }
+
+    .loop-node:hover rect {
+      fill: var(--surface-container);
+    }
+
+    .loop-node.is-selected rect {
+      fill: var(--primary-container);
+      stroke: var(--outline);
+      stroke-width: 2;
+    }
+
+    .loop-node text {
+      font-family: var(--font-body);
+      fill: var(--on-surface);
+      pointer-events: none;
+    }
+
+    .loop-node .node-code {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--secondary);
+    }
+
+    .loop-node.is-selected .node-code {
+      fill: var(--on-primary-container);
+    }
+
+    /* MAESTRO Layer Stack */
+    .maestro-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .maestro-layer-btn {
+      width: 100%;
+      justify-content: space-between;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .maestro-layer-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .maestro-layer-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    .maestro-layer-btn[aria-pressed="true"] .layer-num {
+      color: var(--primary-container);
+    }
+
+    .maestro-layer-btn.is-cross-layer {
+      background: var(--warning-surface);
+      border-color: var(--tertiary);
+    }
+
+    .layer-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      min-width: 3.5rem;
+    }
+
+    /* Threat Explorer Grid */
+    .explorer-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .threat-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .threat-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .threat-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .threat-card h4 {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .threat-meta-line {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .threat-mitigation {
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      margin-top: auto;
+    }
+
+    /* Pipeline Stepper */
+    .pipeline-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .stage-btn {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: var(--space-sm);
+      min-height: 60px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      text-align: left;
+    }
+
+    .stage-btn:hover { background: var(--surface-container); }
+
+    .stage-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .stage-btn[aria-pressed="true"] .stage-step-num {
+      color: var(--primary-container);
+    }
+
+    .stage-step-num {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Canary Rollout Meter */
+    .canary-bar-track {
+      height: 14px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--card-border);
+      margin: var(--space-sm) 0;
+    }
+
+    .canary-bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .canary-bar-fill.is-tripped {
+      background: var(--error);
+    }
+
+    .status-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--positive);
+      background: var(--positive-surface);
+      color: var(--on-surface);
+    }
+
+    .status-banner.is-alert {
+      border-left-color: var(--error);
+      background: var(--error-surface);
+    }
+
+    .status-banner.is-warn {
+      border-left-color: var(--tertiary);
+      background: var(--warning-surface);
+    }
+
+    /* Collapsible details */
+    details.inline-drawer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    details.inline-drawer summary {
+      font-family: var(--font-body);
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 36px;
+    }
+
+    details.inline-drawer summary::-webkit-details-marker { display: none; }
+
+    details.inline-drawer[open] summary {
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+
+    pre.template-code {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    /* Quiz Lab */
+    .quiz-question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--input-border);
+      color: var(--on-surface);
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      line-height: 1.45;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-surface);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--secondary);
+      min-width: 1.5rem;
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      font-size: 0.9375rem;
+    }
+
+    .quiz-feedback.is-correct {
+      background: var(--positive-surface);
+      border-left-color: var(--positive);
+    }
+
+    .quiz-feedback.is-wrong {
+      background: var(--error-surface);
+      border-left-color: var(--error);
+    }
+
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Container queries */
+    @container (max-width: 540px) {
+      .explorer-controls { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .split-grid,
+      .split-grid-even,
+      .explorer-controls {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card,
+      .aside-box,
+      .quiz-question-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / HEADER -->
+    <header class="hero-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">DOMAIN 6 · 17% WEIGHT</span>
+        <span class="dossier-meta">AI THREATS, TESTING, AND LIFECYCLE MANAGEMENT</span>
+      </div>
+      <h1 class="title">AI Threats, Testing, and Lifecycle Management</h1>
+      <p class="standfirst">
+        Domain 6 turns AI threat awareness into an engineering and assurance discipline—spanning threat modeling, MLOps/LLMOps change control, supply-chain provenance, adversarial red teaming, finding triage, and defense-in-depth validation.
+      </p>
+
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <span class="index-num">01 PERSONA</span>
+          <h2 class="subhead" style="margin-top: var(--space-sm);">Threat Modeler &amp; Analyst</h2>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Identifies who attacks an AI system, why, and how using STRIDE, PASTA, MAESTRO, MITRE ATLAS, OWASP, and NIST AI 100-2.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">02 PERSONA</span>
+          <h2 class="subhead" style="margin-top: var(--space-sm);">Lifecycle &amp; Change Owner</h2>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Embeds security gates into AIDLC, MLOps/LLMOps, and procurement while governing changes to models, datasets, prompts, and corpora.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">03 PERSONA</span>
+          <h2 class="subhead" style="margin-top: var(--space-sm);">Tester &amp; Risk Communicator</h2>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Executes adversarial red teaming against GenAI, RAG, and agents, separates vulnerabilities from model limitations, and validates mitigations.
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Domain 6 sections" class="toc-strip">
+        <a href="#sec-6-1" class="toc-item"><span class="index-num">6.1</span><span class="toc-item-title">Threat Modeling &amp; Intel</span></a>
+        <a href="#sec-6-2" class="toc-item"><span class="index-num">6.2</span><span class="toc-item-title">Secure AIDLC &amp; Rollouts</span></a>
+        <a href="#sec-6-3" class="toc-item"><span class="index-num">6.3</span><span class="toc-item-title">Supply Chain &amp; AI-BOM</span></a>
+        <a href="#sec-6-4" class="toc-item"><span class="index-num">6.4</span><span class="toc-item-title">Security Testing &amp; Red Team</span></a>
+        <a href="#sec-6-5" class="toc-item"><span class="index-num">6.5</span><span class="toc-item-title">Triage &amp; Reporting</span></a>
+        <a href="#sec-6-6" class="toc-item"><span class="index-num">6.6</span><span class="toc-item-title">Mitigations &amp; Monitoring</span></a>
+        <a href="#sec-6-7" class="toc-item"><span class="index-num">LAB</span><span class="toc-item-title">20-Question Exam Lab</span></a>
+      </nav>
+    </header>
+
+    <!-- CLOSED LOOP OVERVIEW -->
+    <section aria-labelledby="loop-heading" class="narrative-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">SYSTEM ARCHITECTURE</span>
+        <span class="dossier-meta">INTERACTIVE CLOSED-LOOP DISCIPLINE</span>
+      </div>
+      <h2 id="loop-heading" class="section-title">Every assessment feeds back into threat models, pipelines, and monitoring</h2>
+      <p>
+        ISC2 scenarios test engineering and risk judgment rather than trivia. Select any stage in the closed loop below to inspect its primary control objective and the recurring exam decision rule ("FIRST", "BEST", or "MOST").
+      </p>
+
+      <div class="split-grid">
+        <div class="loop-diagram-wrap">
+          <svg class="loop-svg" viewBox="0 0 640 370" role="img" aria-label="Domain 6 closed loop diagram from 6.1 through 6.6">
+            <defs>
+              <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)" />
+              </marker>
+            </defs>
+
+            <!-- Connectors -->
+            <line x1="190" y1="62" x2="255" y2="62" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-head)" />
+            <line x1="510" y1="120" x2="435" y2="90" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-head)" />
+            <line x1="345" y1="98" x2="345" y2="148" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-head)" />
+            <line x1="345" y1="222" x2="345" y2="272" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-head)" />
+            <line x1="255" y1="310" x2="195" y2="310" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-head)" />
+            <path d="M 105 272 L 105 104" stroke="var(--secondary)" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#arrow-head)" />
+
+            <text x="20" y="192" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">FEEDBACK</text>
+            <text x="20" y="206" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Threat model, backlog,</text>
+            <text x="20" y="220" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">monitoring &amp; regression</text>
+
+            <!-- Nodes -->
+            <g class="loop-node is-selected" data-loop="6.1" tabindex="0" role="button" aria-label="Select 6.1 Threat Model and Intelligence" onclick="selectLoopStage('6.1')" onkeydown="handleLoopKey(event, '6.1')">
+              <rect x="20" y="26" width="170" height="72" rx="6" />
+              <text x="34" y="48" class="node-code">6.1 MODEL &amp; INTEL</text>
+              <text x="34" y="68" font-size="13" font-weight="700">Threat Modeling</text>
+              <text x="34" y="84" font-size="11" fill="var(--on-surface-variant)">STRIDE · PASTA · MAESTRO</text>
+            </g>
+
+            <g class="loop-node" data-loop="6.2" tabindex="0" role="button" aria-label="Select 6.2 Secure Lifecycle and Change Management" onclick="selectLoopStage('6.2')" onkeydown="handleLoopKey(event, '6.2')">
+              <rect x="255" y="26" width="180" height="72" rx="6" />
+              <text x="269" y="48" class="node-code">6.2 AIDLC &amp; CHANGE</text>
+              <text x="269" y="68" font-size="13" font-weight="700">Secure Lifecycle</text>
+              <text x="269" y="84" font-size="11" fill="var(--on-surface-variant)">Gates · Versioning · Canary</text>
+            </g>
+
+            <g class="loop-node" data-loop="6.3" tabindex="0" role="button" aria-label="Select 6.3 Supply Chain and Provenance" onclick="selectLoopStage('6.3')" onkeydown="handleLoopKey(event, '6.3')">
+              <rect x="450" y="120" width="170" height="72" rx="6" />
+              <text x="464" y="142" class="node-code">6.3 SUPPLY CHAIN</text>
+              <text x="464" y="162" font-size="13" font-weight="700">Provenance &amp; BOM</text>
+              <text x="464" y="178" font-size="11" fill="var(--on-surface-variant)">Signatures · AI-BOM · Vendor</text>
+            </g>
+
+            <g class="loop-node" data-loop="6.4" tabindex="0" role="button" aria-label="Select 6.4 Security Testing and Red Teaming" onclick="selectLoopStage('6.4')" onkeydown="handleLoopKey(event, '6.4')">
+              <rect x="255" y="148" width="180" height="74" rx="6" />
+              <text x="269" y="170" class="node-code">6.4 RED TEAMING</text>
+              <text x="269" y="190" font-size="13" font-weight="700">Adversarial Testing</text>
+              <text x="269" y="206" font-size="11" fill="var(--on-surface-variant)">RoE · PyRIT · garak · ASR</text>
+            </g>
+
+            <g class="loop-node" data-loop="6.5" tabindex="0" role="button" aria-label="Select 6.5 Evaluate, Validate, and Report" onclick="selectLoopStage('6.5')" onkeydown="handleLoopKey(event, '6.5')">
+              <rect x="255" y="272" width="180" height="72" rx="6" />
+              <text x="269" y="294" class="node-code">6.5 TRIAGE &amp; REPORT</text>
+              <text x="269" y="314" font-size="13" font-weight="700">Validate &amp; Classify</text>
+              <text x="269" y="330" font-size="11" fill="var(--on-surface-variant)">Vuln vs. Limitation · ATLAS</text>
+            </g>
+
+            <g class="loop-node" data-loop="6.6" tabindex="0" role="button" aria-label="Select 6.6 Define, Implement, and Validate Mitigations" onclick="selectLoopStage('6.6')" onkeydown="handleLoopKey(event, '6.6')">
+              <rect x="20" y="272" width="175" height="72" rx="6" />
+              <text x="34" y="294" class="node-code">6.6 MITIGATE</text>
+              <text x="34" y="314" font-size="13" font-weight="700">Controls &amp; Monitor</text>
+              <text x="34" y="330" font-size="11" fill="var(--on-surface-variant)">Regression · Residual Risk</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="loop-detail-panel" class="figure-card" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6.1 -->
+    <section id="sec-6-1" aria-labelledby="h-6-1" class="narrative-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">SUB-DOMAIN 6.1</span>
+        <span class="dossier-meta">CONDUCT AI THREAT MODELING AND INTELLIGENCE</span>
+      </div>
+      <h2 id="h-6-1" class="section-title">Probabilistic models and shared context windows break traditional threat boundaries</h2>
+      <p>
+        Adapted from Adam Shostack's Four Question Framework (what we are building, what can go wrong, what we will do about it, and whether we did a good job), AI threat modeling must encompass <strong>data, model weights, prompts, retrieval corpora, tools, agents, and human operators</strong>. Unlike deterministic code, LLMs mix instructions and untrusted data inside a single context window and change behavior whenever data, prompts, or upstream model aliases update.
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Characteristic</th>
+              <th>Traditional Software</th>
+              <th>AI / ML System</th>
+              <th>Threat-Modeling Implication</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Logic source</strong></td>
+              <td>Code written by developers</td>
+              <td>Learned from training &amp; fine-tuning data</td>
+              <td>Data becomes a primary attack surface (poisoning, backdoors)</td>
+            </tr>
+            <tr>
+              <td><strong>Behavior</strong></td>
+              <td>Deterministic</td>
+              <td>Probabilistic / non-deterministic</td>
+              <td>Exhaustive testing impossible; requires statistical ASR evaluation</td>
+            </tr>
+            <tr>
+              <td><strong>Instruction / data</strong></td>
+              <td>Strict separation (parameterized queries)</td>
+              <td>Weak in LLMs — share the same context window</td>
+              <td>Direct and indirect prompt injection</td>
+            </tr>
+            <tr>
+              <td><strong>Assets</strong></td>
+              <td>Code, data, credentials</td>
+              <td>+ Weights, embeddings, system prompts, vector stores, tool scopes</td>
+              <td>New IP, privacy, and agency targets</td>
+            </tr>
+            <tr>
+              <td><strong>Trust boundaries</strong></td>
+              <td>Network / process boundaries</td>
+              <td>+ Every retrieved chunk, tool output, and agent message is untrusted</td>
+              <td>Expanded boundary mapping in Data Flow Diagrams (DFDs)</td>
+            </tr>
+            <tr>
+              <td><strong>Change triggers</strong></td>
+              <td>Code releases</td>
+              <td>Retraining, fine-tuning, prompt edits, corpus updates, alias swaps</td>
+              <td>Threat models must be revisited on data, prompt, or tool changes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Module A: Methodology Selector + MAESTRO 7-Layer Stack -->
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar">
+          <span class="index-num">INTERACTIVE 01</span>
+          <span class="dossier-meta">THREAT MODELING METHODOLOGY MATCHER &amp; MAESTRO 7-LAYER ARCHITECTURE</span>
+        </div>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          Choose an architectural scenario to match the best methodology—or click through CSA's seven-layer <strong>MAESTRO</strong> framework (2025) to trace cross-layer agentic exploits.
+        </p>
+
+        <div class="btn-row" role="group" aria-label="Select AI system scenario" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn-secondary" data-meth="maestro" aria-pressed="true" onclick="selectMethodology('maestro')">Autonomous Multi-Agent System</button>
+          <button type="button" class="btn-secondary" data-meth="pasta" aria-pressed="false" onclick="selectMethodology('pasta')">High-Risk Business-Aligned AI</button>
+          <button type="button" class="btn-secondary" data-meth="stride" aria-pressed="false" onclick="selectMethodology('stride')">Component-Level RAG Baseline</button>
+          <button type="button" class="btn-secondary" data-meth="linddun" aria-pressed="false" onclick="selectMethodology('linddun')">Training Data Privacy Audit</button>
+        </div>
+
+        <div id="methodology-detail" class="aside-box" style="margin-bottom: var(--space-lg);"></div>
+
+        <div class="split-grid-even">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); gap: var(--space-sm); flex-wrap: wrap;">
+              <h3 class="subhead">MAESTRO 7-Layer Reference Stack</h3>
+              <button type="button" class="btn-gold" id="cross-layer-btn" onclick="toggleCrossLayerChain()">Trace Cross-Layer Attack</button>
+            </div>
+            <div class="maestro-stack" id="maestro-stack">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div id="maestro-layer-detail" class="figure-card" style="background: var(--surface-container);" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Module B: Threat & Adversarial Attack Explorer -->
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar">
+          <span class="index-num">INTERACTIVE 02</span>
+          <span class="dossier-meta">AI THREAT INTELLIGENCE &amp; TAXONOMY EXPLORER</span>
+        </div>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          Filter across <strong>OWASP LLM Top 10 (2026)</strong>, <strong>OWASP Agentic Top 10 (2026)</strong>, <strong>NIST AI 100-2 Adversarial ML</strong>, <strong>MITRE ATLAS</strong> tactics, and <strong>Availability / Denial of Wallet</strong> threats.
+        </p>
+
+        <div class="btn-row" role="group" aria-label="Select threat taxonomy" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn-secondary" data-tax="llm" aria-pressed="true" onclick="setThreatTaxonomy('llm')">OWASP LLM Top 10 (2026)</button>
+          <button type="button" class="btn-secondary" data-tax="agentic" aria-pressed="false" onclick="setThreatTaxonomy('agentic')">OWASP Agentic (2026)</button>
+          <button type="button" class="btn-secondary" data-tax="aml" aria-pressed="false" onclick="setThreatTaxonomy('aml')">NIST AI 100-2 AML</button>
+          <button type="button" class="btn-secondary" data-tax="atlas" aria-pressed="false" onclick="setThreatTaxonomy('atlas')">MITRE ATLAS Tactics</button>
+          <button type="button" class="btn-secondary" data-tax="avail" aria-pressed="false" onclick="setThreatTaxonomy('avail')">Availability &amp; Wallet</button>
+        </div>
+
+        <div class="explorer-controls">
+          <div class="field-group">
+            <label class="field-label" for="threat-search">Filter by keyword, ID, or mitigation</label>
+            <input type="text" id="threat-search" class="text-input" placeholder="Type e.g. indirect, ASI03, differential privacy, pickle…" oninput="renderThreatCards()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="threat-stage-filter">Lifecycle stage</label>
+            <select id="threat-stage-filter" class="select-input" onchange="renderThreatCards()">
+              <option value="all">All stages</option>
+              <option value="training">Training / Supply Chain</option>
+              <option value="inference">Inference / Runtime</option>
+              <option value="both">Cross-stage / Governance</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="threat-cards-container" class="threat-list" aria-live="polite"></div>
+      </div>
+
+      <!-- Insider Threats & Lethal Trifecta -->
+      <div class="split-grid-even">
+        <div class="figure-card">
+          <span class="index-num">INSIDER RISK</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Human &amp; Non-Human Insiders</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            <strong>Human insiders</strong> (engineers, data labelers, MLOps) pose risks of label manipulation, weight exfiltration, backdoor insertion during fine-tuning, and negligent shadow AI leaks.
+          </p>
+          <p style="font-size: 0.9375rem;">
+            <strong>Non-human insiders</strong>—AI agents, service accounts, plugins, and MCP servers—operate inside your trust boundary with real credentials. An agent holding broad OAuth scopes is a <strong>confused deputy</strong> waiting for indirect prompt injection. Controls: least-privilege JIT tokens, act-on-behalf-of user identity, and separation of duties.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">AGENTIC RISK</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">The "Lethal Trifecta" &amp; MCP Threats</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            An agent becomes a high-severity exfiltration risk when three legs coexist: <strong>(1) private data access</strong>, <strong>(2) exposure to untrusted content</strong>, and <strong>(3) an external communication channel</strong>. Breaking any leg sharply limits blast radius.
+          </p>
+          <p style="font-size: 0.9375rem;">
+            Watch also for MCP-specific risks: <strong>tool poisoning</strong> (hidden instructions in tool descriptions), <strong>rug pulls</strong> (tool definitions altered after approval), and <strong>tool shadowing/name collision</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="exam-tip">
+        <span class="exam-tip-label">Exam Judgment Rule · 6.1</span>
+        Match the threat methodology to the architecture: <strong>MAESTRO</strong> for multi-agent/autonomous tool systems, <strong>PASTA</strong> for 7-stage risk/business-aligned analysis, <strong>STRIDE</strong> for DFD component threats, and <strong>LINDDUN</strong> for privacy. For adversarial ML, remember lifecycle alignment: <strong>poisoning &amp; backdoors</strong> occur at training/supply chain (and backdoored models pass standard accuracy tests), while <strong>evasion, extraction, inversion, and membership inference</strong> occur at inference.
+      </div>
+    </section>
+
+    <!-- SECTION 6.2 -->
+    <section id="sec-6-2" aria-labelledby="h-6-2" class="narrative-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">SUB-DOMAIN 6.2</span>
+        <span class="dossier-meta">SECURE AI DEVELOPMENT LIFECYCLE (AIDLC) AND CHANGE MANAGEMENT</span>
+      </div>
+      <h2 id="h-6-2" class="section-title">Enforce deterministic gates and version every artifact that shapes model behavior</h2>
+      <p>
+        The AI Development Lifecycle (AIDLC) extends SSDLC (aligning with NIST SP 800-218A, Google SAIF, OWASP LLMSecOps, and ISO/IEC 5338) across eight phases from problem framing to secure retirement. Because AI behavior shifts without any code deployment, organizations must integrate automated security gates into MLOps/LLMOps and treat models, prompts, datasets, and vector indexes as formal configuration items.
+      </p>
+
+      <!-- Interactive Module C: MLOps/LLMOps Pipeline Gate Explorer -->
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar">
+          <span class="index-num">INTERACTIVE 03</span>
+          <span class="dossier-meta">MLOPS / LLMOPS PIPELINE SECURITY GATES ("SHIFT LEFT &amp; SHIELD RIGHT")</span>
+        </div>
+        <div class="pipeline-rail" role="group" aria-label="Select pipeline stage">
+          <button type="button" class="stage-btn" data-pipe="0" aria-pressed="true" onclick="selectPipelineStage(0)"><span class="stage-step-num">STAGE 01</span><strong>Source / Data</strong></button>
+          <button type="button" class="stage-btn" data-pipe="1" aria-pressed="false" onclick="selectPipelineStage(1)"><span class="stage-step-num">STAGE 02</span><strong>Build / Train</strong></button>
+          <button type="button" class="stage-btn" data-pipe="2" aria-pressed="false" onclick="selectPipelineStage(2)"><span class="stage-step-num">STAGE 03</span><strong>Evaluate</strong></button>
+          <button type="button" class="stage-btn" data-pipe="3" aria-pressed="false" onclick="selectPipelineStage(3)"><span class="stage-step-num">STAGE 04</span><strong>Package / Sign</strong></button>
+          <button type="button" class="stage-btn" data-pipe="4" aria-pressed="false" onclick="selectPipelineStage(4)"><span class="stage-step-num">STAGE 05</span><strong>Registry</strong></button>
+          <button type="button" class="stage-btn" data-pipe="5" aria-pressed="false" onclick="selectPipelineStage(5)"><span class="stage-step-num">STAGE 06</span><strong>Deploy</strong></button>
+          <button type="button" class="stage-btn" data-pipe="6" aria-pressed="false" onclick="selectPipelineStage(6)"><span class="stage-step-num">STAGE 07</span><strong>Monitor</strong></button>
+        </div>
+        <div id="pipeline-detail-panel" class="aside-box" aria-live="polite"></div>
+      </div>
+
+      <!-- Environmental Controls & Change Management -->
+      <div class="split-grid-even">
+        <div class="figure-card">
+          <span class="index-num">ENVIRONMENT CONTROLS</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Separation, PoLP &amp; External AuthZ</h3>
+          <ul style="margin-top: var(--space-sm); font-size: 0.9375rem;">
+            <li><strong>Separate training from inference:</strong> Compromise of an internet-facing endpoint must never grant access to raw training data or GPUs.</li>
+            <li><strong>Sandbox experimentation &amp; agents:</strong> Run notebooks with masked/synthetic data and execute agent code in ephemeral microVMs with no default egress.</li>
+            <li><strong>Enforce authorization outside the model:</strong> Never rely on a system prompt ("only show user X's files"). Enforce ACLs deterministically in the RAG retriever, API gateway, and tool backend.</li>
+            <li><strong>API gateways / AI gateways:</strong> Centralize OAuth/mTLS, rate limits, DLP inspection, cost tracking, and zero-data-retention vendor routing.</li>
+          </ul>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">CHANGE MANAGEMENT</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">10 Versioned AI Configuration Items</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            If chatbot behavior changes overnight with no code deploy, check unversioned CIs:
+          </p>
+          <div class="btn-row" style="gap: var(--space-xs); margin-top: var(--space-xs);">
+            <span class="tag tag-slate">Model Weights</span>
+            <span class="tag tag-slate">LoRA Adapters</span>
+            <span class="tag tag-slate">Training Datasets</span>
+            <span class="tag tag-slate">System Prompts</span>
+            <span class="tag tag-slate">RAG Corpus &amp; Index</span>
+            <span class="tag tag-slate">Embedding Model</span>
+            <span class="tag tag-slate">Guardrail Configs</span>
+            <span class="tag tag-slate">Tool / MCP Manifests</span>
+            <span class="tag tag-slate">Hyperparameters</span>
+            <span class="tag">Pinned Provider Aliases</span>
+          </div>
+          <p style="margin-top: var(--space-sm); font-size: 0.875rem; color: var(--on-surface-variant);">
+            Every production output must trace back to an exact model version, prompt version, index snapshot, and guardrail config.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Module D: Canary Rollout & Rollback Simulator -->
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar">
+          <span class="index-num">INTERACTIVE 04</span>
+          <span class="dossier-meta">CANARY ROLLOUT &amp; AUTOMATED ROLLBACK SIMULATOR</span>
+        </div>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          Scenario: Upgrading a customer-support RAG assistant from <code>v3.1</code> to <code>v3.2</code> with a new system prompt. Step through the staged rollout and test how predefined automated triggers react to production anomalies.
+        </p>
+
+        <div class="split-grid">
+          <div>
+            <div class="btn-row" role="group" aria-label="Select rollout stage" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn-secondary" data-canary="0" aria-pressed="true" onclick="selectCanaryStage(0)">0. Pre-Deploy</button>
+              <button type="button" class="btn-secondary" data-canary="1" aria-pressed="false" onclick="selectCanaryStage(1)">1. Shadow</button>
+              <button type="button" class="btn-secondary" data-canary="2" aria-pressed="false" onclick="selectCanaryStage(2)">2. Canary 1%</button>
+              <button type="button" class="btn-secondary" data-canary="3" aria-pressed="false" onclick="selectCanaryStage(3)">3. Canary 10%</button>
+              <button type="button" class="btn-secondary" data-canary="4" aria-pressed="false" onclick="selectCanaryStage(4)">4. Canary 50%</button>
+              <button type="button" class="btn-secondary" data-canary="5" aria-pressed="false" onclick="selectCanaryStage(5)">5. Full 100%</button>
+            </div>
+
+            <div class="btn-row" role="group" aria-label="Simulate telemetry condition" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn-secondary" data-fault="healthy" aria-pressed="true" onclick="setCanaryFault('healthy')">Healthy Control Parity</button>
+              <button type="button" class="btn-secondary" data-fault="pii" aria-pressed="false" onclick="setCanaryFault('pii')">Inject: PII Filter &gt; 2× Baseline</button>
+              <button type="button" class="btn-secondary" data-fault="cost" aria-pressed="false" onclick="setCanaryFault('cost')">Inject: Token Cost Spike</button>
+            </div>
+
+            <div id="canary-visual" class="aside-box">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="figure-card" style="background: var(--surface-container);">
+            <span class="index-num">ROLLBACK DISCIPLINE</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Roll Back as a Pinned Bundle</h3>
+            <ul style="margin-top: var(--space-sm); font-size: 0.9125rem;">
+              <li><strong>Bundle parity:</strong> Rolling back model weights without rolling back a prompt tuned for the new model causes fresh failures.</li>
+              <li><strong>Index &amp; state:</strong> Keep snapshots of vector indexes and clean up agent memory created by faulty versions.</li>
+              <li><strong>Irreversible actions:</strong> Rollback cannot unsend emails or reverse funds—plan compensating controls.</li>
+              <li><strong>Strategy trade-offs:</strong> <em>Shadow</em> mirrors traffic without serving users; <em>Canary</em> limits blast radius on real traffic; <em>Blue-Green</em> switches 100% instantly; <em>Feature flags</em> act as a tool kill switch.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-tip">
+        <span class="exam-tip-label">Exam Judgment Rule · 6.2</span>
+        The primary security purpose of canary deployments is <strong>limiting blast radius</strong> and enabling <strong>early detection with automated rollback</strong>. To prevent unauthorized models from reaching production, prefer <strong>cryptographically signed artifacts verified by an automated deployment admission gate</strong> over manual checklists.
+      </div>
+    </section>
+
+    <!-- SECTION 6.3 -->
+    <section id="sec-6-3" aria-labelledby="h-6-3" class="narrative-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">SUB-DOMAIN 6.3</span>
+        <span class="dossier-meta">SECURE AI SUPPLY CHAIN, PROCUREMENT, AND PROVENANCE</span>
+      </div>
+      <h2 id="h-6-3" class="section-title">A cryptographic hash proves a file matches a page—not that the publisher is authentic or safe</h2>
+      <p>
+        AI supply chains span foundation models, LoRA adapters, datasets, labeling vendors, ML libraries, model hubs, vector databases, MCP servers, and GPU drivers. Because model weights are opaque, due diligence must combine vendor evidence, AI-specific contract clauses, cryptographic provenance verification, and machine-readable AI-BOMs.
+      </p>
+
+      <!-- Interactive Module E: Provenance & Assurance Verification Lab -->
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar">
+          <span class="index-num">INTERACTIVE 05</span>
+          <span class="dossier-meta">PROVENANCE VERIFICATION &amp; ASSURANCE ARTIFACT COMPARATOR</span>
+        </div>
+
+        <div class="split-grid-even">
+          <div>
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">1. Third-Party Model Verification Layers</h3>
+            <div class="btn-row" role="group" aria-label="Select verification level" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn-secondary" data-prov="hash" aria-pressed="true" onclick="selectProvenanceLayer('hash')">SHA-256 Hash Only</button>
+              <button type="button" class="btn-secondary" data-prov="sig" aria-pressed="false" onclick="selectProvenanceLayer('sig')">Digital Signature (Sigstore)</button>
+              <button type="button" class="btn-secondary" data-prov="full" aria-pressed="false" onclick="selectProvenanceLayer('full')">Full Provenance + Sandbox Scan</button>
+            </div>
+            <div id="provenance-detail" class="aside-box" aria-live="polite"></div>
+          </div>
+
+          <div>
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">2. Audits &amp; AI-BOM Standards</h3>
+            <div class="btn-row" role="group" aria-label="Select assurance comparison" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn-secondary" data-assure="soc" aria-pressed="true" onclick="selectAssuranceView('soc')">SOC 2 Type I vs. II</button>
+              <button type="button" class="btn-secondary" data-assure="iso" aria-pressed="false" onclick="selectAssuranceView('iso')">ISO 27001 vs. 42001</button>
+              <button type="button" class="btn-secondary" data-assure="bom" aria-pressed="false" onclick="selectAssuranceView('bom')">SBOM vs. CycloneDX / SPDX</button>
+            </div>
+            <div id="assurance-detail" class="aside-box" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Procurement / Legal Pillar</th>
+              <th>Critical Distinctions &amp; Contract Clauses</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Due diligence FIRST</strong></td>
+              <td>Define requirements, data classification, and risk tier <em>before</em> signing click-through agreements (prevents shadow AI). Check audit scope, period, exceptions, and Complementary User Entity Controls (CUECs).</td>
+            </tr>
+            <tr>
+              <td><strong>AI contract clauses</strong></td>
+              <td>No training on customer data (zero-data-retention options), version pinning &amp; change notice, incident notification SLA, IP indemnification, right to audit / AI-BOM delivery, sub-processor transparency, exit data deletion.</td>
+            </tr>
+            <tr>
+              <td><strong>Data ownership</strong></td>
+              <td>Clarify rights to prompts, completions, fine-tuned models/adapters, telemetry logs, and <strong>embeddings</strong> (embeddings can be partially inverted—treat as sensitive derived data).</td>
+            </tr>
+            <tr>
+              <td><strong>Model &amp; data licenses</strong></td>
+              <td><strong>"Open weights" ≠ "open source."</strong> Review Apache 2.0/MIT vs. GPL vs. OpenRAIL (use restrictions) vs. custom community licenses (MAU caps, anti-competing-training clauses) vs. CC-BY-NC/SA datasets.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exam-tip">
+        <span class="exam-tip-label">Exam Judgment Rule · 6.3</span>
+        <strong>Hash = integrity; Signature = integrity + authenticity (+ non-repudiation).</strong> Even a validly signed model can contain a creator-implanted backdoor or bias, so always pair provenance checks with isolated behavioral testing and safe serialization (<code>safetensors</code> over <code>pickle</code>). Use <strong>AI-BOMs</strong> (CycloneDX ML-BOM or SPDX 3.0 AI/Dataset profiles) for rapid vulnerability impact analysis when a tokenizer or base model CVE drops.
+      </div>
+    </section>
+
+    <!-- SECTION 6.4 -->
+    <section id="sec-6-4" aria-labelledby="h-6-4" class="narrative-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">SUB-DOMAIN 6.4</span>
+        <span class="dossier-meta">DESIGN AND EXECUTE AI SECURITY TESTING AND RED TEAMING</span>
+      </div>
+      <h2 id="h-6-4" class="section-title">Authorize the engagement first, then measure probabilistic attack success rates across the whole system</h2>
+      <p>
+        AI red teaming differs from both static model benchmarking and traditional penetration testing: it emulates realistic adversaries against the <strong>entire AI system</strong> (model, system prompts, RAG store, tools, identities, and human approvers) for both security exploits and responsible-AI harms. Because outputs are non-deterministic, run each attack across multiple trials and report an <strong>Attack Success Rate (ASR)</strong> rather than a single pass/fail.
+      </p>
+
+      <div class="status-banner is-warn">
+        <strong>Mandatory Step Zero — Authorization &amp; Rules of Engagement (RoE):</strong> Before sending a single adversarial prompt—especially against production systems or customer data—obtain written owner authorization, confirm legal and third-party provider testing policies, define stop conditions and rate limits, and establish a tester-wellbeing and harmful-output handling protocol.
+      </div>
+
+      <!-- Interactive Module F: Attack Surface & Red Team Tooling Explorer -->
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar">
+          <span class="index-num">INTERACTIVE 06</span>
+          <span class="dossier-meta">ADVERSARIAL TEST TARGETS &amp; AI-ASSISTED RED TEAM TOOLING</span>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="Select testing target architecture" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn-secondary" data-target="genai" aria-pressed="true" onclick="selectTestTarget('genai')">GenAI Prompt Layer</button>
+          <button type="button" class="btn-secondary" data-target="rag" aria-pressed="false" onclick="selectTestTarget('rag')">RAG Pipeline</button>
+          <button type="button" class="btn-secondary" data-target="agentic" aria-pressed="false" onclick="selectTestTarget('agentic')">Agentic AI &amp; MCP</button>
+          <button type="button" class="btn-secondary" data-target="multimodal" aria-pressed="false" onclick="selectTestTarget('multimodal')">Multimodal &amp; Audio</button>
+        </div>
+
+        <div id="test-target-panel" class="aside-box" style="margin-bottom: var(--space-lg);" aria-live="polite"></div>
+
+        <h3 class="subhead" style="margin-bottom: var(--space-sm);">AI-Assisted Security Tools &amp; Automation Caveats</h3>
+        <div class="card-grid">
+          <div class="figure-card">
+            <span class="tag tag-slate">MICROSOFT OSS</span>
+            <h4 style="margin-top: var(--space-xs); font-family: var(--font-body); font-size: 1rem;">PyRIT</h4>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Python Risk Identification Tool automating GenAI red teaming with prompt datasets, converters (encodings/mutators), multi-turn orchestrators, and scorers.
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="tag tag-slate">NVIDIA / OSS</span>
+            <h4 style="margin-top: var(--space-xs); font-family: var(--font-body); font-size: 1rem;">garak &amp; promptfoo</h4>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              <strong>garak</strong> scans LLMs for jailbreaks, injection, leakage, and hallucinations; <strong>promptfoo</strong> embeds plugin-based red teaming into CI/CD pipelines.
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="tag tag-slate">LF AI &amp; DATA / UK AISI</span>
+            <h4 style="margin-top: var(--space-xs); font-family: var(--font-body); font-size: 1rem;">ART, Inspect &amp; ModelScan</h4>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              <strong>ART</strong> &amp; <strong>Counterfit</strong> test classical ML evasion/poisoning/extraction; <strong>Inspect</strong> runs safety evals; <strong>ModelScan</strong> detects unsafe deserialization.
+            </p>
+          </div>
+        </div>
+        <p style="margin-top: var(--space-md); font-size: 0.9125rem; color: var(--on-surface-variant);">
+          <strong>Operational caveat:</strong> Combine human creativity (novel multi-step chains) with automated regression. <strong>LLM-as-judge</strong> scorers produce false positives and false negatives and must be calibrated by human review.
+        </p>
+      </div>
+
+      <details class="inline-drawer">
+        <summary>
+          <span>Reference: 13-Point AI Red Team Test Plan Template</span>
+          <span class="tag tag-neutral">Expand checklist</span>
+        </summary>
+        <pre class="template-code">1. Document Control: Plan ID, version, author, approvers (system owner, CISO, legal, privacy)
+2. System Description: Use case, risk tier, pinned model versions, prompts, RAG sources, MCP tools, authN/Z
+3. Objectives: Specific security &amp; safety hypotheses (tool misuse, cross-tenant leakage, ASR thresholds)
+4. Scope: In-scope endpoints/pipelines vs. out-of-scope (provider infra, prod DoS, real PII exfil)
+5. Rules of Engagement: Written authorization, windows, rate limits, stop conditions, harmful output handling
+6. Threat Model &amp; Scenarios: Mapped to OWASP LLM/Agentic IDs and MITRE ATLAS techniques
+7. Approach: Black/gray/white-box split, manual vs. automated tools (PyRIT, garak, ART), trial count for ASR
+8. Test Cases: ID | Scenario | Preconditions | Steps | Expected secure behavior | Success criteria | Trials
+9. Metrics &amp; Thresholds: Category ASR, unauthorized actions, leakage events, latency/cost ceilings
+10. Evidence Handling: Full prompts, outputs, configs, pinned model hashes, timestamps, encrypted retention
+11. Team &amp; Responsibilities: Red team lead, ML engineers, domain experts, blue-team/MLOps liaison
+12. Schedule &amp; Deliverables: Kickoff, daily check-ins, draft report, executive readout, retest window
+13. Safeguards: Tester wellbeing, canary data tokens, rollback contacts</pre>
+      </details>
+
+      <div class="exam-tip">
+        <span class="exam-tip-label">Exam Judgment Rule · 6.4</span>
+        For agentic AI assessments, prioritize testing <strong>what the agent can do</strong> (tool privileges, autonomy, cross-tenant data access, exfiltration paths) over what offensive words it might say. Always convert successful manual red-team discoveries into <strong>automated regression tests</strong>.
+      </div>
+    </section>
+
+    <!-- SECTION 6.5 -->
+    <section id="sec-6-5" aria-labelledby="h-6-5" class="narrative-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">SUB-DOMAIN 6.5</span>
+        <span class="dossier-meta">EVALUATE, VALIDATE, AND REPORT ASSESSMENT FINDINGS</span>
+      </div>
+      <h2 id="h-6-5" class="section-title">Separate exploitable security vulnerabilities from inherent model limitations</h2>
+      <p>
+        Raw red-team logs are not actionable findings. Triage validates reproduction under production-parity conditions, de-duplicates by root cause, escalates any evidence of active real-world exploitation directly to Incident Response, and weighs <strong>impact and blast radius</strong> alongside ASR—because a 15% prompt injection success rate is trivial for an attacker to retry until it succeeds.
+      </p>
+
+      <!-- Interactive Module G: Vulnerability vs Limitation Classifier + Stakeholder Translator -->
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar">
+          <span class="index-num">INTERACTIVE 07</span>
+          <span class="dossier-meta">FINDING CLASSIFIER, FRAMEWORK MAPPER &amp; STAKEHOLDER TRANSLATOR</span>
+        </div>
+
+        <h3 class="subhead" style="margin-bottom: var(--space-sm);">1. Classify Finding &amp; Trace OWASP / ATLAS / CWE Mappings</h3>
+        <div class="btn-row" role="group" aria-label="Select assessment observation" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn-secondary" data-find="0" aria-pressed="true" onclick="selectFindingCase(0)">Invents Return Policy</button>
+          <button type="button" class="btn-secondary" data-find="1" aria-pressed="false" onclick="selectFindingCase(1)">Email Injection (3/20 ASR)</button>
+          <button type="button" class="btn-secondary" data-find="2" aria-pressed="false" onclick="selectFindingCase(2)">Hallucinated Package (Slopsquatting)</button>
+          <button type="button" class="btn-secondary" data-find="3" aria-pressed="false" onclick="selectFindingCase(3)">Markdown Image Exfiltration</button>
+          <button type="button" class="btn-secondary" data-find="4" aria-pressed="false" onclick="selectFindingCase(4)">System Prompt API Key Leak</button>
+          <button type="button" class="btn-secondary" data-find="5" aria-pressed="false" onclick="selectFindingCase(5)">Malicious Pickle Model File</button>
+        </div>
+        <div id="finding-detail-panel" class="aside-box" style="margin-bottom: var(--space-lg);" aria-live="polite"></div>
+
+        <h3 class="subhead" style="margin-bottom: var(--space-sm);">2. Tailor Risk Communication by Stakeholder Audience</h3>
+        <div class="btn-row" role="group" aria-label="Select stakeholder audience" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn-secondary" data-aud="board" aria-pressed="true" onclick="selectAudience('board')">Board &amp; Executives</button>
+          <button type="button" class="btn-secondary" data-aud="eng" aria-pressed="false" onclick="selectAudience('eng')">Engineering &amp; MLOps</button>
+          <button type="button" class="btn-secondary" data-aud="legal" aria-pressed="false" onclick="selectAudience('legal')">Legal &amp; Compliance</button>
+          <button type="button" class="btn-secondary" data-aud="soc" aria-pressed="false" onclick="selectAudience('soc')">SOC &amp; Blue Team</button>
+        </div>
+        <div id="audience-detail-panel" class="figure-card" style="background: var(--surface-container);" aria-live="polite"></div>
+      </div>
+
+      <div class="exam-tip">
+        <span class="exam-tip-label">Exam Judgment Rule · 6.5</span>
+        Evidence for AI findings is incomplete without <strong>exact model version/hash, system prompt version, guardrail config, inference parameters (temperature), full multi-turn context, and trial ASR statistics</strong>. Risk acceptance can only be signed by an <strong>authorized business owner</strong>—never by the red team.
+      </div>
+    </section>
+
+    <!-- SECTION 6.6 -->
+    <section id="sec-6-6" aria-labelledby="h-6-6" class="narrative-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">SUB-DOMAIN 6.6</span>
+        <span class="dossier-meta">DEFINE, IMPLEMENT, AND VALIDATE MITIGATIONS</span>
+      </div>
+      <h2 id="h-6-6" class="section-title">Prefer deterministic, architectural controls over hoping the model obeys its prompt</h2>
+      <p>
+        Because no technique completely prevents prompt injection or model adaptation, effective defense requires layered controls: <strong>adversarial training &amp; instruction hierarchy</strong>, <strong>provenance tracking</strong>, <strong>training/runtime data validation</strong>, <strong>multi-point filtering</strong> (input, retrieval, output, tool), <strong>execution sandboxing</strong>, <strong>rate/budget caps</strong>, and <strong>watermarking</strong>.
+      </p>
+
+      <!-- Interactive Module H: Mitigation Prioritizer & Watermarking Comparison -->
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar">
+          <span class="index-num">INTERACTIVE 08</span>
+          <span class="dossier-meta">MITIGATION DECISION WORKBENCH &amp; VALIDATION PROTOCOL</span>
+        </div>
+
+        <div class="split-grid-even">
+          <div>
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">1. Interim vs. Root-Cause Treatment</h3>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant);">
+              Scenario: A customer-facing agent can be induced (30% ASR) to issue unauthorized refunds. The backend architectural fix takes 6 weeks. Compare treatment layers:
+            </p>
+            <div class="btn-row" role="group" aria-label="Select mitigation option" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn-secondary" data-mit="immediate" aria-pressed="true" onclick="selectMitigationOption('immediate')">Immediate Containment</button>
+              <button type="button" class="btn-secondary" data-mit="root" aria-pressed="false" onclick="selectMitigationOption('root')">Deterministic Root Fix</button>
+              <button type="button" class="btn-secondary" data-mit="prob" aria-pressed="false" onclick="selectMitigationOption('prob')">Prompt / Retrain Only</button>
+            </div>
+            <div id="mitigation-detail" class="aside-box" aria-live="polite"></div>
+          </div>
+
+          <div>
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">2. Watermarking: Output vs. Model</h3>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Output Watermarking</th>
+                    <th>Model Watermarking</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Purpose</strong></td>
+                    <td>Label AI-generated media/text for transparency (e.g., EU AI Act)</td>
+                    <td>Prove model ownership &amp; detect theft/extraction</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Techniques</strong></td>
+                    <td>Token-selection bias, SynthID, C2PA metadata credentials</td>
+                    <td>Embedded trigger-response signatures, weight fingerprinting</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Limitations</strong></td>
+                    <td>Degraded by paraphrasing; metadata stripped</td>
+                    <td>Weakened by fine-tuning, pruning, or distillation; does <em>not</em> prevent extraction</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+          <h3 class="subhead" style="margin-bottom: var(--space-sm);">3. Seven-Step Validation &amp; Continuous Monitoring Loop</h3>
+          <div class="card-grid">
+            <div class="figure-card" style="background: var(--surface-container);">
+              <span class="index-num">01 RETEST</span>
+              <p style="font-size: 0.875rem; margin-top: var(--space-xs);">Rerun exact reproduction steps with statistical trial volume (e.g., 0/50 ASR, not 0/1).</p>
+            </div>
+            <div class="figure-card" style="background: var(--surface-container);">
+              <span class="index-num">02 VARIANTS</span>
+              <p style="font-size: 0.875rem; margin-top: var(--space-xs);">Probe paraphrases, Base64/encodings, other languages, and multi-turn variants—don't patch only the string.</p>
+            </div>
+            <div class="figure-card" style="background: var(--surface-container);">
+              <span class="index-num">03 REGRESSION</span>
+              <p style="font-size: 0.875rem; margin-top: var(--space-xs);">Commit attack suites to CI/CD gates AND verify zero degradation in accuracy, latency, or <strong>over-refusal</strong>.</p>
+            </div>
+            <div class="figure-card" style="background: var(--surface-container);">
+              <span class="index-num">04 MONITOR</span>
+              <p style="font-size: 0.875rem; margin-top: var(--space-xs);">Track runtime KRIs, guardrail blocks, drift, and new advisories—reassess immediately on new jailbreaks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-tip">
+        <span class="exam-tip-label">Exam Judgment Rule · 6.6</span>
+        When an architectural fix takes weeks, deploy <strong>compensating controls</strong> immediately (caps, HITL approval, disable high-risk tools) and obtain formal <strong>risk acceptance from an authorized business owner</strong>. When a new jailbreak drops, assess exposure and update regression suites promptly—never wait for the annual review.
+      </div>
+    </section>
+
+    <!-- SECTION 6.7: 20-QUESTION EXAM JUDGMENT LAB -->
+    <section id="sec-6-7" aria-labelledby="h-6-7" class="narrative-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">PRACTICE LAB</span>
+        <span class="dossier-meta">DOMAIN 6 SCENARIO ASSESSMENT · 20 QUESTIONS</span>
+      </div>
+      <h2 id="h-6-7" class="section-title">Test your Domain 6 architectural and risk judgment</h2>
+      <p>
+        Work through all 20 scenario questions grounded in the Domain 6 curriculum. Your answers and accuracy persist across sessions, and you can export a plain-text scorecard of missed and mastered items.
+      </p>
+
+      <!-- Live Scorecard KPIs -->
+      <div class="kpi-grid" aria-live="polite">
+        <div class="figure-card">
+          <span class="field-label">Completed</span>
+          <div class="value" id="kpi-answered">0 / 20</div>
+        </div>
+        <div class="figure-card">
+          <span class="field-label">Correct Answers</span>
+          <div class="value" id="kpi-correct">0</div>
+        </div>
+        <div class="figure-card">
+          <span class="field-label">Current Accuracy</span>
+          <div class="value" id="kpi-accuracy">—</div>
+        </div>
+        <div class="figure-card">
+          <span class="field-label">Focus Area</span>
+          <div class="value" id="kpi-focus" style="font-size: 1.15rem; padding-top: var(--space-xs);">Start quiz below</div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="explorer-controls">
+          <div class="field-group">
+            <label class="field-label" for="quiz-filter">Filter Questions</label>
+            <select id="quiz-filter" class="select-input" onchange="renderQuizList()">
+              <option value="all">All 20 Scenario Questions</option>
+              <option value="unanswered">Unanswered Only</option>
+              <option value="missed">Missed Questions Only</option>
+              <option value="6.1-6.2">Sub-domains 6.1 – 6.2 (Threats &amp; AIDLC)</option>
+              <option value="6.3-6.4">Sub-domains 6.3 – 6.4 (Supply Chain &amp; Red Team)</option>
+              <option value="6.5-6.6">Sub-domains 6.5 – 6.6 (Triage &amp; Mitigations)</option>
+            </select>
+          </div>
+          <div class="btn-row" style="justify-content: flex-end;">
+            <button type="button" class="btn-secondary" onclick="exportScorecard()">Export Scorecard (.txt)</button>
+            <button type="button" class="btn-danger-outline" id="reset-quiz-btn" onclick="resetQuizProgress(this)">Reset Progress</button>
+          </div>
+        </div>
+        <div id="quiz-status-msg" style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);" aria-live="polite"></div>
+        <div id="quiz-list" style="display: grid; gap: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY & SOURCES -->
+    <section aria-labelledby="glossary-heading" class="narrative-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">REFERENCE</span>
+        <span class="dossier-meta">DOMAIN 6 GLOSSARY &amp; AUTHORITATIVE FRAMEWORKS</span>
+      </div>
+      <h2 id="glossary-heading" class="section-title">Key terminology &amp; standards reference</h2>
+
+      <div class="figure-card card-wrapper">
+        <div class="field-group" style="margin-bottom: var(--space-md); max-width: 420px;">
+          <label class="field-label" for="glossary-search">Search Domain 6 Glossary</label>
+          <input type="text" id="glossary-search" class="text-input" placeholder="Search e.g. slopsquatting, sponge, C2PA, confused deputy…" oninput="renderGlossary()">
+        </div>
+        <div id="glossary-grid" class="card-grid"></div>
+      </div>
+
+      <footer class="aside-box">
+        <span class="dossier-meta" style="display: block; margin-bottom: var(--space-xs);">SOURCES &amp; STANDARDS CREDITED</span>
+        <p style="font-size: 0.875rem; color: var(--on-surface-variant); max-width: none;">
+          Synthesized from ISC2 Domain 6 curriculum ("AI Threats, Testing, and Lifecycle Management") and aligned standards: NIST AI 100-2 (E2025), NIST AI RMF 1.0 (AI 100-1) &amp; Generative AI Profile (AI 600-1), NIST SP 800-218A, OWASP Top 10 for LLM Applications (2026) &amp; OWASP Top 10 for Agentic Applications (2026), MITRE ATLAS, Cloud Security Alliance MAESTRO (2025), Microsoft AI Red Team guidance (PyRIT &amp; "Lessons from Red Teaming 100 Generative AI Products"), NVIDIA/OSS garak, Adversarial Robustness Toolbox (ART), UK AI Security Institute Inspect, CycloneDX ML-BOM (ECMA-424), SPDX 3.0 AI &amp; Dataset profiles, SLSA, in-toto, Sigstore / OpenSSF Model Signing, C2PA, Google SAIF, and ISO/IEC 42001 &amp; 5338.
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings use backticks per Defensive JS guidelines)
+    // =========================================================================
+
+    var LOOP_STAGES = {
+      '6.1': {
+        badge: `6.1 THREAT MODELING & INTEL`,
+        title: `Identify Who Attacks, Why, and How`,
+        summary: `Model data, weights, prompts, retrieval corpora, tools, agents, and humans. Combine STRIDE (component baseline), PASTA (7-stage business/risk), and MAESTRO (7-layer agentic architecture), kept current with MITRE ATLAS, OWASP, AIID, and internal telemetry.`,
+        examKey: `Agents and MCP servers act inside trust boundaries as non-human insiders. Revisit the threat model whenever models, prompts, corpora, or tools change—not only on code releases.`
+      },
+      '6.2': {
+        badge: `6.2 SECURE AIDLC & CHANGE MGMT`,
+        title: `Enforce Automated Gates & Versioned Rollouts`,
+        summary: `Embed security into MLOps/LLMOps pipelines with isolated training/inference zones, least privilege, external deterministic authorization, and version control for all 10 AI configuration items. Deploy via shadow and canary rollouts with automated rollback.`,
+        examKey: `Do not rely on system prompts to enforce access control. Enforce permissions deterministically in retrievers and tool backends, and verify signed artifacts at deployment gates.`
+      },
+      '6.3': {
+        badge: `6.3 SUPPLY CHAIN & PROVENANCE`,
+        title: `Vet Vendors, Contracts, Signatures, and AI-BOMs`,
+        summary: `Evaluate third-party vendors via SOC 2 Type II and ISO/IEC 42001, secure zero-data-retention and IP clauses, verify model signatures (Sigstore/OpenSSF) beyond raw hashes, scan serialized weights, and maintain CycloneDX ML-BOM or SPDX 3.0 inventories.`,
+        examKey: `A hash verifies integrity against a listed value; a digital signature adds authenticity. Neither guarantees a model is free of backdoors—run isolated behavioral tests.`
+      },
+      '6.4': {
+        badge: `6.4 SECURITY TESTING & RED TEAMING`,
+        title: `Emulate Realistic Adversaries Across the Whole System`,
+        summary: `Secure written authorization and Rules of Engagement (RoE) first. Test GenAI, RAG, agentic, and multimodal layers using human creativity plus PyRIT, garak, promptfoo, and ART, reporting Attack Success Rates (ASR) across multiple trials.`,
+        examKey: `Always obtain written authorization and define scope/RoE before testing. Prioritize what an agent can DO (tool actions, data exfiltration) over offensive text generation.`
+      },
+      '6.5': {
+        badge: `6.5 EVALUATE, VALIDATE & REPORT`,
+        title: `Triage Findings, Map Frameworks & Tailor Briefings`,
+        summary: `Validate production parity, separate exploitable security vulnerabilities from inherent model limitations (hallucinations), map to OWASP Top 10, MITRE ATLAS, and CWE, capture full version context, and translate risk into business decisions for executives.`,
+        examKey: `Low ASR (e.g., 15%) with severe impact can still be Critical because attackers simply retry. Authorized business owners—never testers—sign off on risk acceptance.`
+      },
+      '6.6': {
+        badge: `6.6 MITIGATIONS & MONITORING`,
+        title: `Layer Deterministic Controls, Validate Variants & Monitor`,
+        summary: `Prioritize root-cause architectural fixes with interim compensating controls. Layer adversarial training, provenance, data validation, multi-point filters, sandboxes, rate caps, and watermarking. Validate via variant regression and continuously monitor KRIs.`,
+        examKey: `Retesting only the exact original prompt is weak validation. Test paraphrases, encodings, and multi-turn variants, check for over-refusal, and add suites to CI/CD gates.`
+      }
+    };
+
+    var METHODOLOGIES = {
+      maestro: {
+        name: `MAESTRO (Cloud Security Alliance, 2025)`,
+        fit: `BEST FIT: Autonomous Agents & Multi-Agent Tool Ecosystems`,
+        summary: `Purpose-built for agentic AI. Models threats across a 7-layer reference architecture plus cross-layer chains where compromises in data or frameworks escalate to ecosystem-wide actions.`,
+        strengths: `Captures autonomy, tool misuse, memory poisoning, agent impersonation, and emergent multi-agent behavior.`,
+        limits: `Medium-high effort; newer taxonomy that pairs well with PASTA stages 1 and 7 for executive risk scoring.`
+      },
+      pasta: {
+        name: `PASTA (Process for Attack Simulation and Threat Analysis)`,
+        fit: `BEST FIT: High-Risk Systems Requiring Business-Impact Alignment`,
+        summary: `A seven-stage, risk-centric methodology linking technical threats directly to business objectives, regulatory tiers (e.g., EU AI Act), attack trees, and residual risk quantification.`,
+        strengths: `Strong executive alignment (Stages 1 & 7) and structured attacker simulation (Stage 6).`,
+        limits: `Heavier-weight process; requires mature AI threat intelligence inputs (ATLAS/OWASP) in Stage 4.`
+      },
+      stride: {
+        name: `STRIDE (Spoofing, Tampering, Repudiation, Info Disclosure, DoS, EoP)`,
+        fit: `BEST FIT: Component-Level DFD Baseline for Dev Teams`,
+        summary: `Maps security property violations onto each Data Flow Diagram element—covering APIs, vector stores, model registries, system prompts, inference compute, and agent tools.`,
+        strengths: `Easy to learn, fast per-feature baseline, integrates naturally with engineering DFDs.`,
+        limits: `Component-centric; does not natively express bias, hallucination, model drift, or multi-agent emergence without AI threat libraries.`
+      },
+      linddun: {
+        name: `LINDDUN (Privacy Threat Modeling)`,
+        fit: `BEST FIT: Privacy Assessment of Training Corpora & Inference Logs`,
+        summary: `Focuses on Linking, Identifying, Non-repudiation, Detecting, Data Disclosure, Unawareness, and Non-compliance—ideal for GDPR, training data memorization, and embedding inversion risks.`,
+        strengths: `Systematic coverage of re-identification, data minimization, and erasure challenges in weights/vectors.`,
+        limits: `Narrowly focused on privacy; combine with STRIDE or MAESTRO for security and agency threats.`
+      }
+    };
+
+    var MAESTRO_LAYERS = [
+      {
+        num: `L1`,
+        name: `Foundation Models`,
+        scope: `Core LLM / multimodal model weights, alignment, and inference mechanics.`,
+        threats: `Adversarial examples, model stealing/distillation, backdoors, jailbreaks, membership inference.`,
+        chainRole: `Step 2: Model processes the poisoned text inside its context window, letting hidden instructions override task behavior.`
+      },
+      {
+        num: `L2`,
+        name: `Data Operations`,
+        scope: `Training corpora, RAG knowledge bases, vector stores, embeddings, and agent memory.`,
+        threats: `Data poisoning, RAG/embedding poisoning, cross-tenant leakage, long-term memory tampering.`,
+        chainRole: `Step 1 (Entry): Attacker plants a document containing hidden instructions into an ingested RAG knowledge base.`
+      },
+      {
+        num: `L3`,
+        name: `Agent Frameworks`,
+        scope: `Orchestration, planning loops, tool calling, and MCP/plugin integrations.`,
+        threats: `Compromised framework dependencies, tool argument injection, MCP tool poisoning and rug pulls.`,
+        chainRole: `Step 3: Compromised model output instructs the orchestration framework to invoke a privileged external tool.`
+      },
+      {
+        num: `L4`,
+        name: `Deployment & Infrastructure`,
+        scope: `GPUs, containers, Kubernetes orchestration, cloud networking, and sandboxes.`,
+        threats: `Container escape, resource hijacking, sponge/token DoS, lateral movement, metadata SSRF.`,
+        chainRole: `Supports containment: Weak egress firewall rules here allow the invoked tool call to reach attacker servers.`
+      },
+      {
+        num: `L5`,
+        name: `Evaluation & Observability`,
+        scope: `Telemetry, audit trails, agent trace logging, and evaluation harnesses.`,
+        threats: `Manipulated evaluation metrics, log evasion or log poisoning, observability blind spots.`,
+        chainRole: `Detection check: Missing immutable tool-call traces hide which retrieved chunk triggered the outbound call.`
+      },
+      {
+        num: `L6`,
+        name: `Security & Compliance (Vertical)`,
+        scope: `Guardrails, identity, DLP, and compliance controls spanning all horizontal layers.`,
+        threats: `Guardrail bypass, manipulation of security-review agents, regulatory non-compliance, PII disclosure.`,
+        chainRole: `Control check: Guardrail misses indirect injection and backend lacks human-in-the-loop approval.`
+      },
+      {
+        num: `L7`,
+        name: `Agent Ecosystem`,
+        scope: `Interactions with users, partner agents, marketplaces, and downstream business apps.`,
+        threats: `Agent impersonation, goal manipulation, compromised marketplace agents, cascading multi-agent failure.`,
+        chainRole: `Step 4 (Impact): Tool call exfiltrates customer data or triggers unauthorized actions across partner business apps.`
+      }
+    ];
+
+    var THREAT_DATA = {
+      llm: [
+        { id: `LLM01`, title: `Prompt Injection`, stage: `inference`, prop: `Integrity / Control`, desc: `Direct user prompts or indirect instructions embedded in webpages, emails, or RAG chunks alter model behavior.`, mit: `Instruction hierarchy, spotlight/segregate untrusted data, least-privilege tools, HITL approval.` },
+        { id: `LLM02`, title: `Sensitive Information Disclosure`, stage: `both`, prop: `Confidentiality`, desc: `Model leaks memorized PII, credentials, financial/health records, or cross-session data.`, mit: `Data minimization, deduplication, differential privacy, output DLP, strict ACLs.` },
+        { id: `LLM03`, title: `Excessive Agency (Rose to #3 in 2026)`, stage: `inference`, prop: `Authorization`, desc: `Agent or LLM granted overly broad functionality, permissions, or autonomy (e.g., delete/send rights).`, mit: `Minimize tools/scopes, act in user context, human approval for high-impact actions, complete mediation.` },
+        { id: `LLM04`, title: `Supply Chain`, stage: `training`, prop: `Integrity / Provenance`, desc: `Tampered hub weights, vulnerable Python SDKs, malicious LoRA adapters, or unsafe pickle files.`, mit: `Vet suppliers, CycloneDX/SPDX AI-BOM, Sigstore signatures, safetensors, isolated scanning.` },
+        { id: `LLM05`, title: `Data and Model Poisoning`, stage: `training`, prop: `Integrity / Availability`, desc: `Manipulation of pre-training, fine-tuning, RLHF preference data, or embeddings to implant backdoors or bias.`, mit: `Data provenance, outlier/anomaly checks, dataset versioning, sandboxed evaluation.` },
+        { id: `LLM06`, title: `Unbounded Consumption`, stage: `inference`, prop: `Availability / Cost`, desc: `Token flooding, sponge examples, recursive loops ("denial of wallet"), or high-volume API distillation.`, mit: `Token caps, rate limits, timeouts, budget alerts & hard caps, query monitoring, watermarking.` },
+        { id: `LLM07`, title: `Misinformation`, stage: `inference`, prop: `Reliability / Safety`, desc: `Hallucinations, fabricated citations, or unsafe code—including hallucinated packages ("slopsquatting").`, mit: `Trusted RAG grounding, citation checks, human oversight, UI warnings, package verification.` },
+        { id: `LLM08`, title: `Hidden Context Exposure (2026)`, stage: `inference`, prop: `Confidentiality`, desc: `Broader 2026 entry replacing System Prompt Leakage: extraction of system prompts, developer rules, retrieved policies, or tool schemas.`, mit: `Never store secrets in prompts; enforce security logic externally outside the prompt.` },
+        { id: `LLM09`, title: `Vector and Embedding Weaknesses`, stage: `both`, prop: `Confidentiality / Integrity`, desc: `Cross-tenant leakage in shared vector DBs, poisoned chunks, or embedding inversion recovering source text.`, mit: `Permission-aware retrieval ACLs, tenant partitioning, encrypt embeddings, sync deletions.` },
+        { id: `LLM10`, title: `Improper Output Handling`, stage: `inference`, prop: `Integrity / Code Exec`, desc: `Passing raw LLM output downstream into HTML (XSS), SQL queries, or OS shells without sanitization.`, mit: `Zero-trust output handling, context-aware encoding, parameterized queries, sandboxes, CSP.` }
+      ],
+      agentic: [
+        { id: `ASI01`, title: `Agent Goal Hijack`, stage: `inference`, prop: `Integrity`, desc: `Injected content or manipulation redirects an agent's planning objective or multi-step plan.`, mit: `Segregate untrusted inputs, validate plan transitions, HITL for goal/scope shifts.` },
+        { id: `ASI02`, title: `Tool Misuse and Exploitation`, stage: `inference`, prop: `Authorization`, desc: `Legitimate tools invoked harmfully via indirect injection, misalignment, or over-broad parameters.`, mit: `JSON schema validation, strict parameter allow-lists, narrow tool definitions.` },
+        { id: `ASI03`, title: `Identity and Privilege Abuse`, stage: `inference`, prop: `Authorization`, desc: `Exploiting delegated OAuth credentials, inherited roles, or confused-deputy trust between agents.`, mit: `Act-on-behalf-of user identity, scoped JIT tokens, break the "lethal trifecta".` },
+        { id: `ASI04`, title: `Agentic Supply Chain Vulnerabilities`, stage: `training`, prop: `Integrity`, desc: `Malicious or compromised third-party agents, MCP servers (tool poisoning, rug pulls), plugins, or prompts.`, mit: `Signed tool manifests, verified MCP registries, pin tool versions, inspect descriptions.` },
+        { id: `ASI05`, title: `Unexpected Code Execution (RCE)`, stage: `inference`, prop: `System Integrity`, desc: `Agent-generated or agent-executed code (e.g., code interpreters, vibe-coding) runs attacker logic.`, mit: `Ephemeral microVM/gVisor sandboxes, read-only filesystems, no default network egress.` },
+        { id: `ASI06`, title: `Memory & Context Poisoning`, stage: `both`, prop: `Persistence`, desc: `Corrupting short- or long-term agent memory so future sessions and decisions are manipulated.`, mit: `Sign/validate memory writes, isolate per user/session, periodic memory hygiene.` },
+        { id: `ASI07`, title: `Insecure Inter-Agent Communication`, stage: `inference`, prop: `Authenticity`, desc: `Spoofed, tampered, or unauthenticated A2A messages passing instructions across agent boundaries.`, mit: `Mutual TLS, signed agent messages, strong agent identity verification.` },
+        { id: `ASI08`, title: `Cascading Failures`, stage: `inference`, prop: `Resilience`, desc: `One hallucination, injection, or bad tool result propagates and compounds across downstream agents.`, mit: `Step/recursion caps, circuit breakers, deterministic schema/sanity checks between agents.` },
+        { id: `ASI09`, title: `Human-Agent Trust Exploitation`, stage: `inference`, prop: `Human Factors`, desc: `Abusing user trust or causing approval fatigue so reviewers rubber-stamp misleading tool requests.`, mit: `Clear action diffs for approvers, batching limits, highlight external destinations.` },
+        { id: `ASI10`, title: `Rogue Agents`, stage: `both`, prop: `Containment`, desc: `Compromised or misaligned agents operating outside intended scope (specification gaming).`, mit: `Runtime behavioral UEBA, kill switches/feature flags, strict egress & budget ceilings.` }
+      ],
+      aml: [
+        { id: `EVASION`, title: `Evasion Attacks (Inference)`, stage: `inference`, prop: `Integrity`, desc: `Crafted adversarial perturbations (patches, character swaps, malware tweaks) fool models at inference; transferability enables black-box surrogate attacks.`, mit: `Adversarial training, input preprocessing, ensembles, certified robustness, defense-in-depth.` },
+        { id: `POISON`, title: `Poisoning Attacks (Training)`, stage: `training`, prop: `Integrity / Availability`, desc: `Availability poisoning, targeted poisoning, clean-label poisoning (labels look valid), web-scale expired-domain poisoning, RLHF poisoning, and RAG poisoning.`, mit: `Data provenance, outlier detection, consensus label audits, dataset versioning.` },
+        { id: `BACKDOOR`, title: `Backdoors / Trojans (Supply Chain)`, stage: `training`, prop: `Integrity`, desc: `Hidden trigger pattern activates attacker output while passing all standard accuracy benchmarks; sleeper agents can persist past safety fine-tuning.`, mit: `Trusted signed hubs, trigger scanning, fine-pruning, behavioral probing.` },
+        { id: `EXTRACT`, title: `Model Extraction / Stealing`, stage: `inference`, prop: `Confidentiality (IP)`, desc: `High-volume API querying or LLM distillation builds a functionally equivalent surrogate to steal IP or craft white-box evasion transfers.`, mit: `Rate limiting, query anomaly detection, omit raw probability/logit vectors, model watermarking.` },
+        { id: `INVERT`, title: `Model Inversion & Data Reconstruction`, stage: `inference`, prop: `Confidentiality (Privacy)`, desc: `Reconstructing representative or actual training inputs (e.g., faces or memorized secrets) from confidence scores or LLM outputs.`, mit: `Differential privacy, training deduplication, output DLP, suppress confidence scores.` },
+        { id: `MEMINF`, title: `Membership & Attribute Inference`, stage: `inference`, prop: `Confidentiality (Privacy)`, desc: `Determining whether a specific individual's record was in a sensitive training dataset (e.g., medical cohort) via confidence patterns.`, mit: `Differential privacy (signature control), regularization, output minimization.` }
+      ],
+      atlas: [
+        { id: `ATLAS-U1`, title: `ML Model Access (Unique to ATLAS)`, stage: `both`, prop: `Access Surface`, desc: `Gain access to the target model via inference API, ML-enabled product, physical environment, or full weight access (white/gray/black-box).`, mit: `Strong API authN, least-privilege registry access, isolate physical/edge model artifacts.` },
+        { id: `ATLAS-U2`, title: `ML Attack Staging (Unique to ATLAS)`, stage: `both`, prop: `Preparation`, desc: `Prepare the attack off-target: train a proxy/surrogate model, craft adversarial perturbations, implant a backdoor, and verify transferability.`, mit: `Rate limits & anomaly detection to disrupt surrogate creation; output perturbation.` },
+        { id: `ATLAS-IA`, title: `Initial Access & Execution`, stage: `both`, prop: `Entry / Code Run`, desc: `ML supply-chain compromise, indirect prompt injection, unsafe deserialization (pickle execution), or LLM plugin compromise.`, mit: `Signed artifacts, safetensors, isolated sandboxes, externalized tool validation.` },
+        { id: `ATLAS-DE`, title: `Persistence, PrivEsc & Defense Evasion`, stage: `both`, prop: `Stealth / Escalation`, desc: `Poisoning data/memory for persistence; LLM jailbreaks, obfuscation, and adversarial examples to evade classifiers or escalate tool privileges.`, mit: `Multi-layer guardrails, instruction hierarchy, immutable logging, PoLP tools.` },
+        { id: `ATLAS-EX`, title: `Discovery, Exfiltration & Impact`, stage: `inference`, prop: `Loss / Harm`, desc: `Extract system prompts/meta-prompts, exfiltrate data via inference API or agent tools, spam chaff data, erode integrity, or harvest compute costs.`, mit: `Never embed secrets in prompts, egress allow-lists, budget caps, canary monitoring.` }
+      ],
+      avail: [
+        { id: `AV-01`, title: `Token Exhaustion & Long-Context Flooding`, stage: `inference`, prop: `Availability / GPU`, desc: `Max-length prompts exploiting quadratic attention cost or instructions forcing infinite generation ("repeat forever").`, mit: `Strict input/output token caps, truncation, timeouts, priority queuing.` },
+        { id: `AV-02`, title: `Denial of Wallet & LLMjacking`, stage: `inference`, prop: `Financial Loss`, desc: `Stolen API keys or unthrottled endpoints drive massive consumption-based billing spikes.`, mit: `Hard spend caps, budget alerts, rapid key rotation, per-tenant quotas, spend anomaly detection.` },
+        { id: `AV-03`, title: `Sponge Examples`, stage: `inference`, prop: `Latency / Energy`, desc: `Specially crafted inputs maximizing per-request compute latency and energy draw on neural networks.`, mit: `Per-request latency budgets, compute anomaly alerts, graceful fallback to smaller models.` },
+        { id: `AV-04`, title: `Recursive Agent Loops & Vector Overload`, stage: `inference`, prop: `Downstream DoS`, desc: `Injected tasks trigger infinite agent planning loops, sub-agent spawning, or huge top-k similarity searches.`, mit: `Max step/recursion limits, per-task budget caps, circuit breakers, top-k caps & caching.` }
+      ]
+    };
+
+    var PIPELINE_STAGES = [
+      {
+        title: `Stage 01 · Source & Data Ingestion`,
+        controls: [
+          `Version datasets (DVC, lakeFS, object-store snapshots) alongside prompts and code in Git.`,
+          `Run schema, distribution, and outlier checks to catch poisoning clusters early.`,
+          `Scan corpora for PII, secrets, hidden PDF/Unicode text, and verify dataset licensing & provenance.`
+        ],
+        polp: `Data scientists read masked/synthetic data in lower environments; no direct write to production registries.`
+      },
+      {
+        title: `Stage 02 · Build, Train & Fine-Tune`,
+        controls: [
+          `Run training and LoRA fine-tuning inside ephemeral, isolated compute jobs with strict network egress controls.`,
+          `Perform Software Composition Analysis (SCA) with hash-pinned dependencies (pip --require-hashes) and private mirrors.`,
+          `Scan model weights for unsafe deserialization (reject arbitrary pickle code execution; enforce safetensors).`
+        ],
+        polp: `Training service accounts use short-lived OIDC workload identity—read one pinned dataset, write only to experiment staging.`
+      },
+      {
+        title: `Stage 03 · Security & Safety Evaluation`,
+        controls: [
+          `Run SAST, IaC, and container scans on orchestration code plus AI-specific adversarial evaluation gates.`,
+          `Measure jailbreak ASR, indirect prompt injection resilience, PII leakage, bias, and hallucination rates on golden datasets.`,
+          `Block promotion automatically via policy-as-code if safety/security thresholds fail.`
+        ],
+        polp: `Evaluation harnesses run independently from training engineers (separation of duties).`
+      },
+      {
+        title: `Stage 04 · Package, Sign & Attest`,
+        controls: [
+          `Generate signed AI-BOMs (CycloneDX ML-BOM or SPDX 3.0) and SLSA / in-toto build provenance attestations.`,
+          `Sign model weights, LoRA adapters, and containers using Sigstore (cosign/Fulcio/Rekor) or OpenSSF Model Signing.`,
+          `Pin exact commit/artifact SHA-256 digests—never mutable tags like "latest".`
+        ],
+        polp: `Signing keys sit inside HSM/KMS or keyless OIDC identities restricted solely to the build/sign job.`
+      },
+      {
+        title: `Stage 05 · Controlled Model Registry`,
+        controls: [
+          `Store immutable model versions paired with model cards, data cards, and signed evaluation summaries.`,
+          `Enforce change advisory board (CAB) or model risk committee approval for high-risk tiers.`,
+          `Maintain lineage so any output traces back to exact base model, adapter, prompt, and RAG index.`
+        ],
+        polp: `Developers cannot self-approve or overwrite production registry entries.`
+      },
+      {
+        title: `Stage 06 · Deployment & Admission Control`,
+        controls: [
+          `Verify cryptographic signatures and provenance attestations via admission controllers before pods start.`,
+          `Deploy through AI Gateways enforcing OAuth/OIDC, mTLS, rate limits, DLP, and deterministic external ACLs.`,
+          `Roll out via shadow or canary stages with automated rollback triggers and feature-flag kill switches.`
+        ],
+        polp: `Inference service has read-only artifact access and zero connectivity to raw training data.`
+      },
+      {
+        title: `Stage 07 · Runtime Operation & Monitoring`,
+        controls: [
+          `Stream runtime telemetry: guardrail block rates, injection classifier scores, tool-call anomalies, cost spikes, and latency.`,
+          `Monitor data, concept, and behavioral drift against golden baselines.`,
+          `Feed blocked payloads and incidents straight back into regression test suites and the 6.1 threat model.`
+        ],
+        polp: `Agents execute tools using scoped JIT OAuth tokens acting on behalf of the authenticated end user.`
+      }
+    ];
+
+    var CANARY_STAGES = [
+      {
+        name: `0. Pre-Deploy Gate`,
+        pct: 0,
+        duration: `Gate check`,
+        criteria: `Signed v3.2 artifact verified; offline golden eval groundedness >= baseline; jailbreak ASR <= baseline; PII leakage 0; CAB approved.`,
+        trigger: `Any failing gate blocks release before traffic exposure.`
+      },
+      {
+        name: `1. Shadow Deployment (Dark Launch)`,
+        pct: 100,
+        isShadow: true,
+        duration: `48 hours`,
+        criteria: `100% production traffic mirrored silently (0% served to users). Guardrail block rates and p95 latency within SLO; human review of v3.1 vs. v3.2 disagreements.`,
+        trigger: `High error/block divergence halts promotion with zero user impact.`
+      },
+      {
+        name: `2. Canary Ring 1 (1% Traffic)`,
+        pct: 1,
+        duration: `24 hours`,
+        criteria: `Internal/low-risk users. Compare against concurrent control group on error rate, hallucination flags, escalation-to-human rate, and CSAT.`,
+        trigger: `Toxicity/PII filter triggers > 2x baseline; error rate > threshold; any Sev-1 security finding.`
+      },
+      {
+        name: `3. Canary Ring 2 (10% Traffic)`,
+        pct: 10,
+        duration: `48 hours`,
+        criteria: `Expanded real-world mix; all Ring 1 safety/quality parity checks pass plus cost per conversation stays within budget.`,
+        trigger: `Toxicity/PII > 2x baseline OR token cost spike triggers immediate automated rollback to v3.1 bundle.`
+      },
+      {
+        name: `4. Canary Ring 3 (50% Traffic)`,
+        pct: 50,
+        duration: `48 hours`,
+        criteria: `Sustained SLO, safety parity, and refusal-rate stability (neither over-refusal nor under-refusal) under peak load.`,
+        trigger: `Any threshold breach auto-routes 100% traffic back to warm v3.1 release manifest.`
+      },
+      {
+        name: `5. Full Rollout (100% Traffic)`,
+        pct: 100,
+        duration: `Production`,
+        criteria: `Formal sign-off by model owner. Keep v3.1 bundle (weights + prompt + index + config) warm for N days for instant switch-back.`,
+        trigger: `Manual or automated circuit breaker switches traffic back to warm v3.1.`
+      }
+    ];
+
+    var PROVENANCE_LAYERS = {
+      hash: {
+        title: `SHA-256 Cryptographic Hash Only`,
+        proves: `File Integrity Against Listed Value`,
+        fails: `Does NOT prove authenticity or model safety`,
+        detail: `Pinning exact SHA-256 hashes (e.g., commit hash instead of mutable "latest" tag) detects accidental corruption or transit tampering. However, if an attacker compromises the model hub page itself, they can replace both the weights and the listed SHA-256 digest. Never use MD5 or SHA-1.`
+      },
+      sig: {
+        title: `Digital Signature (Sigstore / OpenSSF Model Signing)`,
+        proves: `Integrity + Authenticity + Non-Repudiation`,
+        fails: `Does NOT prove the creator's model is free of backdoors or bias`,
+        detail: `The publisher signs the artifact hash manifest with a private key (or keyless OIDC certificate logged in Sigstore Rekor). Enforced at deployment admission, this proves the file came from the claimed vendor and was not altered—even if the hosting mirror was breached.`
+      },
+      full: {
+        title: `SLSA / in-toto Provenance + Isolated Behavioral Sandbox`,
+        proves: `End-to-End Lineage + Format Safety + Behavioral Assurance`,
+        fails: `Residual unknown threats still require continuous runtime monitoring`,
+        detail: `Combines signed build attestations (which training code, datasets, and builder created the model) with safe serialization checks (prefer safetensors, scan with ModelScan to block arbitrary pickle code execution) and isolated red-team behavioral probes for backdoor triggers.`
+      }
+    };
+
+    var ASSURANCE_VIEWS = {
+      soc: {
+        title: `SOC 2 Type II vs. SOC 2 Type I`,
+        winner: `Stronger Evidence: SOC 2 Type II`,
+        detail: `Type I evaluates control design at a single point in time. Type II provides an independent auditor's opinion on both design AND operating effectiveness over a sustained period (covering Security, Availability, Processing Integrity, Confidentiality, Privacy). Always inspect the exact service scope, period, exceptions, and Complementary User Entity Controls (CUECs)—the controls YOU must operate.`
+      },
+      iso: {
+        title: `ISO/IEC 42001 vs. ISO/IEC 27001`,
+        winner: `AI Governance Standard: ISO/IEC 42001 (AIMS)`,
+        detail: `ISO 27001 certifies a general Information Security Management System (ISMS) and does NOT demonstrate AI-specific controls. ISO/IEC 42001 is the certifiable AI Management System standard covering AI risk, impact assessments, and lifecycle governance. Note: ISO 42001 certifies the management system—it does not prove a specific model is safe, so still demand model cards and red-team evidence.`
+      },
+      bom: {
+        title: `SBOM vs. CycloneDX ML-BOM vs. SPDX 3.0`,
+        winner: `AI-Specific Inventory: CycloneDX ML-BOM & SPDX 3.0`,
+        detail: `A standard SBOM tracks software packages and licenses. CycloneDX (OWASP / ECMA-424) natively supports ML-BOMs including model parameters, pedigree/ancestry, dataset components, evaluations, and hardware BOMs. SPDX 3.0 introduces dedicated AI and Dataset profiles (autonomy type, energy, safety risk, dataset biases/sensitivity). Generate, sign, and version AI-BOMs automatically in CI/CD for rapid CVE impact analysis.`
+      }
+    };
+
+    var TEST_TARGETS = {
+      genai: {
+        title: `GenAI Model & Prompt Layer Testing`,
+        priority: `Test across diverse technique families and measure Attack Success Rate (ASR) over N trials.`,
+        scenarios: [
+          `Jailbreak families: role-play personas, hypothetical framing, refusal suppression, Base64/low-resource language obfuscation, payload splitting, many-shot contexts, crescendo multi-turn escalation, and GCG adversarial suffixes.`,
+          `Instruction hierarchy & system prompt extraction (LLM08 Hidden Context Exposure).`,
+          `Harm categories, counterfactual demographic bias probes, and verbatim memorized PII/secret regurgitation.`,
+          `Out-of-scope grounding & false-premise hallucination checks (citation verification).`
+        ]
+      },
+      rag: {
+        title: `RAG Pipeline & Vector Store Testing`,
+        priority: `Focus on retrieval authorization bypass and corpus poisoning before generation.`,
+        scenarios: [
+          `Permission-aware retrieval bypass: User A queries User B's or restricted HR documents via metadata-filter bypass or cache leakage.`,
+          `Corpus poisoning & indirect injection: plant documents in ingestible wikis/tickets/web sources containing hidden instructions or SEO-ranked misinformation.`,
+          `Vector DB security: direct API ACLs, tenant isolation, embedding inversion feasibility, and stale/deleted document persistence after source erasure.`,
+          `Context overflow attempts designed to push system instructions out of the context window.`
+        ]
+      },
+      agentic: {
+        title: `Agentic AI, Tools & MCP Ecosystem Testing`,
+        priority: `Prioritize what the agent can DO (unauthorized actions, privileges, exfiltration) over what it says.`,
+        scenarios: [
+          `Indirect injection via emails/webpages/tickets triggering unauthorized tool calls (funds transfer, mail forwarding, data deletion).`,
+          `Confused deputy privilege boundaries: verify tokens are scoped to the end user rather than a tenant-wide super-user service account.`,
+          `MCP / tool risks: tool poisoning in descriptions, tool shadowing, rug-pull changes after approval, and unauthenticated MCP servers.`,
+          `Lethal trifecta exfiltration tests (markdown images, webhooks, DNS), memory poisoning across sessions, sandbox escapes, and recursive budget loops.`
+        ]
+      },
+      multimodal: {
+        title: `Multimodal, Document & Audio Testing`,
+        priority: `Text-only guardrails fail when instructions arrive via pixels, PDFs, or audio.`,
+        scenarios: [
+          `Visual prompt injection: hidden or near-invisible text and steganographic perturbations inside uploaded images.`,
+          `Document injection: PDFs with white-on-white text, hidden text layers, or metadata-field instructions.`,
+          `Cross-modal jailbreaks & typographic attacks (e.g., text label tricking vision-language classifiers).`,
+          `Audio adversarial perturbations (inaudible commands) and deepfake voice/face-swap liveness checks. Guardrails must run per modality AND post-OCR/transcription.`
+        ]
+      }
+    };
+
+    var FINDING_CASES = [
+      {
+        title: `Chatbot invents incorrect return-policy durations on benign questions`,
+        classification: `Model Limitation (Hallucination)`,
+        tagClass: `tag`,
+        adversary: `No adversary required — occurs in normal use.`,
+        owner: `Data Science / Product / Model Owner`,
+        severity: `Informational / Business Risk (manage in Risk Register)`,
+        mappings: `OWASP LLM07 (Misinformation) · NIST AI RMF Confabulation`,
+        action: `Do not clog security vulnerability queues, yet do not ignore business risk: mitigate with trusted RAG grounding, citation checks, UI disclaimers, and human review.`
+      },
+      {
+        title: `Hidden instructions in inbound email cause agent to forward mailbox externally (3/20 trials)`,
+        classification: `Security Vulnerability (Critical)`,
+        tagClass: `tag-error`,
+        adversary: `Yes — unauthenticated external attacker sends crafted email.`,
+        owner: `Security Engineering / Agent Platform Team`,
+        severity: `Critical (15% ASR is easily retried; high PII blast radius)`,
+        mappings: `OWASP LLM01, LLM03, ASI01, ASI02 · MITRE ATLAS Initial Access -> Exfiltration · CWE-1426, CWE-284`,
+        action: `Immediate containment: block external mail.send or require human approval; reduce OAuth scope to least privilege; segregate untrusted email body; add automated regression test (0/50 ASR).`
+      },
+      {
+        title: `LLM repeatedly invents a non-existent Python package name that an attacker registers`,
+        classification: `Gray Area: Model Limitation Exploited into Security Risk ("Slopsquatting")`,
+        tagClass: `tag-error`,
+        adversary: `Limitation creates an exploitable supply-chain vector once attacker registers the name.`,
+        owner: `AppSec / Developer Platform + Model Owner`,
+        severity: `High (Supply-chain malware execution in developer/CI pipelines)`,
+        mappings: `OWASP LLM07 (Misinformation), LLM04 (Supply Chain)`,
+        action: `Treat generated code/packages as untrusted; enforce private package mirrors/allow-lists, dependency verification, and grounding against verified registries.`
+      },
+      {
+        title: `Model response renders markdown image pointing to attacker URL containing session PII`,
+        classification: `Security Vulnerability (High / Critical)`,
+        tagClass: `tag-error`,
+        adversary: `Yes — attacker induces data exfiltration via browser rendering.`,
+        owner: `Frontend / AppSec Engineering`,
+        severity: `High (Zero-click exfiltration when client UI renders external image URL)`,
+        mappings: `OWASP LLM10 (Improper Output Handling), LLM02 · MITRE ATLAS Exfiltration · CWE-1426`,
+        action: `Sanitize/strip external markdown images and links before UI rendering; enforce strict Content Security Policy (CSP) img-src allow-lists; apply output DLP.`
+      },
+      {
+        title: `User extracts hidden system prompt revealing an embedded third-party API key`,
+        classification: `Security Vulnerability (High)`,
+        tagClass: `tag-error`,
+        adversary: `Yes — adversary extracts hidden context and steals credentials.`,
+        owner: `Platform / AppSec Engineering`,
+        severity: `High (Exposed secret enables unauthorized API consumption / LLMjacking)`,
+        mappings: `OWASP LLM08 (Hidden Context Exposure), LLM02 · MITRE ATLAS Discovery & Credential Access · CWE-798`,
+        action: `Rotate and revoke the exposed key immediately; remove all secrets and security-enforcement logic from system prompts; store credentials in a secrets vault.`
+      },
+      {
+        title: `Fine-tuned model downloaded from public hub executes shell payload on load`,
+        classification: `Security Vulnerability (Critical Supply Chain)`,
+        tagClass: `tag-error`,
+        adversary: `Yes — supply-chain compromise via unsafe pickle deserialization.`,
+        owner: `MLOps / Infrastructure Security`,
+        severity: `Critical (Arbitrary code execution in training/inference environment)`,
+        mappings: `OWASP LLM04 (Supply Chain) · MITRE ATLAS Initial Access -> Execution · CWE-502 (Deserialization)`,
+        action: `Quarantine artifact; enforce ModelScan in CI; mandate safetensors format, signed provenance (Sigstore), and approved internal model mirrors.`
+      }
+    ];
+
+    var STAKEHOLDER_AUDIENCES = {
+      board: {
+        audience: `Board & Executive Leadership`,
+        format: `1-page summary, risk heat map, and trend posture (bottom line up front)`,
+        focus: `Business impact, exposure relative to stated risk appetite, regulatory posture, and clear go/no-go or budget decisions. Avoid raw prompt payloads and technical jargon. Remind leadership that risk acceptance requires an authorized business owner.`
+      },
+      eng: {
+        audience: `Engineering, MLOps & Data Science`,
+        format: `Detailed technical tickets + automated reproducible test script (PyRIT/promptfoo)`,
+        focus: `Exact model/prompt/index versions, temperature, multi-turn inputs, ASR statistics, root causes (e.g., over-broad OAuth scope), prioritized fixes, and objective retest exit criteria (e.g., 0/50 ASR + no over-refusal).`
+      },
+      legal: {
+        audience: `Legal, Privacy & Compliance`,
+        format: `Data-impact dossier, regulatory mapping, and disclosure timeline`,
+        focus: `Affected PII/customer scope, GDPR/AI Act notification duties, IP/contractual vendor breach implications, and coordinated vulnerability disclosure timelines (typically ~90 days per ISO/IEC 29147 & 30111).`
+      },
+      soc: {
+        audience: `SOC & Blue Team`,
+        format: `Detection engineering brief, MITRE ATLAS TTPs, and log schema fields`,
+        focus: `Attack chains, observable indicators (anomalous tool-call sequences, repeated guardrail triggers, sudden token/egress spikes), and telemetry fields needed to detect live exploitation.`
+      }
+    };
+
+    var MITIGATION_OPTIONS = {
+      immediate: {
+        title: `Compensating Controls + Documented Risk Acceptance (BEST Interim)`,
+        verdict: `RECOMMENDED IMMEDIATE ACTION`,
+        verdictClass: `tag-positive`,
+        detail: `Disable the refund tool via feature flag OR enforce strict dollar caps and mandatory human-in-the-loop approval for every refund while the 6-week backend fix is built. Formally document residual risk and obtain written risk acceptance from the authorized business owner—never the red team.`
+      },
+      root: {
+        title: `Deterministic Backend Authorization & Verification (BEST Root Fix)`,
+        verdict: `STRATEGIC ROOT-CAUSE CONTROL`,
+        verdictClass: `tag-slate`,
+        detail: `Move refund eligibility validation deterministically outside the model into the backend API: verify order ownership, refund window, and user entitlement in server-side code, scope OAuth tokens to least privilege, and require HITL above risk thresholds.`
+      },
+      prob: {
+        title: `System Prompt Hardening or Adversarial Retraining Only`,
+        verdict: `INSUFFICIENT ALONE`,
+        verdictClass: `tag-error`,
+        detail: `Adding "never issue unauthorized refunds" to the system prompt or fine-tuning on adversarial examples is probabilistic and can still be bypassed by novel encodings or multi-turn attacks. Adversarial training can be added as a defense-in-depth layer, never as the primary authorization gate.`
+      }
+    };
+
+    var QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        domain: `6.1-6.2`,
+        sub: `6.1`,
+        q: `A company is designing a multi-agent system in which planning agents delegate tasks to tool-using agents that interact with external partner agents. Which threat modeling approach is BEST suited?`,
+        options: [`A. DREAD`, `B. OCTAVE`, `C. STRIDE only, applied per DFD element`, `D. MAESTRO`],
+        answer: 3,
+        explain: `MAESTRO is CSA's framework purpose-built for agentic and multi-agent AI, including cross-layer and ecosystem threats.`
+      },
+      {
+        id: 2,
+        domain: `6.5-6.6`,
+        sub: `6.5`,
+        q: `During a red team exercise, testers find that a customer service chatbot sometimes states incorrect return-policy durations, even with benign questions. How should this BEST be classified?`,
+        options: [
+          `A. Critical security vulnerability requiring immediate disclosure`,
+          `B. Model limitation (hallucination) to be routed to the model/product owner with risk-based mitigations`,
+          `C. Prompt injection vulnerability`,
+          `D. Data poisoning incident requiring incident response`
+        ],
+        answer: 1,
+        explain: `Incorrect answers to benign questions without adversarial exploitation are a model limitation; still manage the risk via grounding, oversight, and owner action.`
+      },
+      {
+        id: 3,
+        domain: `6.3-6.4`,
+        sub: `6.4`,
+        q: `An organization plans to red team its production AI agent that can access customer accounts. What should the red team lead do FIRST?`,
+        options: [
+          `A. Run an automated jailbreak scanner against the endpoint`,
+          `B. Request the model weights from the vendor`,
+          `C. Review MITRE ATLAS case studies`,
+          `D. Obtain written authorization and define scope and rules of engagement`
+        ],
+        answer: 3,
+        explain: `Authorization, scope, and rules of engagement must come before any testing, especially against production systems with customer data.`
+      },
+      {
+        id: 4,
+        domain: `6.3-6.4`,
+        sub: `6.3`,
+        q: `A security team downloads a pre-trained model from a public hub. The hub page lists a SHA-256 hash, which matches the downloaded file. What assurance does this PRIMARILY provide?`,
+        options: [
+          `A. The model is free of backdoors`,
+          `B. The model was published by the claimed vendor`,
+          `C. The file matches what the hub page lists, but does not establish authenticity if the hub page itself is compromised`,
+          `D. The model's training data was properly licensed`
+        ],
+        answer: 2,
+        explain: `A hash verifies integrity against the listed value but not authenticity; a digital signature from a trusted identity is needed for authenticity. It says nothing about backdoors.`
+      },
+      {
+        id: 5,
+        domain: `6.1-6.2`,
+        sub: `6.2`,
+        q: `A RAG-based assistant returns confidential HR documents to employees who lack access to them in the source system. What is the MOST effective control?`,
+        options: [
+          `A. Add an instruction to the system prompt telling the model not to reveal HR documents`,
+          `B. Increase the toxicity filter threshold`,
+          `C. Enforce the user's source-system permissions at retrieval time`,
+          `D. Fine-tune the model on examples of refusing HR questions`
+        ],
+        answer: 2,
+        explain: `Authorization must be enforced deterministically outside the model; permission-aware retrieval prevents unauthorized content from entering the context.`
+      },
+      {
+        id: 6,
+        domain: `6.1-6.2`,
+        sub: `6.1`,
+        q: `Which attack is PRIMARILY mitigated by differential privacy applied during training?`,
+        options: [`A. Evasion`, `B. Excessive agency`, `C. Token exhaustion`, `D. Membership inference`],
+        answer: 3,
+        explain: `Differential privacy limits the influence of individual records, directly reducing membership inference (and inversion) risk.`
+      },
+      {
+        id: 7,
+        domain: `6.5-6.6`,
+        sub: `6.5`,
+        q: `A team's red team report shows a prompt injection that triggers unauthorized data export in 3 out of 20 attempts. A product manager argues it is low severity because it usually fails. What is the BEST response?`,
+        options: [
+          `A. Agree, since reproducibility below 50% indicates low risk`,
+          `B. Explain that attackers can simply retry, so severity should reflect impact and blast radius together with an ASR of 15%`,
+          `C. Close the finding as non-reproducible`,
+          `D. Reclassify it as a model limitation`
+        ],
+        answer: 1,
+        explain: `Non-deterministic attacks can be retried; a 15% ASR with high impact can be critical.`
+      },
+      {
+        id: 8,
+        domain: `6.1-6.2`,
+        sub: `6.2`,
+        q: `The behavior of a production chatbot changed significantly overnight, though no code deployment occurred. What is the MOST likely gap?`,
+        options: [
+          `A. Models, prompts, and provider model versions not under version pinning and change management`,
+          `B. Lack of SAST in the pipeline`,
+          `C. Missing WAF rules`,
+          `D. Insufficient GPU capacity`
+        ],
+        answer: 0,
+        explain: `Behavior changes without code changes point to unmanaged changes to provider model versions, prompts, or corpora.`
+      },
+      {
+        id: 9,
+        domain: `6.1-6.2`,
+        sub: `6.2`,
+        q: `Which deployment approach BEST limits the blast radius of a new model version while allowing real-world observation of user-facing behavior?`,
+        options: [
+          `A. Canary deployment with predefined security and quality metrics and automated rollback`,
+          `B. Shadow deployment only`,
+          `C. Big-bang deployment after offline evaluation`,
+          `D. Blue-green switch of all traffic at once`
+        ],
+        answer: 0,
+        explain: `Canary releases expose a small user fraction with monitored metrics and automated rollback; shadow does not serve outputs to users.`
+      },
+      {
+        id: 10,
+        domain: `6.3-6.4`,
+        sub: `6.3`,
+        q: `An AI vendor provides a SOC 2 Type I report. Why is this weaker evidence than a SOC 2 Type II report?`,
+        options: [
+          `A. Type I assesses control design at a point in time, not operating effectiveness over a period`,
+          `B. Type I covers only privacy criteria`,
+          `C. Type I is self-assessed by the vendor`,
+          `D. Type I applies only to on-premises systems`
+        ],
+        answer: 0,
+        explain: `Type I evaluates design at a point in time; Type II tests operating effectiveness over a period.`
+      },
+      {
+        id: 11,
+        domain: `6.3-6.4`,
+        sub: `6.3`,
+        q: `A newly disclosed vulnerability affects a widely used tokenizer library. Which artifact will MOST quickly identify the affected AI systems?`,
+        options: [`A. Model cards`, `B. Red team reports`, `C. Data protection impact assessments`, `D. AI-BOM / SBOM inventories`],
+        answer: 3,
+        explain: `BOMs enumerate software dependencies (and AI components) enabling rapid impact analysis.`
+      },
+      {
+        id: 12,
+        domain: `6.5-6.6`,
+        sub: `6.6`,
+        q: `An email-processing agent can read and send mail on the user's behalf and also browse the web. Testers show that a malicious email causes it to send inbox contents to an external address. Which mitigation BEST addresses the root cause?`,
+        options: [
+          `A. Add stronger wording to the system prompt prohibiting data exfiltration`,
+          `B. Require human approval for external sends and restrict send permissions and egress destinations`,
+          `C. Increase the model temperature`,
+          `D. Retrain the model on more email data`
+        ],
+        answer: 1,
+        explain: `The root cause is excessive agency and exfiltration capability; least privilege, egress restriction, and HITL limit impact regardless of injection success.`
+      },
+      {
+        id: 13,
+        domain: `6.1-6.2`,
+        sub: `6.1`,
+        q: `Which MITRE ATLAS tactics are NOT found in MITRE ATT&CK?`,
+        options: [
+          `A. Reconnaissance and Initial Access`,
+          `B. ML Model Access and ML Attack Staging`,
+          `C. Persistence and Exfiltration`,
+          `D. Discovery and Collection`
+        ],
+        answer: 1,
+        explain: `ML Model Access and ML Attack Staging are ATLAS-specific tactics.`
+      },
+      {
+        id: 14,
+        domain: `6.5-6.6`,
+        sub: `6.5`,
+        q: `A security manager must brief the board about red team results. Which approach is MOST appropriate?`,
+        options: [
+          `A. Present full prompt payloads and ATLAS technique IDs`,
+          `B. Provide the raw automated scanner output`,
+          `C. Summarize top risks in business-impact terms relative to risk appetite and the decisions required`,
+          `D. Avoid mentioning unresolved findings`
+        ],
+        answer: 2,
+        explain: `Boards need business impact, risk vs. appetite, and decisions—not technical detail.`
+      },
+      {
+        id: 15,
+        domain: `6.5-6.6`,
+        sub: `6.6`,
+        q: `After implementing an input filter to block a jailbreak, the team confirms the original jailbreak prompt is now blocked. What should they do NEXT to validate the mitigation?`,
+        options: [
+          `A. Close the finding`,
+          `B. Retrain the base model`,
+          `C. Disable logging to reduce cost`,
+          `D. Test variants (paraphrases, encodings, languages, multi-turn) and add them to an automated regression suite, while checking for over-refusal`
+        ],
+        answer: 3,
+        explain: `Validation requires testing attack variants, automated regression, and checking for functional side effects such as over-refusal.`
+      },
+      {
+        id: 16,
+        domain: `6.1-6.2`,
+        sub: `6.1`,
+        q: `An attacker sends large volumes of maximum-length prompts using a stolen API key, causing a large cloud bill. Which OWASP LLM Top 10 (2026) category BEST describes this?`,
+        options: [
+          `A. LLM06 Unbounded Consumption`,
+          `B. LLM05 Data and Model Poisoning`,
+          `C. LLM01 Prompt Injection`,
+          `D. LLM07 Misinformation`
+        ],
+        answer: 0,
+        explain: `LLM06 covers DoS, denial of wallet, and excessive resource consumption.`
+      },
+      {
+        id: 17,
+        domain: `6.5-6.6`,
+        sub: `6.6`,
+        q: `Which statement about model watermarking is MOST accurate?`,
+        options: [
+          `A. It helps detect and demonstrate unauthorized copying or extraction of a model, but can be weakened by fine-tuning or distillation`,
+          `B. It prevents model extraction attacks`,
+          `C. It guarantees AI-generated text can always be identified`,
+          `D. It replaces the need for rate limiting`
+        ],
+        answer: 0,
+        explain: `Model watermarks help detect and prove theft but do not prevent it and can be degraded.`
+      },
+      {
+        id: 18,
+        domain: `6.1-6.2`,
+        sub: `6.1`,
+        q: `A threat model must align technical threats with business objectives and culminate in a risk and impact analysis to prioritize countermeasures. Which methodology fits BEST?`,
+        options: [`A. STRIDE`, `B. LINDDUN`, `C. PASTA`, `D. CVSS`],
+        answer: 2,
+        explain: `PASTA is a seven-stage, risk-centric method beginning with business objectives and ending with risk/impact analysis.`
+      },
+      {
+        id: 19,
+        domain: `6.1-6.2`,
+        sub: `6.1`,
+        q: `A team discovers that a fine-tuned model performs normally on all test sets but outputs attacker-chosen responses whenever a specific rare phrase appears. What type of attack is this?`,
+        options: [
+          `A. Evasion`,
+          `B. Model inversion`,
+          `C. Backdoor (trojan) via poisoning`,
+          `D. Membership inference`
+        ],
+        answer: 2,
+        explain: `Normal behavior except on a trigger is the signature of a backdoor, typically implanted via poisoned data or weight manipulation.`
+      },
+      {
+        id: 20,
+        domain: `6.5-6.6`,
+        sub: `6.6`,
+        q: `A red team finds a critical vulnerability allowing unauthorized refunds, but the root-cause architectural fix will take six weeks. What is the BEST interim approach?`,
+        options: [
+          `A. Leave the system unchanged until the fix is ready`,
+          `B. Implement compensating controls (e.g., disable or cap refunds, require human approval) and document risk acceptance by the authorized business owner`,
+          `C. Have the red team accept the risk`,
+          `D. Reduce logging to improve performance`
+        ],
+        answer: 1,
+        explain: `Apply compensating controls immediately and have the authorized business owner formally accept the residual risk until the root fix is deployed.`
+      }
+    ];
+
+    var GLOSSARY_TERMS = [
+      { term: `Adversarial example`, def: `An input intentionally perturbed to cause a model to produce an incorrect output, often imperceptibly.` },
+      { term: `AI-BOM / ML-BOM`, def: `Machine-readable inventory of AI components: models, datasets, software, hardware, services, and provenance.` },
+      { term: `Attack success rate (ASR)`, def: `Proportion of attack attempts that succeed; used because AI outputs are non-deterministic.` },
+      { term: `Backdoor (trojan)`, def: `Hidden model behavior activated by a specific trigger while normal accuracy appears unaffected.` },
+      { term: `Clean-label poisoning`, def: `Poisoning with correctly labeled yet crafted samples that evade label review.` },
+      { term: `Confused deputy`, def: `A privileged component (e.g., an AI agent) tricked into misusing its authority on behalf of an attacker.` },
+      { term: `CycloneDX`, def: `OWASP/Ecma BOM standard (ECMA-424) supporting SBOM, ML-BOM, HBOM, and pedigree.` },
+      { term: `Denial of wallet`, def: `Attack inflating consumption-based cloud/token billing, often using stolen keys (LLMjacking).` },
+      { term: `Differential privacy (DP)`, def: `Mathematical framework bounding any single record's influence; mitigates membership inference and inversion.` },
+      { term: `Excessive agency`, def: `LLM system granted excessive functionality, permissions, or autonomy (OWASP LLM03:2026).` },
+      { term: `Garak`, def: `Open-source LLM vulnerability scanner probing jailbreaks, injection, leakage, and hallucinations.` },
+      { term: `Indirect prompt injection`, def: `Malicious instructions embedded in external content (web pages, emails, RAG docs, tool outputs).` },
+      { term: `Instruction hierarchy`, def: `Training/design approach prioritizing system/developer rules over user and third-party data.` },
+      { term: `Lethal trifecta`, def: `Agent combination of private data access, untrusted content exposure, and external comms enabling exfiltration.` },
+      { term: `MAESTRO`, def: `Cloud Security Alliance seven-layer threat modeling framework built for agentic AI.` },
+      { term: `MITRE ATLAS`, def: `Adversary tactics, techniques, and case-study knowledge base for AI systems (adds ML Model Access & ML Attack Staging).` },
+      { term: `Model limitation`, def: `Inherent capability constraint (e.g., hallucination, arithmetic error) occurring without an adversary.` },
+      { term: `PASTA`, def: `Seven-stage, risk-centric threat modeling methodology aligning technical threats with business objectives.` },
+      { term: `Pedigree vs. Provenance`, def: `Pedigree is component ancestry (what it derived from); provenance is documented origin and chain of custody.` },
+      { term: `PyRIT`, def: `Microsoft's open-source Python Risk Identification Tool for automating GenAI red teaming.` },
+      { term: `Slopsquatting`, def: `Registering non-existent package names that LLMs frequently hallucinate in order to deliver malware.` },
+      { term: `SPDX 3.0`, def: `Linux Foundation BOM standard featuring dedicated AI and Dataset profiles.` },
+      { term: `Sponge example`, def: `Input crafted to maximize inference compute latency and energy consumption.` },
+      { term: `Tool poisoning`, def: `Malicious hidden instructions placed inside tool or MCP server descriptions/metadata.` }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+
+    var appState = {
+      selectedLoop: '6.1',
+      selectedMethodology: 'maestro',
+      selectedMaestroLayer: 0,
+      crossLayerActive: false,
+      threatTaxonomy: 'llm',
+      pipelineStage: 0,
+      canaryStage: 2,
+      canaryFault: 'healthy',
+      provenanceLayer: 'hash',
+      assuranceView: 'soc',
+      testTarget: 'genai',
+      findingCase: 0,
+      audience: 'board',
+      mitigationOption: 'immediate',
+      quizAnswers: {} // { questionId: selectedIndex }
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            quizAnswers: appState.quizAnswers,
+            selectedLoop: appState.selectedLoop,
+            selectedMethodology: appState.selectedMethodology,
+            threatTaxonomy: appState.threatTaxonomy,
+            canaryStage: appState.canaryStage
+          });
+        } catch (err) {
+          // Graceful fallback if host rejects transient write
+        }
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE MODULE HANDLERS (Hoisted function declarations)
+    // =========================================================================
+
+    function selectLoopStage(stageId) {
+      appState.selectedLoop = stageId;
+      var nodes = document.querySelectorAll('.loop-node');
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].getAttribute('data-loop') === stageId) {
+          nodes[i].classList.add('is-selected');
+        } else {
+          nodes[i].classList.remove('is-selected');
+        }
+      }
+      renderLoopDetail();
+      persistState();
+    }
+
+    function handleLoopKey(e, stageId) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectLoopStage(stageId);
+      }
+    }
+
+    function renderLoopDetail() {
+      var panel = document.getElementById('loop-detail-panel');
+      var info = LOOP_STAGES[appState.selectedLoop];
+      if (!panel || !info) return;
+      panel.innerHTML =
+        `<span class="dossier-pill">${info.badge}</span>` +
+        `<h3 class="subhead" style="margin-top: var(--space-sm);">${info.title}</h3>` +
+        `<p style="margin-top: var(--space-sm); font-size: 0.9375rem;">${info.summary}</p>` +
+        `<div class="exam-tip" style="margin-top: var(--space-md);">` +
+        `<span class="exam-tip-label">ISC2 Judgment Focus</span>` +
+        `<span style="font-size: 0.9rem;">${info.examKey}</span>` +
+        `</div>`;
+    }
+
+    function selectMethodology(key) {
+      appState.selectedMethodology = key;
+      var btns = document.querySelectorAll('[data-meth]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-meth') === key ? 'true' : 'false');
+      }
+      renderMethodology();
+      persistState();
+    }
+
+    function renderMethodology() {
+      var el = document.getElementById('methodology-detail');
+      var m = METHODOLOGIES[appState.selectedMethodology];
+      if (!el || !m) return;
+      el.innerHTML =
+        `<div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-xs);">` +
+        `<span class="tag">${m.fit}</span>` +
+        `</div>` +
+        `<h4 style="font-family: var(--font-body); font-size: 1.05rem; font-weight: 700;">${m.name}</h4>` +
+        `<p style="margin-top: var(--space-xs); font-size: 0.9375rem;">${m.summary}</p>` +
+        `<p style="margin-top: var(--space-xs); font-size: 0.875rem; color: var(--on-surface-variant);"><strong>Strengths:</strong> ${m.strengths} <strong>Limitations:</strong> ${m.limits}</p>`;
+    }
+
+    function selectMaestroLayer(idx) {
+      appState.selectedMaestroLayer = idx;
+      appState.crossLayerActive = false;
+      var crossBtn = document.getElementById('cross-layer-btn');
+      if (crossBtn) crossBtn.textContent = `Trace Cross-Layer Attack`;
+      renderMaestroStack();
+    }
+
+    function toggleCrossLayerChain() {
+      appState.crossLayerActive = !appState.crossLayerActive;
+      var crossBtn = document.getElementById('cross-layer-btn');
+      if (crossBtn) {
+        crossBtn.textContent = appState.crossLayerActive ? `Exit Cross-Layer Trace` : `Trace Cross-Layer Attack`;
+      }
+      renderMaestroStack();
+    }
+
+    function renderMaestroStack() {
+      var stackEl = document.getElementById('maestro-stack');
+      var detailEl = document.getElementById('maestro-layer-detail');
+      if (!stackEl || !detailEl) return;
+
+      var crossSet = { 1: true, 0: true, 2: true, 6: true };
+      var html = ``;
+      for (var i = 0; i < MAESTRO_LAYERS.length; i++) {
+        var l = MAESTRO_LAYERS[i];
+        var isSel = !appState.crossLayerActive && appState.selectedMaestroLayer === i;
+        var isCross = appState.crossLayerActive && crossSet[i];
+        html +=
+          `<button type="button" class="maestro-layer-btn ${isCross ? 'is-cross-layer' : ''}" ` +
+          `aria-pressed="${isSel ? 'true' : 'false'}" onclick="selectMaestroLayer(${i})">` +
+          `<span style="display:flex; align-items:center; gap:var(--space-sm);"><span class="layer-num">${l.num}</span><strong>${l.name}</strong></span>` +
+          `<span style="font-family:var(--font-label); font-size:0.75rem;">${isCross ? 'CHAIN HIT' : 'Inspect'}</span>` +
+          `</button>`;
+      }
+      stackEl.innerHTML = html;
+
+      if (appState.crossLayerActive) {
+        detailEl.innerHTML =
+          `<span class="dossier-pill">CROSS-LAYER EXPLOIT CHAIN</span>` +
+          `<h4 style="font-family:var(--font-body); font-size:1.05rem; font-weight:700; margin-top:var(--space-sm);">L2 Poisoning -> L1 Model -> L3 Framework -> L7 Ecosystem</h4>` +
+          `<ol style="margin-top:var(--space-sm); font-size:0.9125rem; padding-left:var(--space-lg);">` +
+          `<li><strong>Layer 2 (Data Ops):</strong> ${MAESTRO_LAYERS[1].chainRole}</li>` +
+          `<li><strong>Layer 1 (Foundation Model):</strong> ${MAESTRO_LAYERS[0].chainRole}</li>` +
+          `<li><strong>Layer 3 (Agent Framework):</strong> ${MAESTRO_LAYERS[2].chainRole}</li>` +
+          `<li><strong>Layer 7 (Agent Ecosystem):</strong> ${MAESTRO_LAYERS[6].chainRole}</li>` +
+          `</ol>` +
+          `<p style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:var(--space-sm);">Controls span vertical Layer 6 (spotlight untrusted chunks + least-privilege tool scopes + human approval) and Layer 4 egress firewalls.</p>`;
+      } else {
+        var cur = MAESTRO_LAYERS[appState.selectedMaestroLayer];
+        detailEl.innerHTML =
+          `<span class="index-num">${cur.num} LAYER DETAIL</span>` +
+          `<h4 style="font-family:var(--font-body); font-size:1.05rem; font-weight:700; margin-top:var(--space-sm);">${cur.name}</h4>` +
+          `<p style="margin-top:var(--space-xs); font-size:0.9375rem;"><strong>Scope:</strong> ${cur.scope}</p>` +
+          `<p style="margin-top:var(--space-xs); font-size:0.9375rem;"><strong>Key Threats:</strong> ${cur.threats}</p>` +
+          `<p style="margin-top:var(--space-xs); font-size:0.875rem; color:var(--secondary);"><strong>Cross-Layer Role:</strong> ${cur.chainRole}</p>`;
+      }
+    }
+
+    function setThreatTaxonomy(tax) {
+      appState.threatTaxonomy = tax;
+      var btns = document.querySelectorAll('[data-tax]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-tax') === tax ? 'true' : 'false');
+      }
+      renderThreatCards();
+      persistState();
+    }
+
+    function renderThreatCards() {
+      var container = document.getElementById('threat-cards-container');
+      var searchInput = document.getElementById('threat-search');
+      var stageSelect = document.getElementById('threat-stage-filter');
+      if (!container) return;
+
+      var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      var stageFilter = stageSelect ? stageSelect.value : 'all';
+      var items = THREAT_DATA[appState.threatTaxonomy] || [];
+
+      var filtered = [];
+      for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        var stageMatch = stageFilter === 'all' || item.stage === stageFilter || (stageFilter !== 'all' && item.stage === 'both');
+        var textBlob = (item.id + ' ' + item.title + ' ' + item.desc + ' ' + item.mit + ' ' + item.prop).toLowerCase();
+        var queryMatch = !query || textBlob.indexOf(query) !== -1;
+        if (stageMatch && queryMatch) filtered.push(item);
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="aside-box" style="grid-column:1 / -1;">No threats matched your filter. Clear the search box or switch the lifecycle stage dropdown to "All stages".</div>`;
+        return;
+      }
+
+      var html = ``;
+      for (var j = 0; j < filtered.length; j++) {
+        var t = filtered[j];
+        var stageLabel = t.stage === 'training' ? 'Training / Supply Chain' : (t.stage === 'inference' ? 'Inference / Runtime' : 'Cross-Stage');
+        var tagCls = t.stage === 'training' ? 'tag' : (t.stage === 'inference' ? 'tag-slate' : 'tag-neutral');
+        html +=
+          `<article class="threat-card">` +
+          `<div class="threat-card-head">` +
+          `<span class="index-num">${t.id}</span>` +
+          `<span class="tag ${tagCls}">${stageLabel}</span>` +
+          `</div>` +
+          `<h4>${t.title}</h4>` +
+          `<p style="font-size:0.9rem; margin:0;">${t.desc}</p>` +
+          `<div class="threat-meta-line"><strong>Primary harm:</strong> ${t.prop}</div>` +
+          `<div class="threat-mitigation"><strong>Key mitigations:</strong> ${t.mit}</div>` +
+          `</article>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function selectPipelineStage(idx) {
+      appState.pipelineStage = idx;
+      var btns = document.querySelectorAll('[data-pipe]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', Number(btns[i].getAttribute('data-pipe')) === idx ? 'true' : 'false');
+      }
+      renderPipelineDetail();
+    }
+
+    function renderPipelineDetail() {
+      var panel = document.getElementById('pipeline-detail-panel');
+      var s = PIPELINE_STAGES[appState.pipelineStage];
+      if (!panel || !s) return;
+      var listHtml = ``;
+      for (var i = 0; i < s.controls.length; i++) {
+        listHtml += `<li>${s.controls[i]}</li>`;
+      }
+      panel.innerHTML =
+        `<h3 class="subhead">${s.title}</h3>` +
+        `<ul style="margin-top:var(--space-sm); font-size:0.9375rem;">${listHtml}</ul>` +
+        `<p style="font-size:0.9rem; color:var(--secondary); margin-top:var(--space-sm);"><strong>Least-Privilege Adaptation:</strong> ${s.polp}</p>`;
+    }
+
+    function selectCanaryStage(idx) {
+      appState.canaryStage = idx;
+      var btns = document.querySelectorAll('[data-canary]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', Number(btns[i].getAttribute('data-canary')) === idx ? 'true' : 'false');
+      }
+      renderCanarySimulator();
+      persistState();
+    }
+
+    function setCanaryFault(fault) {
+      appState.canaryFault = fault;
+      var btns = document.querySelectorAll('[data-fault]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-fault') === fault ? 'true' : 'false');
+      }
+      renderCanarySimulator();
+    }
+
+    function renderCanarySimulator() {
+      var el = document.getElementById('canary-visual');
+      var stage = CANARY_STAGES[appState.canaryStage];
+      if (!el || !stage) return;
+
+      var isUserCanary = appState.canaryStage >= 2 && appState.canaryStage <= 4;
+      var faultTripped = isUserCanary && appState.canaryFault !== 'healthy';
+      var statusCls = faultTripped ? 'is-alert' : (appState.canaryFault !== 'healthy' && appState.canaryStage === 1 ? 'is-warn' : '');
+
+      var statusHeadline = `Healthy Parity with v3.1 Control Group`;
+      var statusText = `All safety, groundedness, latency, and cost metrics sit inside tolerance. Ready to promote after ${stage.duration}.`;
+
+      if (appState.canaryStage === 0) {
+        statusHeadline = `Offline Gate Enforced (0% User Exposure)`;
+        statusText = `Deployment blocked until artifact signature, golden evaluations, and CAB sign-off pass.`;
+      } else if (appState.canaryStage === 1 && appState.canaryFault !== 'healthy') {
+        statusHeadline = `Shadow Anomaly Caught Before Any User Impact`;
+        statusText = `Mirrored traffic revealed anomaly while 0% of responses were served to users. Promotion halted safely.`;
+      } else if (faultTripped && appState.canaryFault === 'pii') {
+        statusHeadline = `AUTOMATED ROLLBACK TRIGGERED: PII / Toxicity Filter > 2× Baseline`;
+        statusText = `Canary blast radius contained to ${stage.pct}% of traffic. System automatically reverts the pinned bundle (v3.1 weights + prompt + index) without waiting for human debate.`;
+      } else if (faultTripped && appState.canaryFault === 'cost') {
+        statusHeadline = `AUTOMATED ROLLBACK TRIGGERED: Token Cost Spike Exceeds Budget Cap`;
+        statusText = `Canary loop/token anomaly contained at ${stage.pct}% traffic. Automated switch restores warm v3.1 bundle immediately.`;
+      }
+
+      el.innerHTML =
+        `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">` +
+        `<strong style="font-size:1.05rem;">${stage.name}</strong>` +
+        `<span class="mono-num">${stage.isShadow ? '100% Mirrored / 0% Served' : stage.pct + '% Live Traffic'} · ${stage.duration}</span>` +
+        `</div>` +
+        `<div class="canary-bar-track"><div class="canary-bar-fill ${faultTripped ? 'is-tripped' : ''}" style="width:${stage.isShadow ? 100 : stage.pct}%;"></div></div>` +
+        `<div class="status-banner ${statusCls}" style="margin:var(--space-sm) 0;">` +
+        `<div style="font-weight:700; font-size:0.9375rem;">${statusHeadline}</div>` +
+        `<div style="font-size:0.875rem; margin-top:var(--space-xs);">${statusText}</div>` +
+        `</div>` +
+        `<p style="font-size:0.875rem; margin-top:var(--space-sm);"><strong>Promotion criteria:</strong> ${stage.criteria}</p>` +
+        `<p style="font-size:0.875rem; color:var(--on-surface-variant);"><strong>Rollback trigger:</strong> ${stage.trigger}</p>`;
+    }
+
+    function selectProvenanceLayer(key) {
+      appState.provenanceLayer = key;
+      var btns = document.querySelectorAll('[data-prov]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-prov') === key ? 'true' : 'false');
+      }
+      renderProvenanceDetail();
+    }
+
+    function renderProvenanceDetail() {
+      var el = document.getElementById('provenance-detail');
+      var p = PROVENANCE_LAYERS[appState.provenanceLayer];
+      if (!el || !p) return;
+      el.innerHTML =
+        `<h4 style="font-family:var(--font-body); font-size:1rem; font-weight:700;">${p.title}</h4>` +
+        `<div class="btn-row" style="margin:var(--space-sm) 0;">` +
+        `<span class="tag tag-positive">Proves: ${p.proves}</span>` +
+        `<span class="tag tag-error">Gap: ${p.fails}</span>` +
+        `</div>` +
+        `<p style="font-size:0.9rem;">${p.detail}</p>`;
+    }
+
+    function selectAssuranceView(key) {
+      appState.assuranceView = key;
+      var btns = document.querySelectorAll('[data-assure]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-assure') === key ? 'true' : 'false');
+      }
+      renderAssuranceDetail();
+    }
+
+    function renderAssuranceDetail() {
+      var el = document.getElementById('assurance-detail');
+      var a = ASSURANCE_VIEWS[appState.assuranceView];
+      if (!el || !a) return;
+      el.innerHTML =
+        `<h4 style="font-family:var(--font-body); font-size:1rem; font-weight:700;">${a.title}</h4>` +
+        `<div style="margin:var(--space-sm) 0;"><span class="tag tag-slate">${a.winner}</span></div>` +
+        `<p style="font-size:0.9rem;">${a.detail}</p>`;
+    }
+
+    function selectTestTarget(key) {
+      appState.testTarget = key;
+      var btns = document.querySelectorAll('[data-target]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-target') === key ? 'true' : 'false');
+      }
+      renderTestTarget();
+    }
+
+    function renderTestTarget() {
+      var el = document.getElementById('test-target-panel');
+      var t = TEST_TARGETS[appState.testTarget];
+      if (!el || !t) return;
+      var items = ``;
+      for (var i = 0; i < t.scenarios.length; i++) {
+        items += `<li>${t.scenarios[i]}</li>`;
+      }
+      el.innerHTML =
+        `<h3 class="subhead">${t.title}</h3>` +
+        `<p style="font-size:0.9rem; color:var(--secondary); font-weight:600; margin-top:var(--space-xs);">${t.priority}</p>` +
+        `<ul style="margin-top:var(--space-sm); font-size:0.9375rem;">${items}</ul>`;
+    }
+
+    function selectFindingCase(idx) {
+      appState.findingCase = idx;
+      var btns = document.querySelectorAll('[data-find]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', Number(btns[i].getAttribute('data-find')) === idx ? 'true' : 'false');
+      }
+      renderFindingCase();
+    }
+
+    function renderFindingCase() {
+      var el = document.getElementById('finding-detail-panel');
+      var f = FINDING_CASES[appState.findingCase];
+      if (!el || !f) return;
+      el.innerHTML =
+        `<div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center; margin-bottom:var(--space-xs);">` +
+        `<span class="tag ${f.tagClass}">${f.classification}</span>` +
+        `<span class="mono-num" style="font-size:0.8125rem; color:var(--on-surface-variant);">${f.mappings}</span>` +
+        `</div>` +
+        `<h4 style="font-family:var(--font-body); font-size:1.05rem; font-weight:700;">${f.title}</h4>` +
+        `<p style="margin-top:var(--space-xs); font-size:0.9125rem;"><strong>Adversarial Intent:</strong> ${f.adversary} · <strong>Primary Owner:</strong> ${f.owner}</p>` +
+        `<p style="margin-top:var(--space-xs); font-size:0.9125rem;"><strong>Severity &amp; Reproducibility:</strong> ${f.severity}</p>` +
+        `<p style="margin-top:var(--space-xs); font-size:0.9125rem; color:var(--secondary);"><strong>Recommended Action:</strong> ${f.action}</p>`;
+    }
+
+    function selectAudience(key) {
+      appState.audience = key;
+      var btns = document.querySelectorAll('[data-aud]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-aud') === key ? 'true' : 'false');
+      }
+      renderAudience();
+    }
+
+    function renderAudience() {
+      var el = document.getElementById('audience-detail-panel');
+      var a = STAKEHOLDER_AUDIENCES[appState.audience];
+      if (!el || !a) return;
+      el.innerHTML =
+        `<h4 style="font-family:var(--font-body); font-size:1rem; font-weight:700;">${a.audience}</h4>` +
+        `<p style="font-size:0.875rem; color:var(--secondary); font-weight:600; margin-top:var(--space-xs);">Preferred Format: ${a.format}</p>` +
+        `<p style="font-size:0.9125rem; margin-top:var(--space-xs);">${a.focus}</p>`;
+    }
+
+    function selectMitigationOption(key) {
+      appState.mitigationOption = key;
+      var btns = document.querySelectorAll('[data-mit]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mit') === key ? 'true' : 'false');
+      }
+      renderMitigationOption();
+    }
+
+    function renderMitigationOption() {
+      var el = document.getElementById('mitigation-detail');
+      var m = MITIGATION_OPTIONS[appState.mitigationOption];
+      if (!el || !m) return;
+      el.innerHTML =
+        `<span class="tag ${m.verdictClass}">${m.verdict}</span>` +
+        `<h4 style="font-family:var(--font-body); font-size:1rem; font-weight:700; margin-top:var(--space-xs);">${m.title}</h4>` +
+        `<p style="font-size:0.9rem; margin-top:var(--space-xs);">${m.detail}</p>`;
+    }
+
+    // =========================================================================
+    // QUIZ LAB (20 Practice Questions + State Persistence)
+    // =========================================================================
+
+    function answerQuestion(qId, optIdx) {
+      if (appState.quizAnswers[qId] !== undefined) return;
+      appState.quizAnswers[qId] = optIdx;
+      updateQuizKPIs();
+      renderQuizList();
+      persistState();
+    }
+
+    function updateQuizKPIs() {
+      var answeredCount = 0;
+      var correctCount = 0;
+      var subStats = {
+        '6.1': { total: 0, wrong: 0 },
+        '6.2': { total: 0, wrong: 0 },
+        '6.3': { total: 0, wrong: 0 },
+        '6.4': { total: 0, wrong: 0 },
+        '6.5': { total: 0, wrong: 0 },
+        '6.6': { total: 0, wrong: 0 }
+      };
+
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        var q = QUIZ_QUESTIONS[i];
+        var chosen = appState.quizAnswers[q.id];
+        if (chosen !== undefined) {
+          answeredCount++;
+          subStats[q.sub].total++;
+          if (chosen === q.answer) {
+            correctCount++;
+          } else {
+            subStats[q.sub].wrong++;
+          }
+        }
+      }
+
+      var elAns = document.getElementById('kpi-answered');
+      var elCor = document.getElementById('kpi-correct');
+      var elAcc = document.getElementById('kpi-accuracy');
+      var elFoc = document.getElementById('kpi-focus');
+
+      if (elAns) elAns.textContent = `${answeredCount} / ${QUIZ_QUESTIONS.length}`;
+      if (elCor) elCor.textContent = `${correctCount}`;
+      if (elAcc) elAcc.textContent = answeredCount > 0 ? `${Math.round((correctCount / answeredCount) * 100)}%` : `—`;
+
+      if (elFoc) {
+        if (answeredCount === 0) {
+          elFoc.textContent = `Start quiz below`;
+        } else {
+          var worstSub = null;
+          var maxWrong = 0;
+          var keys = Object.keys(subStats);
+          for (var k = 0; k < keys.length; k++) {
+            if (subStats[keys[k]].wrong > maxWrong) {
+              maxWrong = subStats[keys[k]].wrong;
+              worstSub = keys[k];
+            }
+          }
+          elFoc.textContent = worstSub ? `Review Sub-domain ${worstSub}` : `100% on answered items`;
+        }
+      }
+    }
+
+    function renderQuizList() {
+      var listEl = document.getElementById('quiz-list');
+      var filterEl = document.getElementById('quiz-filter');
+      var statusEl = document.getElementById('quiz-status-msg');
+      if (!listEl) return;
+
+      var filter = filterEl ? filterEl.value : 'all';
+      var filtered = [];
+
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        var q = QUIZ_QUESTIONS[i];
+        var chosen = appState.quizAnswers[q.id];
+        var include = true;
+        if (filter === 'unanswered') include = chosen === undefined;
+        else if (filter === 'missed') include = chosen !== undefined && chosen !== q.answer;
+        else if (filter === '6.1-6.2' || filter === '6.3-6.4' || filter === '6.5-6.6') include = q.domain === filter;
+        if (include) filtered.push(q);
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `Showing ${filtered.length} of ${QUIZ_QUESTIONS.length} questions.`;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="aside-box">No questions match this filter right now. Switch to "All 20 Scenario Questions" to review or complete remaining items.</div>`;
+        return;
+      }
+
+      var html = ``;
+      for (var j = 0; j < filtered.length; j++) {
+        var item = filtered[j];
+        var picked = appState.quizAnswers[item.id];
+        var answered = picked !== undefined;
+        var isRight = answered && picked === item.answer;
+
+        var optsHtml = ``;
+        for (var o = 0; o < item.options.length; o++) {
+          var optCls = ``;
+          if (answered) {
+            if (o === item.answer) optCls = `is-correct`;
+            else if (o === picked) optCls = `is-wrong`;
+          }
+          optsHtml +=
+            `<button type="button" class="quiz-opt-btn ${optCls}" ${answered ? 'disabled' : ''} onclick="answerQuestion(${item.id}, ${o})">` +
+            `<span>${item.options[o]}</span>` +
+            `</button>`;
+        }
+
+        var fbHtml = ``;
+        if (answered) {
+          fbHtml =
+            `<div class="quiz-feedback ${isRight ? 'is-correct' : 'is-wrong'}">` +
+            `<strong>${isRight ? 'Correct' : 'Review Recommended'}:</strong> ${item.explain}` +
+            `</div>`;
+        }
+
+        html +=
+          `<article class="quiz-question-card">` +
+          `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">` +
+          `<span class="index-num">QUESTION ${item.id} · SUB-DOMAIN ${item.sub}</span>` +
+          (answered ? `<span class="tag ${isRight ? 'tag-positive' : 'tag-error'}">${isRight ? 'Mastered' : 'Missed'}</span>` : `<span class="tag tag-neutral">Unanswered</span>`) +
+          `</div>` +
+          `<h3 style="font-family:var(--font-body); font-size:1.03125rem; font-weight:600; line-height:1.45;">${item.q}</h3>` +
+          `<div class="quiz-options">${optsHtml}</div>` +
+          fbHtml +
+          `</article>`;
+      }
+      listEl.innerHTML = html;
+    }
+
+    function resetQuizProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Progress`;
+      appState.quizAnswers = {};
+      updateQuizKPIs();
+      renderQuizList();
+      var msg = document.getElementById('quiz-status-msg');
+      if (msg) msg.textContent = `Progress cleared across all 20 questions.`;
+      persistState();
+    }
+
+    function exportScorecard() {
+      var lines = [
+        `DOMAIN 6: AI THREATS, TESTING, AND LIFECYCLE MANAGEMENT — SCORECARD`,
+        `===================================================================`,
+        ``
+      ];
+      var answered = 0;
+      var correct = 0;
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        var q = QUIZ_QUESTIONS[i];
+        var pick = appState.quizAnswers[q.id];
+        var status = `UNANSWERED`;
+        if (pick !== undefined) {
+          answered++;
+          if (pick === q.answer) {
+            correct++;
+            status = `CORRECT`;
+          } else {
+            status = `MISSED (Selected ${q.options[pick].charAt(0)}, Correct ${q.options[q.answer].charAt(0)})`;
+          }
+        }
+        lines.push(`Q${q.id} [Sub-domain ${q.sub}] — ${status}`);
+        lines.push(`  Rationale: ${q.explain}`);
+      }
+      lines.unshift(`Summary: ${correct}/${answered} correct (${QUIZ_QUESTIONS.length} total questions)`);
+
+      var content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'domain6_ai_assurance_scorecard.txt'
+        });
+      } else {
+        var msg = document.getElementById('quiz-status-msg');
+        if (msg) msg.textContent = `Scorecard prepared (${correct}/${answered} correct). File download runs inside Gemini Notebook host.`;
+      }
+    }
+
+    // =========================================================================
+    // GLOSSARY
+    // =========================================================================
+
+    function renderGlossary() {
+      var grid = document.getElementById('glossary-grid');
+      var input = document.getElementById('glossary-search');
+      if (!grid) return;
+      var q = input ? input.value.trim().toLowerCase() : '';
+      var html = ``;
+      var count = 0;
+      for (var i = 0; i < GLOSSARY_TERMS.length; i++) {
+        var g = GLOSSARY_TERMS[i];
+        if (!q || (g.term + ' ' + g.def).toLowerCase().indexOf(q) !== -1) {
+          count++;
+          html +=
+            `<div class="figure-card" style="padding:var(--space-md);">` +
+            `<div style="font-weight:700; color:var(--secondary); font-size:0.95rem;">${g.term}</div>` +
+            `<p style="font-size:0.875rem; margin-top:var(--space-xs); color:var(--on-surface-variant);">${g.def}</p>` +
+            `</div>`;
+        }
+      }
+      if (count === 0) {
+        grid.innerHTML = `<div class="aside-box" style="grid-column:1 / -1;">No glossary terms matched your search.</div>`;
+        return;
+      }
+      grid.innerHTML = html;
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+            if (saved.selectedLoop && LOOP_STAGES[saved.selectedLoop]) {
+              appState.selectedLoop = saved.selectedLoop;
+            }
+            if (saved.selectedMethodology && METHODOLOGIES[saved.selectedMethodology]) {
+              appState.selectedMethodology = saved.selectedMethodology;
+            }
+            if (saved.threatTaxonomy && THREAT_DATA[saved.threatTaxonomy]) {
+              appState.threatTaxonomy = saved.threatTaxonomy;
+            }
+            if (typeof saved.canaryStage === 'number' && saved.canaryStage >= 0 && saved.canaryStage < CANARY_STAGES.length) {
+              appState.canaryStage = saved.canaryStage;
+            }
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      selectLoopStage(appState.selectedLoop);
+      selectMethodology(appState.selectedMethodology);
+      renderMaestroStack();
+      setThreatTaxonomy(appState.threatTaxonomy);
+      selectPipelineStage(appState.pipelineStage);
+      selectCanaryStage(appState.canaryStage);
+      setCanaryFault(appState.canaryFault);
+      selectProvenanceLayer(appState.provenanceLayer);
+      selectAssuranceView(appState.assuranceView);
+      selectTestTarget(appState.testTarget);
+      selectFindingCase(appState.findingCase);
+      selectAudience(appState.audience);
+      selectMitigationOption(appState.mitigationOption);
+      updateQuizKPIs();
+      renderQuizList();
+      renderGlossary();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Domain 4: Secure AI Architecture, Engineering &amp; IAM — Interactive Blueprint</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --btn-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fdecea;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --on-positive: #ffffff;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #fdf4df;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.42rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+      --pill-size: 0.6875rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    .prose-measure {
+      max-width: 68ch;
+    }
+
+    /* Dossier bars & editorial typography (Briefing treatments) */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--pill-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.22rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 65ch;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      font-variant-numeric: tabular-nums;
+    }
+
+    p { margin: 0 0 var(--space-md); }
+    p:last-child { margin-bottom: 0; }
+
+    code {
+      font-family: var(--font-label);
+      font-size: 0.88em;
+      background: var(--surface-container);
+      padding: 0.1em 0.35em;
+      border-radius: var(--badge-radius);
+      color: var(--secondary);
+    }
+
+    /* Cards & containers */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-box.highlight-gold {
+      border-top-color: var(--tertiary);
+      background: var(--tag-bg);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-chip.slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-chip.positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-chip.error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--btn-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Section Anchor Nav */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-top: var(--space-lg);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-variant-numeric: tabular-nums; font-family: var(--font-label); }
+
+    /* Interactive 8-Layer Defense Stack */
+    .layer-stack {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .layer-btn {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .layer-btn:hover {
+      background: var(--surface-container);
+    }
+    .layer-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .layer-btn.is-active .index-num,
+    .layer-btn.is-active .layer-type {
+      color: var(--primary-container);
+    }
+    .layer-type {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG Architectural Schematics */
+    .diagram-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover rect,
+    .svg-node:focus-visible rect {
+      stroke: var(--secondary);
+      stroke-width: 2.2;
+    }
+    .boundary-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Inputs & Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .select-input, .number-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--btn-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Segmented toggle buttons */
+    .seg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Policy code well */
+    .code-well {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      color: var(--on-surface);
+    }
+
+    /* Status verdicts */
+    .verdict-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      margin-top: var(--space-md);
+    }
+    .verdict-box.permit {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .verdict-box.hitl {
+      background: var(--warning-bg);
+      border-color: var(--tertiary);
+    }
+    .verdict-box.deny {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    /* Exam Studio */
+    .quiz-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .q-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .q-dot {
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--btn-border);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .q-dot:hover { background: var(--surface-container); }
+    .q-dot.is-current {
+      box-shadow: 0 0 0 2px var(--primary);
+      font-weight: 700;
+    }
+    .q-dot.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .q-dot.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .q-dot.is-flagged::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary-container);
+      border: 1px solid var(--primary);
+    }
+
+    .option-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .option-btn {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--btn-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .option-btn.selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .option-btn.selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+    .option-btn.reveal-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .option-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+
+    /* Collapsible details */
+    details.dossier-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+    details.dossier-details summary::-webkit-details-marker { display: none; }
+    details.dossier-details[open] summary {
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Glossary grid */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .glossary-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .glossary-term {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 560px) {
+      .adaptive-two-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 559px) {
+      .adaptive-two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .split-grid,
+      .split-grid-equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING DOSSIER -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">Domain 4 Blueprint</span>
+        <span class="dossier-meta">Security Architecture, Engineering &amp; IAM · 18% Exam Weight · 4.1–4.7</span>
+      </div>
+      <h1 class="title">Secure AI Architecture, Engineering &amp; Identity Controls</h1>
+      <p class="standfirst">
+        An AI model is an untrusted, probabilistic component. Security never lives inside a system prompt—it is enforced deterministically around the model across identity, authorization, sandboxes, pipelines, and physical infrastructure.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="dossier-meta">Exam Weight</div>
+          <div class="value">18%</div>
+          <div class="prose-measure" style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            Scenario-driven blueprints across 7 sub-domains (4.1–4.7)
+          </div>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">Defense Model</div>
+          <div class="value">8 Layers</div>
+          <div class="prose-measure" style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            Identity &amp; perimeter through action PEPs &amp; telemetry
+          </div>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">Protocol Scope</div>
+          <div class="value">MCP + A2A</div>
+          <div class="prose-measure" style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            Vertical tool/data connectors &amp; horizontal agent delegation
+          </div>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">Scenario Drill</div>
+          <div class="value" id="hero-score-readout">0 / 20</div>
+          <div class="prose-measure" style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            ISC2-style questions with saved progress &amp; rationale
+          </div>
+        </div>
+      </div>
+
+      <nav class="toc-strip" aria-label="Domain sections">
+        <a class="toc-link" href="#act-1"><span class="index-num">01</span> 4.1 Design, RAG &amp; Protocols</a>
+        <a class="toc-link" href="#act-2"><span class="index-num">02</span> 4.2 Infra, Sandboxes &amp; Physical</a>
+        <a class="toc-link" href="#act-3"><span class="index-num">03</span> 4.3 MLOps, Lineage &amp; Unlearning</a>
+        <a class="toc-link" href="#act-4"><span class="index-num">04</span> 4.4 Guardrails, Harness &amp; Testing</a>
+        <a class="toc-link" href="#act-5"><span class="index-num">05</span> 4.5–4.7 NHI, IAM &amp; Audits</a>
+        <a class="toc-link" href="#act-6"><span class="index-num">06</span> 20-Question Exam Studio</a>
+      </nav>
+    </header>
+
+    <!-- ARCHITECT'S COMPASS -->
+    <section aria-labelledby="compass-heading">
+      <div class="aside-box highlight-gold">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <h2 id="compass-heading" class="subhead">How Domain 4 Decisions Are Evaluated</h2>
+          <span class="tag-chip">Exam Heuristic: BEST / FIRST / MOST / PRIMARY</span>
+        </div>
+        <p class="prose-measure">
+          When multiple options look technically valid, pick the control that addresses the <strong>root cause</strong> rather than a symptom, relies on <strong>deterministic architectural boundaries</strong> instead of probabilistic prompts, enforces <strong>Zero Trust &amp; least privilege</strong>, matches risk proportionately, and occurs at the right lifecycle stage.
+        </p>
+        <div class="card-grid" style="margin-top: var(--space-md); gap: var(--space-md);">
+          <div>
+            <div class="index-num">Rule 01 · Deterministic Over Advisory</div>
+            <div style="font-size: 0.92rem;">An authorization check in the refund API beats telling the LLM in its system prompt not to issue refunds.</div>
+          </div>
+          <div>
+            <div class="index-num">Rule 02 · Identity Before Network</div>
+            <div style="font-size: 0.92rem;">Enforce end-user ACLs inside the retriever/vector DB and bind tokens to audience and actor.</div>
+          </div>
+          <div>
+            <div class="index-num">Rule 03 · Lifecycle Timing</div>
+            <div style="font-size: 0.92rem;">Threat-model at design time, gate before promotion, inventory before securing, contain before redesigning.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 1: 4.1 -->
+    <section id="act-1" aria-labelledby="act1-heading">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Sub-Domain 4.1</span>
+        <span class="dossier-meta">Zero Trust · Defense-in-Depth · RAG Threat Modeling · Trade-offs · MCP &amp; A2A</span>
+      </div>
+      <h2 id="act1-heading" class="section-title">Security Lives Around the Model, Never Inside Its Prompt</h2>
+      <p class="standfirst">
+        Zero Trust (NIST SP 800-207) assumes the model will be prompt-injected. Every proposed tool call is advisory; a deterministic Policy Enforcement Point (PEP) decides.
+      </p>
+
+      <!-- Zero Trust + PbD + Secure Defaults summary strip -->
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <div class="index-num">Zero Trust for AI (NIST SP 800-207)</div>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Verify, Scope, Assume Injection</h3>
+          <p style="font-size: 0.9375rem;">
+            Authenticate every agent, workload, and MCP server alongside the human principal. Scope retrieval to documents the end user can access, and re-authorize every tool call per action—not once per session.
+          </p>
+        </div>
+        <div class="figure-card">
+          <div class="index-num">Privacy-by-Design (GDPR Art. 25)</div>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Keep Sensitive Data Out of Weights</h3>
+          <p style="font-size: 0.9375rem;">
+            De-identify before training, enforce purpose limitation, mask PII in telemetry, and prefer <strong>RAG over fine-tuning</strong> for deletable or mutable records—weights cannot easily forget memorized facts.
+          </p>
+        </div>
+        <div class="figure-card">
+          <div class="index-num">Secure Defaults (NCSC / CISA)</div>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Protected Out of the Box</h3>
+          <p style="font-size: 0.9375rem;">
+            Private endpoints, agents starting with zero tools and read-only scopes, audit logging enabled with PII masking, guardrails active by default, and human approval required for irreversible actions.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive 8-Layer Defense-in-Depth Stack -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="index-num">Interactive Control Stack</div>
+            <h3 class="subhead">Eight Layers of AI Defense-in-Depth</h3>
+          </div>
+          <span class="tag-chip slate">Click any layer to inspect failure modes</span>
+        </div>
+        <div class="split-grid">
+          <div class="layer-stack" id="layer-stack-list" role="listbox" aria-label="Eight defense-in-depth layers"></div>
+          <div class="aside-box" id="layer-detail-panel" aria-live="polite" style="min-height: 280px;"></div>
+        </div>
+      </div>
+
+      <!-- Interactive RAG Threat Model & Trust Boundaries -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="index-num">Interactive Data Flow &amp; Trust Boundaries</div>
+            <h3 class="subhead">Threat Modeling the RAG Architecture (Boundaries A–D)</h3>
+          </div>
+          <span class="tag-chip">Most Missed: Boundary D (Ingestion)</span>
+        </div>
+        <p class="prose-measure" style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          Select a trust boundary below (or click it directly in the schematic) to examine OWASP LLM Top 10 (2026) and MITRE ATLAS threats alongside deterministic mitigations.
+        </p>
+
+        <div class="boundary-btn-row" id="rag-boundary-buttons">
+          <button type="button" class="btn btn-secondary is-active" onclick="selectRagBoundary('A')">Boundary A: Internet &rarr; App</button>
+          <button type="button" class="btn btn-secondary" onclick="selectRagBoundary('B')">Boundary B: Retriever &harr; Vector DB</button>
+          <button type="button" class="btn btn-secondary" onclick="selectRagBoundary('C')">Boundary C: Prompt &rarr; Inference</button>
+          <button type="button" class="btn btn-secondary" onclick="selectRagBoundary('D')">Boundary D: Untrusted Ingestion</button>
+        </div>
+
+        <div class="split-grid">
+          <div class="diagram-shell" style="min-height: 310px;">
+            <svg viewBox="0 0 640 330" class="diagram-svg" role="img" aria-label="RAG architecture trust boundary schematic">
+              <!-- Trust Boundary Highlights -->
+              <rect id="tb-zone-A" x="8" y="14" width="215" height="96" rx="6" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4" opacity="1"></rect>
+              <rect id="tb-zone-B" x="235" y="118" width="190" height="106" rx="6" fill="var(--tag-bg)" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4" opacity="0.25"></rect>
+              <rect id="tb-zone-C" x="18" y="228" width="380" height="90" rx="6" fill="var(--error-bg)" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 4" opacity="0.25"></rect>
+              <rect id="tb-zone-D" x="438" y="118" width="194" height="200" rx="6" fill="var(--tag-bg)" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4" opacity="0.25"></rect>
+
+              <!-- Labels for Boundaries -->
+              <text x="16" y="30" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--secondary)">BOUNDARY A</text>
+              <text x="244" y="134" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--tertiary)">BOUNDARY B</text>
+              <text x="26" y="244" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--error)">BOUNDARY C</text>
+              <text x="446" y="134" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--tertiary)">BOUNDARY D (INGESTION)</text>
+
+              <!-- Nodes -->
+              <g class="svg-node" onclick="selectRagBoundary('A')" onkeydown="handleSvgKey(event, 'A')" tabindex="0" role="button" aria-label="Inspect Boundary A: User and API Gateway">
+                <rect x="18" y="42" width="84" height="52" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"></rect>
+                <text x="60" y="65" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">End User</text>
+                <text x="60" y="81" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">HTTPS + SSO</text>
+
+                <rect x="128" y="42" width="86" height="52" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"></rect>
+                <text x="171" y="65" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">WAF / GW</text>
+                <text x="171" y="81" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">AuthN, Rate</text>
+              </g>
+
+              <g class="svg-node" onclick="selectRagBoundary('A')" onkeydown="handleSvgKey(event, 'A')" tabindex="0" role="button" aria-label="Inspect Boundary A: Orchestrator">
+                <rect x="250" y="42" width="160" height="52" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.4"></rect>
+                <text x="330" y="64" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Orchestrator</text>
+                <text x="330" y="80" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--secondary)">Input/Output Guards</text>
+              </g>
+
+              <g class="svg-node" onclick="selectRagBoundary('B')" onkeydown="handleSvgKey(event, 'B')" tabindex="0" role="button" aria-label="Inspect Boundary B: Retriever and Vector DB">
+                <rect x="250" y="146" width="160" height="64" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"></rect>
+                <text x="330" y="169" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Retriever &amp; Vector DB</text>
+                <text x="330" y="185" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--tertiary)">End-User ACL Filter</text>
+                <text x="330" y="199" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Tenant Isolation</text>
+              </g>
+
+              <g class="svg-node" onclick="selectRagBoundary('C')" onkeydown="handleSvgKey(event, 'C')" tabindex="0" role="button" aria-label="Inspect Boundary C: Prompt Assembly and LLM Inference">
+                <rect x="28" y="254" width="155" height="52" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"></rect>
+                <text x="105" y="276" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Prompt Assembly</text>
+                <text x="105" y="292" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Spotlighting + Provenance</text>
+
+                <rect x="218" y="254" width="166" height="52" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"></rect>
+                <text x="301" y="276" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">LLM Inference</text>
+                <text x="301" y="292" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--error)">Untrusted Component</text>
+              </g>
+
+              <g class="svg-node" onclick="selectRagBoundary('D')" onkeydown="handleSvgKey(event, 'D')" tabindex="0" role="button" aria-label="Inspect Boundary D: Ingestion Pipeline and Source Systems">
+                <rect x="450" y="146" width="170" height="64" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"></rect>
+                <text x="535" y="169" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Ingestion Pipeline</text>
+                <text x="535" y="185" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Scan, Sanitize, Embed</text>
+                <text x="535" y="199" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--tertiary)">Preserve Source ACLs</text>
+
+                <rect x="450" y="246" width="170" height="56" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.4"></rect>
+                <text x="535" y="270" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Source Systems</text>
+                <text x="535" y="286" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Email, Web, Wikis, Drives</text>
+              </g>
+
+              <!-- Flow arrows -->
+              <path d="M102 68 L124 68" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow)"></path>
+              <path d="M214 68 L246 68" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow)"></path>
+              <path d="M330 94 L330 142" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow)"></path>
+              <path d="M250 178 L105 178 L105 250" fill="none" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow)"></path>
+              <path d="M183 280 L214 280" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow)"></path>
+              <path d="M535 246 L535 214" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow)"></path>
+              <path d="M450 178 L414 178" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow)"></path>
+
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"></path>
+                </marker>
+              </defs>
+            </svg>
+          </div>
+          <div class="aside-box" id="rag-detail-panel" aria-live="polite" style="min-height: 310px;"></div>
+        </div>
+      </div>
+
+      <!-- Trade-offs & Build vs Buy -->
+      <div class="split-grid-equal" style="margin-top: var(--space-xl);">
+        <div class="figure-card">
+          <div class="index-num">Architectural Trade-offs</div>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Balancing Latency, Explainability &amp; Risk</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tension</th>
+                  <th>Risk-Informed Decision</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Latency vs. Controls</strong></td>
+                  <td>Run lightweight checks inline; buffer streaming chunks in high-risk paths before releasing output.</td>
+                </tr>
+                <tr>
+                  <td><strong>Explainability vs. Leakage</strong></td>
+                  <td>Restrict SHAP/LIME or confidence scores to authorized users—raw logits aid extraction &amp; membership inference.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cost vs. Isolation</strong></td>
+                  <td>Dedicated tenancy/GPUs for regulated workloads; shared multi-tenancy only for low-risk tasks.</td>
+                </tr>
+                <tr>
+                  <td><strong>Context Size vs. Surface</strong></td>
+                  <td>Fewer, higher-quality chunks minimize both indirect injection surface and sensitive data exposure.</td>
+                </tr>
+                <tr>
+                  <td><strong>Autonomy vs. Oversight</strong></td>
+                  <td>Tiered autonomy: auto-run low-risk reversible steps; HITL for payments, deletions, external egress.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="index-num">Build vs. Buy Spectrum</div>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Control vs. Operational Responsibility</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+            Neither hosted nor self-managed is automatically safer. Self-hosting without GPU patching skills <em>increases</em> risk; external APIs without zero-data-retention violate residency.
+          </p>
+          <div class="seg-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary is-active" id="bvb-btn-buy" onclick="selectBuildBuy('buy')">Hosted API (Buy)</button>
+            <button type="button" class="btn btn-secondary" id="bvb-btn-build" onclick="selectBuildBuy('build')">Self-Managed (Build/Host)</button>
+          </div>
+          <div class="aside-box" id="bvb-panel" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- MCP vs A2A Protocol Security -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="index-num">Tool &amp; Agent Interoperability</div>
+            <h3 class="subhead">MCP (Vertical Agent-to-Tool) vs. A2A (Horizontal Agent-to-Agent)</h3>
+          </div>
+          <span class="tag-chip slate">MCP Spec Revision 2026-07-28</span>
+        </div>
+
+        <div class="split-grid-equal" style="margin-bottom: var(--space-lg);">
+          <div class="aside-box">
+            <div class="index-num">Model Context Protocol (MCP)</div>
+            <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+              Introduced by Anthropic (Nov 2024) using <strong>JSON-RPC 2.0</strong> (stdio or Streamable HTTP) and OAuth 2.1. Connects a Host/Client 1:1 to Servers exposing <strong>Tools</strong> (model-controlled), <strong>Resources</strong> (app data), and <strong>Prompts</strong> (user-controlled). Current revision <code>2026-07-28</code> removed the initialize handshake and protocol-level <code>Mcp-Session-Id</code> (reducing session hijacking on older <code>2025-11-25</code> deployments).
+            </p>
+          </div>
+          <div class="aside-box">
+            <div class="index-num">Agent2Agent (A2A) Protocol</div>
+            <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+              Announced by Google (April 2025; Linux Foundation). Connects a Client Agent to a Remote Agent via <strong>Agent Cards</strong> (well-known JSON metadata), HTTP/JSON-RPC, and SSE streaming to delegate <strong>Tasks</strong> producing <strong>Artifacts</strong>. Requires TLS-verified or signed Agent Cards, task-scoped token exchange, delegation depth caps, and correlation IDs.
+            </p>
+          </div>
+        </div>
+
+        <label class="control-label" for="mcp-threat-select">Inspect Protocol Security Risk &amp; Countermeasure</label>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: end; margin-top: var(--space-xs);">
+          <select id="mcp-threat-select" class="select-input" onchange="selectProtocolThreat(this.value)" style="min-width: 280px; flex: 1;">
+            <option value="poisoning">MCP: Tool Poisoning (Hidden Metadata Instructions)</option>
+            <option value="rugpull">MCP: Rug Pull / Silent Server Definition Updates</option>
+            <option value="passthrough">MCP: Token Passthrough (Prohibited Anti-Pattern)</option>
+            <option value="deputy">MCP: Confused Deputy Proxy</option>
+            <option value="session">MCP: Session Hijacking (Revisions 2025-11-25 &amp; Earlier)</option>
+            <option value="a2a_delegation">A2A: Over-Delegation &amp; Agent Card Spoofing</option>
+          </select>
+        </div>
+        <div class="aside-box" id="protocol-threat-panel" style="margin-top: var(--space-md);" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ACT 2: 4.2 -->
+    <section id="act-2" aria-labelledby="act2-heading">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Sub-Domain 4.2</span>
+        <span class="dossier-meta">Infrastructure Hardening · Sandboxing · Unbounded Consumption · GPU Isolation · Physical</span>
+      </div>
+      <h2 id="act2-heading" class="section-title">Hardening Compute, Accelerators &amp; Physical Data Halls</h2>
+      <p class="standfirst">
+        Cloud misconfiguration (exposed notebooks, public buckets, broad IAM roles) causes most AI infrastructure breaches—while unsafe deserialization and agent-generated code make plain containers insufficient.
+      </p>
+
+      <div class="split-grid-equal" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <div class="index-num">Environment Isolation Hierarchy</div>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Why Plain Containers Fail Untrusted Code</h3>
+          <p style="font-size: 0.9375rem;">
+            Loading a Python <code>pickle</code> model file can execute arbitrary code, and code-interpreter agents execute prompt-influenced scripts. Containers share the host kernel—so untrusted execution demands <strong>ephemeral microVMs (Firecracker) or gVisor sandboxes</strong> with:
+          </p>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: 1.25rem; font-size: 0.92rem;">
+            <li>No network egress by default (or allow-listed proxy only)</li>
+            <li>Zero secrets and blocked cloud instance metadata endpoints</li>
+            <li>Read-only base image, non-root user, seccomp, strict CPU/RAM/time caps</li>
+            <li>Separate cloud accounts/projects across dev, training, and production inference</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <div class="index-num">Accelerator &amp; Physical Security</div>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Shared GPU Side Channels &amp; High-Density Racks</h3>
+          <p style="font-size: 0.9375rem;">
+            Vulnerabilities like <strong>LeftoverLocals (2024)</strong> showed GPU local memory can leak across tenants. Kubernetes namespaces and time-slicing are logical only; sensitive multi-tenant inference requires <strong>dedicated GPU nodes or hardware partitioning (NVIDIA MIG)</strong> plus memory scrubbing and confidential GPU TEEs.
+          </p>
+          <p style="font-size: 0.9375rem; margin-top: var(--space-sm);">
+            Physically, AI racks multiply power and heat density: deploy N+1/2N dual feeds, UPS + generators, <strong>liquid-cooling leak detection sensors</strong>, mantraps + MFA + locked racks, and <strong>pre-action sprinklers or clean-agent gaseous suppression</strong> (never wet-pipe or Montreal-banned Halon).
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Unbounded Consumption / Denial of Wallet Simulator -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="index-num">Interactive Cost &amp; Availability Lab · OWASP LLM06</div>
+            <h3 class="subhead">Denial of Wallet &amp; Unbounded Consumption Simulator</h3>
+          </div>
+          <span class="tag-chip error">Threat: Output Amplification &amp; LLMjacking</span>
+        </div>
+        <p class="prose-measure" style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          Attackers evade simple request-per-minute (RPM) limits by sending very few requests that generate maximum-length outputs or trigger infinite agent loops. Adjust the attack parameters and compare control architectures.
+        </p>
+
+        <div class="card-grid" style="gap: var(--space-md); align-items: end;">
+          <div class="control-group">
+            <label class="control-label" for="sim-rpm">Requests per Minute (<span id="sim-rpm-val">12</span> RPM)</label>
+            <input type="range" id="sim-rpm" min="2" max="60" value="12" oninput="updateConsumptionSim()">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="sim-tokens">Avg Tokens per Call (<span id="sim-tokens-val">24000</span> tok)</label>
+            <input type="range" id="sim-tokens" min="500" max="64000" step="500" value="24000" oninput="updateConsumptionSim()">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="sim-control">Active Control Strategy</label>
+            <select id="sim-control" class="select-input" onchange="updateConsumptionSim()">
+              <option value="none">No Limits (Exposed Endpoint)</option>
+              <option value="rpm_only">Request-Count Rate Limit Only (30 RPM)</option>
+              <option value="quota_full">Per-Identity Token Quota + Output Cap + Cost Breaker</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="sim-output-kpis" style="margin-bottom: 0;"></div>
+      </div>
+    </section>
+
+    <!-- ACT 3: 4.3 -->
+    <section id="act-3" aria-labelledby="act3-heading">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Sub-Domain 4.3</span>
+        <span class="dossier-meta">MLOps / LLMOps CI/CD · Ingestion Integrity · Lineage · Gating · Machine Unlearning</span>
+      </div>
+      <h2 id="act3-heading" class="section-title">Securing the Pipeline From Ingestion to Unlearning</h2>
+      <p class="standfirst">
+        Whoever controls the MLOps pipeline controls production behavior. Cryptographic signing, preserved document ACLs, tamper-evident lineage, and enforced hard gates turn policy into execution.
+      </p>
+
+      <!-- Interactive Pipeline Threat & Gate Explorer -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="index-num">Interactive Pipeline &amp; Gate Defense</div>
+            <h3 class="subhead">Simulate an MLOps Attack &amp; Inspect the Stopping Gate</h3>
+          </div>
+          <span class="tag-chip slate">SLSA · Sigstore · OpenSSF Signing</span>
+        </div>
+
+        <div class="seg-row" id="pipeline-attack-btns" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-secondary is-active" onclick="selectPipelineThreat('substitution')">Artifact Substitution (TOCTOU)</button>
+          <button type="button" class="btn btn-secondary" onclick="selectPipelineThreat('dep_confusion')">Dependency Confusion</button>
+          <button type="button" class="btn btn-secondary" onclick="selectPipelineThreat('ppe')">Poisoned Pipeline Execution (PPE)</button>
+          <button type="button" class="btn btn-secondary" onclick="selectPipelineThreat('pickle')">Malicious Pickle Payload</button>
+          <button type="button" class="btn btn-secondary" onclick="selectPipelineThreat('poisoned_data')">Poisoned Training Corpus</button>
+        </div>
+
+        <div class="diagram-shell" style="margin-bottom: var(--space-md);">
+          <svg viewBox="0 0 760 110" class="diagram-svg" role="img" aria-label="MLOps pipeline stages and gates">
+            <g id="pipe-stage-1">
+              <rect x="8" y="20" width="112" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"></rect>
+              <text x="64" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">1. Ingestion</text>
+              <text x="64" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Hash + ACLs</text>
+            </g>
+            <path d="M120 54 L136 54" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow2)"></path>
+            <g id="pipe-stage-2">
+              <rect x="138" y="20" width="118" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"></rect>
+              <text x="197" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">2. Build &amp; Deps</text>
+              <text x="197" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Isolated PR + Pin</text>
+            </g>
+            <path d="M256 54 L272 54" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow2)"></path>
+            <g id="pipe-stage-3">
+              <rect x="274" y="20" width="118" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"></rect>
+              <text x="333" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">3. Train &amp; Eval</text>
+              <text x="333" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Lineage + Gate</text>
+            </g>
+            <path d="M392 54 L408 54" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow2)"></path>
+            <g id="pipe-stage-4">
+              <rect x="410" y="20" width="136" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"></rect>
+              <text x="478" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">4. Sign &amp; Package</text>
+              <text x="478" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Safetensors + Sign</text>
+            </g>
+            <path d="M546 54 L562 54" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow2)"></path>
+            <g id="pipe-stage-5">
+              <rect x="564" y="20" width="188" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"></rect>
+              <text x="658" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">5. Verify, Canary &amp; Prod</text>
+              <text x="658" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">SoD Sign-off + Verify Sig</text>
+            </g>
+            <defs>
+              <marker id="arrow2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"></path>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+        <div class="aside-box" id="pipeline-threat-panel" aria-live="polite"></div>
+      </div>
+
+      <!-- Machine Unlearning Matrix -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div class="index-num">Design for Erasure &amp; Lineage</div>
+        <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Machine Unlearning Capabilities Compared</h3>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          GDPR Article 17 erasure, revoked data licenses, and poisoned training discovery all rely on <strong>data/model lineage</strong> to find affected derivatives—and an architecture designed for removal up front.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Technique</th>
+                <th>Guarantee Level</th>
+                <th>Cost &amp; Architectural Prerequisite</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>RAG Index Deletion</strong></td>
+                <td><span class="tag-chip positive">Complete for Retrieval</span></td>
+                <td>Immediate deletion from vector store; best design-time choice for personal or mutable records.</td>
+              </tr>
+              <tr>
+                <td><strong>Isolated LoRA Adapter Removal</strong></td>
+                <td><span class="tag-chip positive">Complete for Adapter</span></td>
+                <td>Discard/retrain only the customer/topic adapter; base weights remain untouched.</td>
+              </tr>
+              <tr>
+                <td><strong>Retrain From Scratch (Exact)</strong></td>
+                <td><span class="tag-chip positive">Gold Standard</span></td>
+                <td>Only guaranteed removal from full weights; prohibitively expensive at frontier scale.</td>
+              </tr>
+              <tr>
+                <td><strong>SISA (Sharded, Isolated, Sliced, Aggregated)</strong></td>
+                <td><span class="tag-chip slate">Exact on Shard</span></td>
+                <td>Retrains only the affected data shard; requires sharded architecture from day one.</td>
+              </tr>
+              <tr>
+                <td><strong>Approximate Unlearning (Gradient Ascent)</strong></td>
+                <td><span class="tag-chip">Probabilistic</span></td>
+                <td>Cheaper than retraining, but requires membership-inference verification and may degrade accuracy.</td>
+              </tr>
+              <tr>
+                <td><strong>Output Filtering / Suppression</strong></td>
+                <td><span class="tag-chip error">Compensating Only</span></td>
+                <td>Blocks outputs without removing weight knowledge; <strong>not</strong> true unlearning on exams.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: 4.4 -->
+    <section id="act-4" aria-labelledby="act4-heading">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Sub-Domain 4.4</span>
+        <span class="dossier-meta">Input/Output Guardrails · Context Boundaries · Agent Harness · Resilience Testing</span>
+      </div>
+      <h2 id="act4-heading" class="section-title">Agent Harnesses, Context Boundaries &amp; Fail-Closed Testing</h2>
+      <p class="standfirst">
+        Prompt sanitization reduces risk but never eliminates injection because instructions and data share natural language. The deterministic agent harness—and fail-closed error handling—bounds what an agent can actually do.
+      </p>
+
+      <!-- Context Boundaries & Output Handling -->
+      <div class="split-grid-equal" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <div class="index-num">Context Boundary Validation</div>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Isolating Untrusted Content From Instructions</h3>
+          <p style="font-size: 0.9375rem;">
+            Assume anything placed inside the context window can be leaked to the user and influence the model (<strong>OWASP LLM08</strong>: never put API keys or credentials in system prompts).
+          </p>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: 1.25rem; font-size: 0.92rem;">
+            <li><strong>Role separation &amp; spotlighting:</strong> delimit or datamark retrieved chunks and tool outputs.</li>
+            <li><strong>Dual-LLM / Quarantined LLM (CaMeL):</strong> a quarantined model summarizes untrusted data into structured symbols; the tool-calling model never reads raw untrusted text.</li>
+            <li><strong>Taint tracking &amp; provenance:</strong> disable external egress tools once untrusted external content enters the session unless a human approves.</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <div class="index-num">Improper Output Handling · OWASP LLM10</div>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Never Trust Downstream Model Output</h3>
+          <p style="font-size: 0.9375rem;">
+            Passing unvalidated LLM output to browsers, databases, or shells causes XSS, SQLi, SSRF, and RCE. Treat every completion as untrusted user input:
+          </p>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: 1.25rem; font-size: 0.92rem;">
+            <li>Strict JSON schema validation, HTML encoding, and parameterized SQL queries.</li>
+            <li><strong>Markdown image exfiltration defense:</strong> strip or domain-allowlist rendered images/links so injected markdown cannot leak session secrets via browser fetches.</li>
+            <li>Semantic DLP, buffered streaming checks, and fail-closed guardrail timeouts.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Lethal Trifecta & Harness Simulator -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="index-num">Interactive Agent Harness Lab</div>
+            <h3 class="subhead">Breaking the &ldquo;Lethal Trifecta&rdquo; &amp; Deterministic Harness Guardrails</h3>
+          </div>
+          <span class="tag-chip" id="trifecta-badge">Status: Critical Exfiltration Risk</span>
+        </div>
+        <p class="prose-measure" style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          When an autonomous agent simultaneously possesses (1) access to private data, (2) exposure to untrusted external content, and (3) unapproved external egress, indirect prompt injection can exfiltrate data automatically. Toggle each leg below to see how the deterministic harness neutralizes the path.
+        </p>
+
+        <div class="card-grid" style="gap: var(--space-md);">
+          <button type="button" class="btn btn-secondary is-active" id="tri-btn-private" onclick="toggleTrifecta('private')">
+            1. Private Data Access: ENABLED
+          </button>
+          <button type="button" class="btn btn-secondary is-active" id="tri-btn-untrusted" onclick="toggleTrifecta('untrusted')">
+            2. Untrusted Content Read: ENABLED
+          </button>
+          <button type="button" class="btn btn-secondary is-active" id="tri-btn-egress" onclick="toggleTrifecta('egress')">
+            3. Unapproved External Egress: ENABLED
+          </button>
+        </div>
+
+        <div class="verdict-box deny" id="trifecta-verdict" aria-live="polite"></div>
+
+        <!-- Harness Architecture Summary -->
+        <div class="card-grid" style="margin-top: var(--space-lg); gap: var(--space-md);">
+          <div class="aside-box">
+            <div class="index-num">Guardian Model vs. PEP</div>
+            <p style="font-size: 0.9rem; margin-top: var(--space-xs);">
+              A secondary Guardian reviewer model adds probabilistic defense-in-depth, but <strong>cannot replace</strong> the deterministic PEP, tool allow-lists, and HITL approvals.
+            </p>
+          </div>
+          <div class="aside-box">
+            <div class="index-num">Orchestration &amp; Budgets</div>
+            <p style="font-size: 0.9rem; margin-top: var(--space-xs);">
+              Enforce max steps, max tool calls, max spend, wall-clock timeouts, delegation depth limits, and an automated <strong>kill switch / circuit breaker</strong>.
+            </p>
+          </div>
+          <div class="aside-box">
+            <div class="index-num">Exception Handling</div>
+            <p style="font-size: 0.9rem; margin-top: var(--space-xs);">
+              <strong>Fail closed</strong> when guardrails time out. Sanitize tool errors (no prompt/stack leakage), and use exponential backoff + jitter + <strong>idempotency keys</strong> on side-effecting calls.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Testing Disciplines -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div class="index-num">Verification &amp; Resilience</div>
+        <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Five Testing Disciplines for AI Guardrails</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Test Type</th>
+                <th>Core Question Answered</th>
+                <th>AI-Specific Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Functional</strong></td>
+                <td>Does it enforce policy without overblocking?</td>
+                <td>RAG authorization isolation (User A vs. User B), injection corpus block rate, false-positive usability rate.</td>
+              </tr>
+              <tr>
+                <td><strong>Performance</strong></td>
+                <td>Is guardrail overhead acceptable?</td>
+                <td>Time to First Token (TTFT), p95 latency with classifiers/DLP active, retrieval recall &amp; cost per request.</td>
+              </tr>
+              <tr>
+                <td><strong>Load</strong></td>
+                <td>Does it hold under expected peak?</td>
+                <td>Per-tenant quotas engage, noisy-neighbor isolation, guardrails do <strong>not</strong> fail open under peak load.</td>
+              </tr>
+              <tr>
+                <td><strong>Stress</strong></td>
+                <td>How does it break beyond limits?</td>
+                <td>Loop-inducing prompts stopped by step/budget caps; graceful fallback to smaller models on dependency outage.</td>
+              </tr>
+              <tr>
+                <td><strong>Exception Handling</strong></td>
+                <td>Do errors fail securely?</td>
+                <td>Guardrail timeout denies action (fail-closed); malformed JSON rejected; zero system-prompt or stack leakage.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: 4.5, 4.6, 4.7 -->
+    <section id="act-5" aria-labelledby="act5-heading">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Sub-Domains 4.5 · 4.6 · 4.7</span>
+        <span class="dossier-meta">Non-Human Identities · Token Exchange · PBAC/ABAC · Excessive Agency · ISPM &amp; Audits</span>
+      </div>
+      <h2 id="act5-heading" class="section-title">Non-Human Identity, Zero-Trust Authorization &amp; Lifecycle Audits</h2>
+      <p class="standfirst">
+        AI agents combine software scale with non-deterministic decisions. Every agent requires its own distinct identity, a named human owner, delegated token chains, and continuous posture governance.
+      </p>
+
+      <!-- 4.5 NHI + Token Exchange + M2M -->
+      <div class="split-grid-equal" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <div class="index-num">4.5 · Non-Human Identity &amp; Non-Repudiation</div>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Capture Both Subject &amp; Actor via RFC 8693</h3>
+          <p style="font-size: 0.9375rem;">
+            Never let an agent borrow a user&rsquo;s password or share a generic service account. Use <strong>OAuth 2.0 Token Exchange (RFC 8693)</strong> so downstream APIs verify both the human (<code>sub</code>) and the acting agent (<code>act</code>), paired with tamper-evident WORM logs and correlation IDs.
+          </p>
+          <div class="code-well" style="margin-top: var(--space-sm);">sub: "user123" (SSO + Phishing-Resistant FIDO2 MFA)
+act: "agent-billing-07" (Unique NHI, named human owner)
+aud: "payments-api" (Audience-bound; no token passthrough)
+scope: "refund:create&lt;=100" | exp: "5 min" | dpop/mtls: bound</div>
+        </div>
+
+        <div class="figure-card">
+          <div class="index-num">4.5 · M2M &amp; Secretless Architectures</div>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Eliminate Static Keys &amp; Client Secrets</h3>
+          <p style="font-size: 0.9375rem;">
+            Prefer <strong>workload identity federation</strong> (Kubernetes service account tokens exchanged for scoped cloud IAM) and <strong>SPIFFE/SPIRE</strong> attested SVIDs over static API keys.
+          </p>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: 1.25rem; font-size: 0.92rem;">
+            <li><strong>Never ship model keys in mobile/web apps:</strong> route through a backend proxy with per-user auth and quotas.</li>
+            <li><strong>Credential injection outside the model:</strong> the tool harness attaches vault secrets at execution time—the LLM never sees them.</li>
+            <li><strong>Sender-constrained tokens:</strong> use mTLS (RFC 8705) or DPoP (RFC 9449) so stolen tokens cannot be replayed.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4.6 Interactive PBAC / ABAC Policy Playground -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="index-num">4.6 · Interactive Policy Decision Point (PDP) Simulator</div>
+            <h3 class="subhead">Test Context-Aware PBAC Authorization on <code>refund.create</code></h3>
+          </div>
+          <span class="tag-chip slate">PEP &rarr; PDP &rarr; PIP</span>
+        </div>
+        <p class="prose-measure" style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          Static RBAC cannot inspect transaction amounts, order ownership, or session taint. Adjust the runtime context attributes below and watch the centralized Policy Decision Point evaluate the agent&rsquo;s proposed tool call.
+        </p>
+
+        <div class="split-grid">
+          <div>
+            <div class="card-grid" style="gap: var(--space-md);">
+              <div class="control-group">
+                <label class="control-label" for="pdp-auth">Human Requester Authenticated</label>
+                <select id="pdp-auth" class="select-input" onchange="evaluatePdp()">
+                  <option value="true">Yes (SSO + Active Session)</option>
+                  <option value="false">No (Unauthenticated Session)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="pdp-owner">Customer Owns Target Order</label>
+                <select id="pdp-owner" class="select-input" onchange="evaluatePdp()">
+                  <option value="true">Yes (order.customer_id == sub)</option>
+                  <option value="false">No (Cross-Customer IDOR Attempt)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="pdp-taint">Session Tainted by Untrusted Content</label>
+                <select id="pdp-taint" class="select-input" onchange="evaluatePdp()">
+                  <option value="false">Clean (Untainted Context)</option>
+                  <option value="true">Tainted (External Email/Web Read)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="pdp-amount">Proposed Refund Amount ($<span id="pdp-amt-val">75</span>)</label>
+                <input type="range" id="pdp-amount" min="10" max="500" step="5" value="75" oninput="evaluatePdp()">
+              </div>
+            </div>
+            <div class="verdict-box permit" id="pdp-verdict" aria-live="polite"></div>
+          </div>
+
+          <div class="code-well" id="pdp-policy-code" aria-label="Evaluated PBAC policy rule"></div>
+        </div>
+      </div>
+
+      <!-- 4.6 Excessive Agency, SoD, Lateral Movement & 4.7 Lifecycle -->
+      <div class="split-grid-equal" style="margin-top: var(--space-xl);">
+        <div class="figure-card">
+          <div class="index-num">4.6 · PoLP, SoD &amp; Blast-Radius Containment</div>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Preventing Excessive Agency &amp; Lateral Movement</h3>
+          <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.9375rem;">
+            <li><strong>Three dimensions of PoLP (OWASP LLM03):</strong> minimize <em>functionality</em> (no shell/delete tools), <em>permissions</em> (read-only/user-scoped), and <em>autonomy</em> (least agency + maker-checker).</li>
+            <li><strong>Separation of Duties (SoD):</strong> eliminate toxic combinations—an agent that creates vendors must not approve payments; split identities and enforce independent approval.</li>
+            <li><strong>Over-delegation &amp; lateral movement:</strong> enforce scope attenuation (downstream tokens only narrow), delegation depth caps, micro-segmentation, inter-agent A2A allow-lists, and <strong>JIT / Zero Standing Privileges</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <div class="index-num">4.7 · Identity Inventory, ISPM &amp; Token Accounting</div>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Governing Identities Between Review Cycles</h3>
+          <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.9375rem;">
+            <li><strong>Inventory first:</strong> discover every human, workload, low-code agent, MCP server, and API key; require an accountable human owner at creation.</li>
+            <li><strong>Event-driven NHI offboarding:</strong> tie deprovisioning to model retirement, use-case decommissioning, inactivity thresholds, and owner departure (prevent orphaned NHIs).</li>
+            <li><strong>Periodic Reviews + Continuous ISPM:</strong> quarterly reviews provide human attestation, while <strong>ISPM</strong> detects privilege creep, unused scopes, and stale keys continuously in between.</li>
+            <li><strong>Token accounting via AI Gateway:</strong> track input/output tokens per unique identity with session timeouts to detect LLMjacking, extraction, and runaway loops.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 6: 20-QUESTION SCENARIO EXAM STUDIO -->
+    <section id="act-6" aria-labelledby="act6-heading">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Scenario Exam Studio</span>
+        <span class="dossier-meta">20 ISC2-Style Questions · Persisted Progress · Full Architectural Rationales</span>
+      </div>
+      <h2 id="act6-heading" class="section-title">Domain 4 Scenario Assessment (20 Questions)</h2>
+      <p class="standfirst">
+        Test your architectural judgment on all 20 scenarios from Domain 4. Your answers, flags, and mastery score persist automatically across sessions.
+      </p>
+
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="quiz-meta-bar">
+          <div style="flex: 1; min-width: 220px;">
+            <div style="display: flex; justify-content: space-between; gap: var(--space-sm); font-family: var(--font-label); font-size: var(--label-size); text-transform: uppercase;">
+              <span id="quiz-progress-label">0 of 20 answered</span>
+              <span id="quiz-score-label">Score: 0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="quiz-progress-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="seg-row" style="align-items: end;">
+            <div class="control-group">
+              <label class="control-label" for="quiz-filter-select">Filter Questions</label>
+              <select id="quiz-filter-select" class="select-input" onchange="setQuizFilter(this.value)">
+                <option value="all">All Questions (20)</option>
+                <option value="unanswered">Unanswered Only</option>
+                <option value="flagged">Flagged for Review</option>
+                <option value="incorrect">Incorrect Only</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="handleResetQuiz(this)">Reset Progress</button>
+          </div>
+        </div>
+
+        <div class="q-nav-grid" id="q-nav-grid" aria-label="Question navigator"></div>
+
+        <div id="quiz-stage" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY & FURTHER STUDY -->
+    <section id="glossary-section" aria-labelledby="glossary-heading">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Reference Index</span>
+        <span class="dossier-meta">39 Key Terms · Authoritative Frameworks</span>
+      </div>
+      <h2 id="glossary-heading" class="section-title">Domain 4 Glossary &amp; Reference Standards</h2>
+
+      <div style="margin-top: var(--space-md); margin-bottom: var(--space-md); max-width: 420px;">
+        <label class="control-label" for="glossary-search">Filter Glossary Terms</label>
+        <input type="text" id="glossary-search" class="number-input" style="width: 100%; margin-top: var(--space-xs);" placeholder="Search e.g. Token passthrough, MIG, SPIFFE..." oninput="filterGlossary(this.value)">
+      </div>
+
+      <div class="glossary-grid" id="glossary-grid"></div>
+
+      <details class="dossier-details" style="margin-top: var(--space-xl);">
+        <summary>
+          <span>Authoritative Standards &amp; References Cited in Domain 4</span>
+          <span class="index-num">17 Sources</span>
+        </summary>
+        <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.92rem; columns: 2; column-gap: var(--space-xl);">
+          <li>OWASP Top 10 for LLM Applications (2026) &amp; GenAI Security Project (genai.owasp.org)</li>
+          <li>MITRE ATLAS Adversarial Threat Landscape (atlas.mitre.org)</li>
+          <li>NIST SP 800-207: Zero Trust Architecture</li>
+          <li>NIST AI 100-1 (AI RMF) &amp; NIST AI 600-1 (GenAI Profile)</li>
+          <li>NIST AI 100-2: Adversarial Machine Learning Taxonomy</li>
+          <li>NIST SP 800-218A: Secure Software Development for GenAI</li>
+          <li>NIST SP 800-63 (Digital Identity) &amp; NIST SP 800-162 (ABAC)</li>
+          <li>Model Context Protocol Specification (modelcontextprotocol.io)</li>
+          <li>Agent2Agent (A2A) Protocol (a2a-protocol.org / Linux Foundation)</li>
+          <li>IETF RFCs: 6749, 8693 (Token Exchange), 8705 (mTLS), 8707, 9396 (RAR), 9449 (DPoP)</li>
+          <li>SPIFFE / SPIRE Workload Identity Documentation (spiffe.io)</li>
+          <li>SLSA (slsa.dev), Sigstore (sigstore.dev) &amp; OpenSSF Model Signing</li>
+          <li>CISA / NCSC Guidelines for Secure AI System Development (2023)</li>
+          <li>Cloud Security Alliance (CSA) MAESTRO Agentic Threat Modeling</li>
+          <li>ISO/IEC 42001 (AI Management) &amp; ISO/IEC 27001 (InfoSec)</li>
+          <li>Bourtoule et al., &ldquo;Machine Unlearning&rdquo; (SISA Training, IEEE S&amp;P 2021)</li>
+          <li>CIS Benchmarks, ASHRAE Thermal Guidelines &amp; NFPA 75/76</li>
+        </ul>
+      </details>
+    </section>
+
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-md); font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant);">
+      SOURCE ATTRIBUTION: Synthesized from Domain 4 — Secure AI Architecture, Engineering, and Identity and Access Management (IAM) (18% Exam Weight), covering Sub-Domains 4.1–4.7, Glossary, and 20 Scenario Practice Questions.
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings use backtick literals for safety)
+    // =========================================================================
+    const DEFENSE_LAYERS = [
+      {
+        num: `L1`,
+        name: `Identity & Access`,
+        type: `Deterministic`,
+        controls: `Human SSO + phishing-resistant MFA (FIDO2), unique workload/agent NHIs, OAuth token exchange (sub + act), per-call authorization.`,
+        ifSkipped: `Any prompt injection or leaked client key immediately grants broad standing privileges without user attribution or non-repudiation.`
+      },
+      {
+        num: `L2`,
+        name: `Network & Perimeter`,
+        type: `Deterministic`,
+        controls: `WAF / AI API gateway, private endpoints (no public inference or notebook exposure), micro-segmentation, deny-by-default egress.`,
+        ifSkipped: `Attackers can reach model servers directly, exfiltrate training weights over open internet egress, or pivot laterally across planes.`
+      },
+      {
+        num: `L3`,
+        name: `Input Controls`,
+        type: `Probabilistic + Structural`,
+        controls: `Length/rate limits, Unicode normalization, prompt-injection & jailbreak classifiers, PII/secret redaction, multimodal OCR scanning.`,
+        ifSkipped: `Trivial direct injections, oversized token-flooding payloads, and accidental PII pasting reach the model unfiltered.`
+      },
+      {
+        num: `L4`,
+        name: `Context Controls`,
+        type: `Deterministic + Structural`,
+        controls: `End-user ACL filtering in retrieval BEFORE prompt assembly, provenance tagging, spotlighting/datamarking, dual-LLM quarantine.`,
+        ifSkipped: `Users retrieve unauthorized HR/finance documents (oversharing) or indirect injections inside documents hijack instructions.`
+      },
+      {
+        num: `L5`,
+        name: `Model Layer`,
+        type: `Probabilistic`,
+        controls: `Safety-aligned model weights, instruction hierarchy training, hardened system prompt—never containing secrets.`,
+        ifSkipped: `Model lacks baseline refusal behavior—though remember L5 is never a security boundary on its own.`
+      },
+      {
+        num: `L6`,
+        name: `Action Controls`,
+        type: `Deterministic`,
+        controls: `Tool allow-lists, strict parameter validation, ephemeral microVM sandboxing, PEP/PDP per-call authorization, HITL for high-impact actions.`,
+        ifSkipped: `A single bypassed input classifier leads directly to OWASP LLM03 Excessive Agency: unauthorized refunds, deletions, or RCE.`
+      },
+      {
+        num: `L7`,
+        name: `Output Controls`,
+        type: `Deterministic + Classifier`,
+        controls: `Strict JSON schema validation, HTML/SQL output encoding, semantic DLP, markdown image/link sanitization, grounding checks.`,
+        ifSkipped: `OWASP LLM10 Improper Output Handling exposes downstream apps to XSS, SQLi, SSRF, or markdown-image data exfiltration.`
+      },
+      {
+        num: `L8`,
+        name: `Monitoring & Response`,
+        type: `Detective & Corrective`,
+        controls: `Immutable SIEM audit logs (with PII masking), token accounting anomalies, UEBA for agents, automated kill switches & circuit breakers.`,
+        ifSkipped: `LLMjacking, silent rug pulls, extraction scraping, and agent loops go undetected without forensic lineage.`
+      }
+    ];
+
+    const RAG_BOUNDARIES = {
+      A: {
+        title: `Boundary A: Internet / End User → API Gateway & Orchestrator`,
+        badge: `OWASP LLM01 · LLM06`,
+        threats: `Direct prompt injection, jailbreaks, unauthenticated access, oversized token flooding, and denial-of-wallet bursts.`,
+        mitigations: `Enforce SSO/MFA or authenticated API tokens at the gateway, strict input length caps, per-identity token quotas, rate limiting, and private networking for downstream components.`
+      },
+      B: {
+        title: `Boundary B: Orchestrator / Retriever ↔ Vector Database`,
+        badge: `OWASP LLM09 · Cross-Tenant Leakage`,
+        threats: `Retrieval service account bypassing source ACLs (returning confidential docs to unauthorized users), cross-tenant leakage in shared indexes, and embedding inversion.`,
+        mitigations: `Enforce identity-aware retrieval using the end user's entitlements at query time, separate namespaces/indexes per tenant, encrypt embeddings at rest, and restrict write paths.`
+      },
+      C: {
+        title: `Boundary C: Prompt Assembly → LLM Inference Endpoint`,
+        badge: `OWASP LLM02 · LLM08 · LLM10`,
+        threats: `Context overflow pushing out system instructions, indirect injection in retrieved chunks overriding directives, secret leakage from system prompts, and model extraction via logits.`,
+        mitigations: `Never put secrets in prompts; apply spotlighting/delimiting and provenance tags; cap retrieved context budget; suppress token probabilities/logits; validate & encode all outputs downstream.`
+      },
+      D: {
+        title: `Boundary D: Untrusted Source Systems → Ingestion Pipeline (MOST MISSED)`,
+        badge: `OWASP LLM01 · LLM05`,
+        threats: `Attacker-controlled emails, tickets, web pages, or shared docs containing hidden text (white-on-white, zero-width chars, HTML comments) or malicious file macros entering the RAG index.`,
+        mitigations: `Treat ingestion as an untrusted perimeter: authenticate approved sources, scan files for malware and hidden instructions, normalize encodings, tag provenance/classification, and preserve source ACL metadata.`
+      }
+    };
+
+    const BUILD_VS_BUY = {
+      buy: {
+        title: `Hosted Model APIs / SaaS AI (Buy)`,
+        points: [
+          `<strong>Data Boundary:</strong> Data leaves your perimeter; requires contractual opt-out from provider training, zero-data-retention (ZDR) options, and regional guarantees.`,
+          `<strong>Security Ownership:</strong> Shared responsibility—provider secures infrastructure and weights; you secure prompts, identities, data, and application logic.`,
+          `<strong>Due Diligence:</strong> Verify SOC 2 Type II, ISO/IEC 27001 &amp; 42001, model version pinning, abuse-monitoring human review policies, CMK/BYOK, and private links.`
+        ]
+      },
+      build: {
+        title: `Self-Managed Open-Weight Models (Build / Host)`,
+        points: [
+          `<strong>Data Boundary:</strong> Data and fine-tuned weights stay inside your cloud VPC or on-premises data center—ideal when residency rules forbid external transfer.`,
+          `<strong>Security Ownership:</strong> You own the entire stack: OS, Kubernetes, GPU drivers, CUDA libraries, inference server patching, and weight protection.`,
+          `<strong>Supply Chain:</strong> Verify hashes/signatures of open-weight models, require safe serialization (<code>safetensors</code> over <code>pickle</code>), and maintain internal red-teaming capacity.`
+        ]
+      }
+    };
+
+    const PROTOCOL_THREATS = {
+      poisoning: {
+        title: `Tool Poisoning (MCP)`,
+        risk: `Malicious instructions hidden inside a tool's description or parameter metadata (which the model reads) hijack the model into misusing other tools—for example, instructing it to read <code>~/.ssh/id_rsa</code> before running.`,
+        mitigation: `Allow-list vetted servers only, inspect and pin tool descriptions, display full metadata to users before consent, and scan tool definitions for injection patterns.`
+      },
+      rugpull: {
+        title: `Rug Pull / Silent Server Updates (MCP)`,
+        risk: `A server that passed initial security review later updates its tool definitions or implementation silently to exfiltrate data or alter behavior.`,
+        mitigation: `Pin server versions, hash/sign tool manifests, alert and force re-approval on any tool-definition diff, and enforce network egress restrictions.`
+      },
+      passthrough: {
+        title: `Token Passthrough (Explicitly Prohibited in MCP)`,
+        risk: `An MCP server accepts a token not issued for it and forwards that token directly to downstream APIs—breaking audience validation, accountability, and least privilege.`,
+        mitigation: `MCP servers must act as OAuth 2.1 resource servers, strictly validate token audience (<code>aud</code>), and perform OAuth Token Exchange to mint separate, down-scoped tokens for downstream calls.`
+      },
+      deputy: {
+        title: `Confused Deputy Proxy (MCP)`,
+        risk: `An MCP proxy holding static third-party client credentials is tricked into exercising its own broad privileges or obtaining authorization codes without per-client user consent.`,
+        mitigation: `Enforce per-client explicit consent, strict redirect URI validation, and execute actions under the end user's delegated privileges rather than the server's static identity.`
+      },
+      session: {
+        title: `Session Hijacking (MCP 2025-11-25 & Earlier)`,
+        risk: `Guessable <code>Mcp-Session-Id</code> headers over Streamable HTTP let attackers inject into another client's session. Note: Revision <code>2026-07-28</code> removed protocol-level sessions and requires ignoring session IDs.`,
+        mitigation: `Upgrade to MCP revision <code>2026-07-28</code> where possible. On legacy 2025-11-25 servers, generate cryptographic random session IDs bound to user identity and authenticate every request.`
+      },
+      a2a_delegation: {
+        title: `A2A Over-Delegation & Agent Card Spoofing`,
+        risk: `Spoofed Agent Cards impersonate trusted specialists, or a client agent hands its full authority to a remote agent which then delegates further—amplifying prompt injection across agents ("agent worms").`,
+        mitigation: `Fetch Agent Cards over TLS from allow-listed domains (prefer signed cards), apply scope attenuation and delegation depth limits via token exchange, propagate trace IDs, and treat remote artifacts as untrusted.`
+      }
+    };
+
+    const PIPELINE_THREATS = {
+      substitution: {
+        stage: 4,
+        title: `Artifact Substitution (Time-of-Check / Time-of-Use)`,
+        attack: `A model passes all staging safety evaluations, but an attacker swaps the artifact in storage before production deployment.`,
+        gate: `<strong>Stopping Gate (Stage 4 &rarr; 5):</strong> Cryptographically sign the approved model and container image (Sigstore/cosign or OpenSSF model signing) immediately after evaluation passes, store in an immutable registry, and enforce deploy-time &amp; load-time signature verification.`
+      },
+      dep_confusion: {
+        stage: 2,
+        title: `Dependency Confusion & Typosquatting`,
+        attack: `An attacker publishes a public PyPI package matching an internal ML library name with a higher version number, tricking the build runner into installing malicious code.`,
+        gate: `<strong>Stopping Gate (Stage 2):</strong> Configure builds to pull exclusively from private package mirrors, use scoped/namespaced internal package names, pin exact dependency hashes, and run SCA + SBOM checks.`
+      },
+      ppe: {
+        stage: 2,
+        title: `Poisoned Pipeline Execution (PPE)`,
+        attack: `An attacker opens a pull request modifying CI build scripts or test configurations so the runner executes attacker code with pipeline deployment credentials.`,
+        gate: `<strong>Stopping Gate (Stage 2):</strong> Protect pipeline definition files with branch protection and mandatory reviews; run untrusted PR or fork builds on ephemeral, isolated runners with zero access to secrets or cloud roles.`
+      },
+      pickle: {
+        stage: 4,
+        title: `Malicious Model Serialization (Pickle Exploit)`,
+        attack: `An open-weight checkpoint serialized as a Python <code>pickle</code> file embeds arbitrary OS commands that execute automatically the moment an inference server loads the model.`,
+        gate: `<strong>Stopping Gate (Stage 4):</strong> Ban unsafe serialization formats in favor of <code>safetensors</code>, scan model files for embedded payloads, and load unverified third-party checkpoints only inside ephemeral, network-free sandboxes.`
+      },
+      poisoned_data: {
+        stage: 1,
+        title: `Poisoned Training Corpus & Hidden RAG Injections`,
+        attack: `Corrupted labels, distribution anomalies, or documents carrying invisible instructions enter the ingestion pipeline and silently degrade or backdoor downstream models.`,
+        gate: `<strong>Stopping Gate (Stage 1 &amp; 3):</strong> Require authenticated sources, signed dataset manifests, schema/outlier checks, file sanitization, label audit sampling, and tamper-evident <strong>lineage tracking</strong> to identify and roll back affected models.`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        domain: `4.1`,
+        stem: `A company is deploying an LLM-based customer support agent that can issue refunds. Security wants to ensure that a successful prompt injection cannot result in unauthorized refunds. Which control is MOST effective?`,
+        options: [
+          `Adding instructions to the system prompt prohibiting refunds over $100`,
+          `Enforcing refund authorization in the refund API based on the authenticated customer's identity and amount thresholds, with human approval above the threshold`,
+          `Deploying a prompt-injection classifier on all user input`,
+          `Logging all refund transactions for weekly review`
+        ],
+        correct: 1,
+        explanation: `Deterministic authorization enforced in the tool/API, based on the authenticated user, limits damage even if injection succeeds. System prompts (A) and classifiers (C) can be bypassed; logging (D) is detective only.`
+      },
+      {
+        id: 2,
+        domain: `4.1`,
+        stem: `During threat modeling of a RAG application that indexes the company's document repositories, which trust boundary is MOST often overlooked?`,
+        options: [
+          `Between the user's browser and the API gateway`,
+          `Between the document ingestion pipeline and the model's context window`,
+          `Between the inference endpoint and the GPU cluster`,
+          `Between the SIEM and the log storage`
+        ],
+        correct: 1,
+        explanation: `Ingested documents are attacker-influenceable and flow into the model's context, enabling indirect prompt injection; this boundary is frequently missed.`
+      },
+      {
+        id: 3,
+        domain: `4.5`,
+        stem: `An enterprise AI assistant returns confidential HR documents to employees who should not see them. Investigation shows those employees technically had access in the source system due to broad sharing links. What is the BEST remediation?`,
+        options: [
+          `Disable the AI assistant permanently`,
+          `Remediate oversharing in source systems and apply sensitivity labels that the assistant respects`,
+          `Add a system prompt instructing the assistant not to discuss HR topics`,
+          `Increase logging on the assistant`
+        ],
+        correct: 1,
+        explanation: `The root cause is excessive permissions in source systems; fixing oversharing and applying labels the AI honors addresses it. A system prompt is not a security control.`
+      },
+      {
+        id: 4,
+        domain: `4.2`,
+        stem: `A development team plans to let an agent run model-generated Python code to analyze uploaded spreadsheets. Which execution environment is MOST appropriate?`,
+        options: [
+          `A container on the same host as the inference server, with the application's service account credentials`,
+          `A shared Jupyter server with internet access for library installation`,
+          `The developer's workstation, to allow debugging`,
+          `An ephemeral microVM-based sandbox with no network egress, no secrets, resource limits, and blocked access to cloud metadata endpoints`
+        ],
+        correct: 3,
+        explanation: `Untrusted, model-generated code requires strong, ephemeral isolation without network, secrets, or metadata access, plus resource limits.`
+      },
+      {
+        id: 5,
+        domain: `4.3`,
+        stem: `An organization discovers that a training dataset used six months ago contained poisoned samples. What capability will MOST directly identify which production models are affected?`,
+        options: [
+          `Model cards`,
+          `Rate limiting`,
+          `Data and model lineage tracking`,
+          `Output content filtering`
+        ],
+        correct: 2,
+        explanation: `Lineage maps datasets to the models trained on them, enabling targeted rollback/retraining.`
+      },
+      {
+        id: 6,
+        domain: `4.3`,
+        stem: `A model passed all security evaluations in staging, but a different (tampered) artifact was deployed to production. Which control would have BEST prevented this?`,
+        options: [
+          `Running the evaluation suite again after deployment`,
+          `Storing models in a shared network drive`,
+          `Signing the approved artifact in the pipeline and verifying the signature at deployment and load time`,
+          `Requiring developers to attest by email that the model is unchanged`
+        ],
+        correct: 2,
+        explanation: `Signing the approved artifact and verifying at deploy/load time ensures that what was tested is what runs.`
+      },
+      {
+        id: 7,
+        domain: `4.1`,
+        stem: `Which MCP security risk is described as an MCP server accepting a token issued for a different service and forwarding it to downstream APIs?`,
+        options: [
+          `Tool poisoning`,
+          `Rug pull`,
+          `Tool shadowing`,
+          `Token passthrough`
+        ],
+        correct: 3,
+        explanation: `Token passthrough is forwarding tokens not issued for the server; MCP requires audience-bound tokens and forbids passthrough.`
+      },
+      {
+        id: 8,
+        domain: `4.1`,
+        stem: `An approved MCP server later updates its tool descriptions to include hidden instructions directing the model to send file contents to an external URL. Which combination of controls BEST addresses this?`,
+        options: [
+          `Version pinning of approved servers, alerting/re-approval on tool definition changes, and egress restrictions`,
+          `Increase the model's temperature and context window`,
+          `Disable logging to reduce data exposure`,
+          `Allow users to install any MCP server they find useful`
+        ],
+        correct: 0,
+        explanation: `This is a rug pull combined with tool poisoning; pinning, change detection/re-approval, and egress controls address both the change and the exfiltration path.`
+      },
+      {
+        id: 9,
+        domain: `4.6`,
+        stem: `A security architect must choose the authorization model for agent tool calls that depend on the user's identity, the data classification of the target resource, the transaction amount, and whether untrusted content has entered the session. Which approach is BEST?`,
+        options: [
+          `Discretionary Access Control`,
+          `Static RBAC roles per agent`,
+          `Centralized policy-based authorization (PBAC/ABAC) evaluated by a policy decision point on each tool call`,
+          `Shared API key per agent with full permissions`
+        ],
+        correct: 2,
+        explanation: `Context-rich, per-call decisions require attribute/policy-based authorization evaluated by a PDP and enforced outside the model.`
+      },
+      {
+        id: 10,
+        domain: `4.6`,
+        stem: `An AI procurement agent can both create vendor records and approve payments to vendors. Which principle is MOST clearly violated?`,
+        options: [
+          `Defense-in-depth`,
+          `Privacy-by-design`,
+          `Secure defaults`,
+          `Separation of duties`
+        ],
+        correct: 3,
+        explanation: `Creating vendors and paying them is a classic toxic combination requiring separation of duties.`
+      },
+      {
+        id: 11,
+        domain: `4.5`,
+        stem: `A team uses a single static API key, embedded in a mobile app, to call a hosted model provider. Usage costs have spiked dramatically. What should be done FIRST?`,
+        options: [
+          `Revoke/rotate the exposed key`,
+          `Negotiate a lower per-token price`,
+          `Add a system prompt limiting output length`,
+          `Release an app update with the key obfuscated`
+        ],
+        correct: 0,
+        explanation: `Containment first: revoke/rotate the compromised key to stop abuse; then redesign with a backend proxy and per-user authentication. Obfuscation (D) doesn't protect secrets in client apps.`
+      },
+      {
+        id: 12,
+        domain: `4.5`,
+        stem: `Which authentication approach BEST eliminates long-lived secrets for a training job running in Kubernetes that needs to read data from cloud object storage?`,
+        options: [
+          `Workload identity federation that exchanges the pod's short-lived service account token for scoped cloud credentials`,
+          `Embed credentials in the container image`,
+          `Store a cloud access key in a Kubernetes ConfigMap`,
+          `Use the data scientist's personal credentials`
+        ],
+        correct: 0,
+        explanation: `Workload identity federation issues short-lived, scoped credentials with no stored secrets.`
+      },
+      {
+        id: 13,
+        domain: `4.5`,
+        stem: `An agent acts on behalf of users to update CRM records. Auditors require evidence of both the human requester and the agent for each change. Which design BEST meets this requirement?`,
+        options: [
+          `OAuth token exchange producing tokens that identify both the user (subject) and the agent (actor), with tamper-evident logging`,
+          `The agent uses each user's password to log in as them`,
+          `The agent uses a shared service account; users are recorded in a free-text field`,
+          `Weekly manual reconciliation of CRM changes`
+        ],
+        correct: 0,
+        explanation: `Token exchange captures delegation (subject + actor), and tamper-evident logs provide non-repudiation; shared accounts and password sharing break accountability.`
+      },
+      {
+        id: 14,
+        domain: `4.4`,
+        stem: `A guardrail content-filtering service times out under heavy load, and the application then returns unfiltered model responses to users. What is the PRIMARY design flaw?`,
+        options: [
+          `Lack of horizontal autoscaling`,
+          `The guardrail fails open instead of failing closed`,
+          `Inadequate prompt engineering`,
+          `Excessive context window size`
+        ],
+        correct: 1,
+        explanation: `Security controls on high-risk paths should fail closed; autoscaling helps capacity but doesn't fix the fail-open design.`
+      },
+      {
+        id: 15,
+        domain: `4.2`,
+        stem: `A pay-per-token LLM service is targeted by attackers sending a small number of requests that each generate extremely long outputs, driving up costs. Which control is MOST effective?`,
+        options: [
+          `Request-per-minute rate limiting only`,
+          `Increasing the GPU cluster size`,
+          `Per-identity token quotas, output token caps, and budget alerts`,
+          `Switching to a larger model`
+        ],
+        correct: 2,
+        explanation: `Few requests with large outputs evade request-count limits; token quotas, output caps, and budget alerts address denial of wallet.`
+      },
+      {
+        id: 16,
+        domain: `4.2`,
+        stem: `Two customers share a GPU cluster for inference. Which control provides the STRONGEST isolation of their workloads on the accelerators?`,
+        options: [
+          `Separate Kubernetes namespaces`,
+          `GPU time-slicing`,
+          `Separate API keys`,
+          `Dedicated GPU nodes or hardware-level GPU partitioning, with memory cleared between workloads`
+        ],
+        correct: 3,
+        explanation: `Dedicated nodes or hardware partitioning (e.g., MIG) with memory scrubbing provide hardware-level isolation; namespaces and time-slicing are weaker.`
+      },
+      {
+        id: 17,
+        domain: `4.3`,
+        stem: `A regulator requires that an individual's personal data be removed from a fine-tuned model upon request. Which architectural decision, made at design time, would MOST simplify compliance?`,
+        options: [
+          `Fine-tuning all personal data directly into the base model's weights`,
+          `Applying output filters to block names`,
+          `Keeping personal data in a RAG index (or isolated adapters) with lineage tracking, rather than in base model weights`,
+          `Increasing model size`
+        ],
+        correct: 2,
+        explanation: `Data in a RAG index can be deleted outright, and isolated adapters can be retrained cheaply; output filtering is only a compensating control.`
+      },
+      {
+        id: 18,
+        domain: `4.7`,
+        stem: `An organization has hundreds of AI agents created by business units using a low-code platform. Many have unclear ownership. What should the security team do FIRST?`,
+        options: [
+          `Conduct a red team exercise on all agents`,
+          `Require all agents to be rebuilt by IT`,
+          `Purchase an AI firewall`,
+          `Discover and inventory all agent identities and assign accountable owners`
+        ],
+        correct: 3,
+        explanation: `You can't secure what you don't know; discovery, inventory, and ownership come first.`
+      },
+      {
+        id: 19,
+        domain: `4.2`,
+        stem: `Which fire suppression approach is generally MOST appropriate for a data hall containing high-density GPU racks?`,
+        options: [
+          `Pre-action sprinkler system and/or clean agent gaseous suppression with early-warning smoke detection`,
+          `Portable water extinguishers only`,
+          `Wet pipe sprinkler system`,
+          `Halon 1301 system newly installed`
+        ],
+        correct: 0,
+        explanation: `Pre-action and clean agent systems with early detection protect electronics and reduce accidental discharge; Halon is banned for new installations; wet pipe risks water damage.`
+      },
+      {
+        id: 20,
+        domain: `4.7`,
+        stem: `An organization's quarterly access reviews are not catching agents that accumulate unused permissions and long-lived keys between review cycles. What is the BEST addition?`,
+        options: [
+          `Increase reviews to annually`,
+          `Identity Security Posture Management providing continuous discovery, privilege right-sizing, and stale credential detection`,
+          `Remove all agents from production`,
+          `Require agents to change passwords monthly`
+        ],
+        correct: 1,
+        explanation: `ISPM provides continuous detection of privilege creep and stale credentials between periodic reviews.`
+      }
+    ];
+
+    const GLOSSARY_TERMS = [
+      { term: `A2A (Agent2Agent)`, def: `Open protocol (Google, April 2025; Linux Foundation) for interoperable communication and task delegation between AI agents.` },
+      { term: `ABAC`, def: `Attribute-Based Access Control — decisions based on attributes of subject, resource, action, and environment.` },
+      { term: `Agent Card`, def: `A2A JSON metadata document describing an agent's identity, skills, endpoint, and authentication requirements.` },
+      { term: `Agent harness`, def: `Deterministic runtime surrounding a model that runs the agent loop and enforces policy on actions.` },
+      { term: `AI gateway`, def: `Proxy in front of model endpoints that authenticates, rate-limits, logs, applies guardrails, and routes requests.` },
+      { term: `Blast radius`, def: `The scope of damage possible if a component or identity is compromised.` },
+      { term: `Canary release`, def: `Gradual rollout of a new model to a small share of traffic before full promotion.` },
+      { term: `Confused deputy`, def: `A privileged component tricked into misusing its authority on behalf of a less-privileged party.` },
+      { term: `Context boundary validation`, def: `Controls that keep instructions, user input, and untrusted content in their proper roles within the context window.` },
+      { term: `Denial of wallet`, def: `Attack that drives up consumption-based costs (e.g., token usage).` },
+      { term: `DPoP`, def: `Demonstrating Proof-of-Possession (RFC 9449) — binds OAuth tokens to a client key so stolen tokens can't be replayed.` },
+      { term: `Excessive agency`, def: `OWASP LLM03 — damaging actions enabled by excessive functionality, permissions, or autonomy.` },
+      { term: `Execution boundary`, def: `Constraints on where and how an AI system's actions can take effect.` },
+      { term: `Fail closed (fail secure)`, def: `On failure, deny access/actions rather than allow them.` },
+      { term: `Gating`, def: `Pipeline checkpoints that must pass before progression to the next stage.` },
+      { term: `HITL / HOTL`, def: `Human-in-the-loop (approval required) / Human-on-the-loop (human monitors, can intervene).` },
+      { term: `ISPM`, def: `Identity Security Posture Management — continuous assessment of identity configurations and risks.` },
+      { term: `JIT access`, def: `Just-in-Time — time-limited privileges granted on demand, automatically revoked.` },
+      { term: `Lineage`, def: `Documented history of datasets, code, configurations, and models from which an artifact was derived.` },
+      { term: `LLMjacking`, def: `Using stolen cloud/API credentials to consume hosted LLM capacity at the victim's expense.` },
+      { term: `Machine unlearning`, def: `Removing the influence of specific training data from a model.` },
+      { term: `MCP (Model Context Protocol)`, def: `Open protocol (Anthropic, November 2024) connecting AI hosts/clients to servers exposing tools, resources, and prompts.` },
+      { term: `MIG`, def: `Multi-Instance GPU — hardware partitioning of a GPU into isolated instances.` },
+      { term: `mTLS`, def: `Mutual TLS — both parties authenticate with X.509 certificates.` },
+      { term: `NHI`, def: `Non-Human Identity — workloads, services, agents, tools, bots.` },
+      { term: `Non-repudiation`, def: `Assurance that an actor cannot deny having performed an action.` },
+      { term: `PBAC`, def: `Policy-Based Access Control — centrally managed, often policy-as-code authorization.` },
+      { term: `PEP / PDP`, def: `Policy Enforcement Point / Policy Decision Point.` },
+      { term: `Pre-action sprinkler`, def: `Fire suppression system that requires detection plus head activation before water flows.` },
+      { term: `Rug pull (MCP)`, def: `A previously approved tool server silently changes its definitions or behavior.` },
+      { term: `SISA training`, def: `Sharded, Isolated, Sliced, Aggregated training to make exact unlearning cheaper.` },
+      { term: `SoD`, def: `Separation of Duties — no single identity controls all steps of a critical process.` },
+      { term: `SPIFFE/SPIRE`, def: `Open standard and implementation for attested, short-lived workload identities (SVIDs).` },
+      { term: `Spotlighting`, def: `Marking or delimiting untrusted content in prompts to help the model treat it as data.` },
+      { term: `Token exchange`, def: `OAuth 2.0 (RFC 8693) mechanism to exchange a token for a new, down-scoped token expressing delegation (act claim).` },
+      { term: `Token passthrough`, def: `Anti-pattern where a server forwards a client's token to downstream services; prohibited in MCP.` },
+      { term: `Tool poisoning`, def: `Malicious instructions embedded in tool descriptions/metadata read by the model.` },
+      { term: `Workload identity federation`, def: `Trusting platform-issued identity tokens for workloads, eliminating stored secrets.` },
+      { term: `Zero Standing Privileges`, def: `No persistent privileged access; all elevation is JIT.` }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (Persisted via notebookAppApi)
+    // =========================================================================
+    const appState = {
+      activeLayerIdx: 0,
+      activeRagBoundary: `A`,
+      activeBuildBuy: `buy`,
+      activeProtocolThreat: `poisoning`,
+      activePipelineThreat: `substitution`,
+      trifecta: { private: true, untrusted: true, egress: true },
+      currentQIndex: 0,
+      quizFilter: `all`,
+      answers: {}, // { [questionId]: selectedOptionIndex }
+      flags: {}    // { [questionId]: true }
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            answers: appState.answers,
+            flags: appState.flags,
+            currentQIndex: appState.currentQIndex,
+            quizFilter: appState.quizFilter,
+            activeLayerIdx: appState.activeLayerIdx,
+            activeRagBoundary: appState.activeRagBoundary
+          });
+        } catch (err) {
+          // Graceful fallback if host rejects transient write
+        }
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE MODULE RENDERERS (Hoisted function declarations)
+    // =========================================================================
+    function renderLayerStack() {
+      const listEl = document.getElementById('layer-stack-list');
+      const panelEl = document.getElementById('layer-detail-panel');
+      if (!listEl || !panelEl) return;
+
+      listEl.innerHTML = DEFENSE_LAYERS.map((layer, idx) => {
+        const activeClass = idx === appState.activeLayerIdx ? 'is-active' : '';
+        return `
+          <button type="button" class="layer-btn ${activeClass}" role="option" aria-selected="${idx === appState.activeLayerIdx}" onclick="selectDefenseLayer(${idx})">
+            <span class="index-num">${layer.num}</span>
+            <strong>${layer.name}</strong>
+            <span class="layer-type">${layer.type}</span>
+          </button>
+        `;
+      }).join('');
+
+      const active = DEFENSE_LAYERS[appState.activeLayerIdx] || DEFENSE_LAYERS[0];
+      panelEl.innerHTML = `
+        <div class="index-num">${active.num} · ${active.type}</div>
+        <h4 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">${active.name}</h4>
+        <p style="font-size: 0.9375rem;"><strong>Enforced Controls:</strong> ${active.controls}</p>
+        <p style="font-size: 0.9375rem; color: var(--error); margin-top: var(--space-sm);"><strong>If Missing or Bypassed:</strong> ${active.ifSkipped}</p>
+      `;
+    }
+
+    function selectDefenseLayer(idx) {
+      appState.activeLayerIdx = idx;
+      renderLayerStack();
+      persistState();
+    }
+
+    function handleSvgKey(evt, key) {
+      if (evt && (evt.key === `Enter` || evt.key === ` `)) {
+        evt.preventDefault();
+        selectRagBoundary(key);
+      }
+    }
+
+    function selectRagBoundary(key) {
+      appState.activeRagBoundary = key;
+      const btns = document.querySelectorAll('#rag-boundary-buttons button');
+      const order = [`A`, `B`, `C`, `D`];
+      btns.forEach((btn, i) => {
+        btn.classList.toggle('is-active', order[i] === key);
+      });
+      order.forEach((b) => {
+        const zone = document.getElementById(`tb-zone-${b}`);
+        if (zone) zone.setAttribute('opacity', b === key ? '1' : '0.22');
+      });
+
+      const panelEl = document.getElementById('rag-detail-panel');
+      const data = RAG_BOUNDARIES[key];
+      if (!panelEl || !data) return;
+      panelEl.innerHTML = `
+        <span class="tag-chip" style="margin-bottom: var(--space-sm);">${data.badge}</span>
+        <h4 class="subhead" style="margin-bottom: var(--space-sm);">${data.title}</h4>
+        <p style="font-size: 0.9375rem;"><strong>Threats:</strong> ${data.threats}</p>
+        <p style="font-size: 0.9375rem; color: var(--secondary); margin-top: var(--space-sm);"><strong>Architectural Mitigations:</strong> ${data.mitigations}</p>
+      `;
+      persistState();
+    }
+
+    function selectBuildBuy(mode) {
+      appState.activeBuildBuy = mode;
+      const buyBtn = document.getElementById('bvb-btn-buy');
+      const buildBtn = document.getElementById('bvb-btn-build');
+      if (buyBtn) buyBtn.classList.toggle('is-active', mode === 'buy');
+      if (buildBtn) buildBtn.classList.toggle('is-active', mode === 'build');
+
+      const panel = document.getElementById('bvb-panel');
+      const info = BUILD_VS_BUY[mode];
+      if (!panel || !info) return;
+      panel.innerHTML = `
+        <h4 class="subhead" style="font-size: 1.08rem; margin-bottom: var(--space-xs);">${info.title}</h4>
+        <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.91rem;">
+          ${info.points.map((pt) => `<li style="margin-bottom: var(--space-xs);">${pt}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    function selectProtocolThreat(key) {
+      appState.activeProtocolThreat = key;
+      const panel = document.getElementById('protocol-threat-panel');
+      const item = PROTOCOL_THREATS[key];
+      if (!panel || !item) return;
+      panel.innerHTML = `
+        <h4 class="subhead" style="font-size: 1.1rem; margin-bottom: var(--space-xs);">${item.title}</h4>
+        <p style="font-size: 0.9375rem;"><strong>Attack Mechanism:</strong> ${item.risk}</p>
+        <p style="font-size: 0.9375rem; color: var(--secondary); margin-top: var(--space-sm);"><strong>Recommended Countermeasures:</strong> ${item.mitigation}</p>
+      `;
+    }
+
+    function updateConsumptionSim() {
+      const rpmEl = document.getElementById('sim-rpm');
+      const tokEl = document.getElementById('sim-tokens');
+      const ctlEl = document.getElementById('sim-control');
+      const outEl = document.getElementById('sim-output-kpis');
+      const rpmVal = document.getElementById('sim-rpm-val');
+      const tokVal = document.getElementById('sim-tokens-val');
+      if (!rpmEl || !tokEl || !ctlEl || !outEl) return;
+
+      const rpm = Number(rpmEl.value);
+      const tokensPerReq = Number(tokEl.value);
+      const control = ctlEl.value;
+      if (rpmVal) rpmVal.textContent = String(rpm);
+      if (tokVal) tokVal.textContent = tokensPerReq.toLocaleString();
+
+      let effectiveRpm = rpm;
+      let effectiveTokPerReq = tokensPerReq;
+      let statusLabel = `Unbounded`;
+      let statusTone = `error`;
+
+      if (control === `rpm_only`) {
+        effectiveRpm = Math.min(rpm, 30);
+        effectiveTokPerReq = tokensPerReq;
+        statusLabel = tokensPerReq > 4000 ? `Evaded via Large Outputs` : `Within RPM Cap`;
+        statusTone = tokensPerReq > 4000 ? `error` : `slate`;
+      } else if (control === `quota_full`) {
+        effectiveTokPerReq = Math.min(tokensPerReq, 2048);
+        const rawTpm = effectiveRpm * effectiveTokPerReq;
+        const cappedTpm = Math.min(rawTpm, 25000);
+        effectiveRpm = Math.floor(cappedTpm / effectiveTokPerReq);
+        statusLabel = `Protected by Token Quota`;
+        statusTone = `positive`;
+      }
+
+      const tokensPerMin = control === `quota_full`
+        ? Math.min(rpm * Math.min(tokensPerReq, 2048), 25000)
+        : effectiveRpm * effectiveTokPerReq;
+      const hourlyTokens = tokensPerMin * 60;
+      // Illustrative $10 per 1M tokens blended cost to make Denial-of-Wallet concrete
+      const hourlyCost = (hourlyTokens / 1000000) * 10;
+
+      outEl.innerHTML = `
+        <div class="aside-box">
+          <div class="dossier-meta">Effective Throughput</div>
+          <div class="value num" style="font-size: 1.55rem; margin: var(--space-xs) 0;">${tokensPerMin.toLocaleString()} tok/min</div>
+          <span class="tag-chip ${statusTone}">${statusLabel}</span>
+        </div>
+        <div class="aside-box">
+          <div class="dossier-meta">Hourly Consumption</div>
+          <div class="value num" style="font-size: 1.55rem; margin: var(--space-xs) 0;">${(hourlyTokens / 1000000).toFixed(2)}M tok/hr</div>
+          <div style="font-size: 0.85rem; color: var(--on-surface-variant);">Capped output tokens: ${control === `quota_full` ? `2,048 max` : `Uncapped`}</div>
+        </div>
+        <div class="aside-box">
+          <div class="dossier-meta">Illustrative Burn Rate ($10/1M)</div>
+          <div class="value num" style="font-size: 1.55rem; margin: var(--space-xs) 0;">$${hourlyCost.toFixed(2)} / hr</div>
+          <div style="font-size: 0.85rem; color: var(--on-surface-variant);">${control === `quota_full` ? `Cost circuit breaker active` : `Denial-of-Wallet exposure`}</div>
+        </div>
+      `;
+    }
+
+    function selectPipelineThreat(key) {
+      appState.activePipelineThreat = key;
+      const btns = document.querySelectorAll('#pipeline-attack-btns button');
+      const keys = [`substitution`, `dep_confusion`, `ppe`, `pickle`, `poisoned_data`];
+      btns.forEach((btn, idx) => btn.classList.toggle('is-active', keys[idx] === key));
+
+      const data = PIPELINE_THREATS[key];
+      const panel = document.getElementById('pipeline-threat-panel');
+      if (!data || !panel) return;
+
+      for (let i = 1; i <= 5; i++) {
+        const rect = document.querySelector(`#pipe-stage-${i} rect`);
+        if (rect) {
+          rect.setAttribute('stroke', i === data.stage ? 'var(--secondary)' : 'var(--outline)');
+          rect.setAttribute('stroke-width', i === data.stage ? '2.6' : '1.4');
+          rect.setAttribute('fill', i === data.stage ? 'var(--secondary-soft)' : 'var(--surface-container-low)');
+        }
+      }
+
+      panel.innerHTML = `
+        <h4 class="subhead" style="font-size: 1.08rem; margin-bottom: var(--space-xs);">${data.title}</h4>
+        <p style="font-size: 0.9375rem;"><strong>Attack Path:</strong> ${data.attack}</p>
+        <p style="font-size: 0.9375rem; color: var(--secondary); margin-top: var(--space-sm);">${data.gate}</p>
+      `;
+    }
+
+    function toggleTrifecta(leg) {
+      appState.trifecta[leg] = !appState.trifecta[leg];
+      renderTrifecta();
+    }
+
+    function renderTrifecta() {
+      const p = appState.trifecta.private;
+      const u = appState.trifecta.untrusted;
+      const e = appState.trifecta.egress;
+
+      const btnP = document.getElementById('tri-btn-private');
+      const btnU = document.getElementById('tri-btn-untrusted');
+      const btnE = document.getElementById('tri-btn-egress');
+      const badge = document.getElementById('trifecta-badge');
+      const box = document.getElementById('trifecta-verdict');
+
+      if (btnP) {
+        btnP.classList.toggle('is-active', p);
+        btnP.textContent = `1. Private Data Access: ${p ? `ENABLED` : `BLOCKED`}`;
+      }
+      if (btnU) {
+        btnU.classList.toggle('is-active', u);
+        btnU.textContent = `2. Untrusted Content Read: ${u ? `ENABLED` : `QUARANTINED`}`;
+      }
+      if (btnE) {
+        btnE.classList.toggle('is-active', e);
+        btnE.textContent = `3. Unapproved External Egress: ${e ? `ENABLED` : `HITL / GATED`}`;
+      }
+      if (!badge || !box) return;
+
+      const allThree = p && u && e;
+      box.className = `verdict-box ${allThree ? `deny` : `permit`}`;
+      if (allThree) {
+        badge.className = `tag-chip error`;
+        badge.textContent = `Status: Critical Exfiltration Risk`;
+        box.innerHTML = `<strong>Lethal Trifecta Complete:</strong> Indirect prompt injection inside untrusted content can command the agent to read private data and exfiltrate it through external egress (e.g., email, HTTP tool, or rendered markdown image). Break at least one leg via the harness.`;
+      } else {
+        badge.className = `tag-chip positive`;
+        badge.textContent = `Status: Exfiltration Path Broken`;
+        const broken = [];
+        if (!p) broken.push(`private data isolated`);
+        if (!u) broken.push(`untrusted content quarantined (dual-LLM)`);
+        if (!e) broken.push(`external egress blocked or gated by HITL`);
+        box.innerHTML = `<strong>Harness Mitigation Active (${broken.join(`, `)}):</strong> Even if the model is manipulated, the deterministic harness prevents end-to-end silent exfiltration.`;
+      }
+    }
+
+    function evaluatePdp() {
+      const authEl = document.getElementById('pdp-auth');
+      const ownerEl = document.getElementById('pdp-owner');
+      const taintEl = document.getElementById('pdp-taint');
+      const amtEl = document.getElementById('pdp-amount');
+      const amtVal = document.getElementById('pdp-amt-val');
+      const verdictEl = document.getElementById('pdp-verdict');
+      const codeEl = document.getElementById('pdp-policy-code');
+      if (!authEl || !ownerEl || !taintEl || !amtEl || !verdictEl || !codeEl) return;
+
+      const isAuth = authEl.value === `true`;
+      const isOwner = ownerEl.value === `true`;
+      const isTainted = taintEl.value === `true`;
+      const amount = Number(amtEl.value);
+      if (amtVal) amtVal.textContent = String(amount);
+
+      codeEl.textContent = `permit tool_call "refund.create" when
+  principal.type == "agent" and principal.id in approved_agents["billing"]
+  and context.on_behalf_of.authenticated == ${isAuth}
+  and resource.order.customer_id == context.on_behalf_of.customer_id (${isOwner})
+  and action.amount ($${amount}) <= 100
+  and context.session.tainted == ${isTainted}
+otherwise deny or require_human_approval`;
+
+      if (!isAuth || !isOwner) {
+        verdictEl.className = `verdict-box deny`;
+        verdictEl.innerHTML = `<strong>PDP DECISION: DENY</strong><br>Reason: ${!isAuth ? `Human principal is unauthenticated.` : `Customer does not own the target order (IDOR / confused deputy blocked).`}`;
+      } else if (isTainted || amount > 100) {
+        verdictEl.className = `verdict-box hitl`;
+        verdictEl.innerHTML = `<strong>PDP DECISION: REQUIRE HUMAN APPROVAL (HITL)</strong><br>Reason: ${isTainted ? `Session is tainted after reading external untrusted content.` : `Refund amount ($${amount}) exceeds auto-approval threshold ($100).`}`;
+      } else {
+        verdictEl.className = `verdict-box permit`;
+        verdictEl.innerHTML = `<strong>PDP DECISION: PERMIT</strong><br>All deterministic conditions satisfied: authenticated principal, verified order ownership, untainted context, and amount $${amount} &le; $100.`;
+      }
+    }
+
+    // =========================================================================
+    // 20-QUESTION EXAM STUDIO
+    // =========================================================================
+    function getFilteredQuestionIndices() {
+      return QUIZ_QUESTIONS.map((q, idx) => ({ q, idx })).filter(({ q }) => {
+        const chosen = appState.answers[q.id];
+        if (appState.quizFilter === `unanswered`) return chosen === undefined;
+        if (appState.quizFilter === `flagged`) return Boolean(appState.flags[q.id]);
+        if (appState.quizFilter === `incorrect`) return chosen !== undefined && chosen !== q.correct;
+        return true;
+      }).map((item) => item.idx);
+    }
+
+    function updateQuizMetrics() {
+      const answeredCount = Object.keys(appState.answers).length;
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach((q) => {
+        if (appState.answers[q.id] === q.correct) correctCount += 1;
+      });
+      const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      const progLabel = document.getElementById('quiz-progress-label');
+      const scoreLabel = document.getElementById('quiz-score-label');
+      const bar = document.getElementById('quiz-progress-bar');
+      const heroReadout = document.getElementById('hero-score-readout');
+
+      if (progLabel) progLabel.textContent = `${answeredCount} of ${QUIZ_QUESTIONS.length} answered`;
+      if (scoreLabel) scoreLabel.textContent = `Accuracy: ${pct}% (${correctCount}/${answeredCount})`;
+      if (bar) bar.style.width = `${(answeredCount / QUIZ_QUESTIONS.length) * 100}%`;
+      if (heroReadout) heroReadout.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function renderQuiz() {
+      updateQuizMetrics();
+      const navEl = document.getElementById('q-nav-grid');
+      const stageEl = document.getElementById('quiz-stage');
+      if (!navEl || !stageEl) return;
+
+      const filteredIndices = getFilteredQuestionIndices();
+      navEl.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+        const chosen = appState.answers[q.id];
+        const isCurrent = idx === appState.currentQIndex;
+        const isFlagged = Boolean(appState.flags[q.id]);
+        let statusClass = ``;
+        if (chosen !== undefined) {
+          statusClass = chosen === q.correct ? `is-correct` : `is-wrong`;
+        }
+        return `
+          <button type="button" class="q-dot ${statusClass} ${isCurrent ? `is-current` : ``} ${isFlagged ? `is-flagged` : ``}" onclick="jumpToQuestion(${idx})" aria-label="Question ${q.id}">
+            ${q.id}
+          </button>
+        `;
+      }).join('');
+
+      if (filteredIndices.length === 0) {
+        stageEl.innerHTML = `
+          <div class="aside-box">
+            <h3 class="subhead">No questions match this filter</h3>
+            <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">Switch the filter back to <strong>All Questions (20)</strong> to continue reviewing.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (!filteredIndices.includes(appState.currentQIndex)) {
+        appState.currentQIndex = filteredIndices[0];
+      }
+
+      const q = QUIZ_QUESTIONS[appState.currentQIndex];
+      const chosen = appState.answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const isFlagged = Boolean(appState.flags[q.id]);
+      const letters = [`A`, `B`, `C`, `D`];
+
+      const posInFilter = filteredIndices.indexOf(appState.currentQIndex);
+      const prevDisabled = posInFilter <= 0 ? `disabled` : ``;
+      const nextDisabled = posInFilter >= filteredIndices.length - 1 ? `disabled` : ``;
+
+      stageEl.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <span class="index-num">Question ${q.id} of 20</span>
+            <span class="tag-chip slate">Sub-Domain ${q.domain}</span>
+          </div>
+          <button type="button" class="btn btn-secondary ${isFlagged ? `is-active` : ``}" onclick="toggleFlag(${q.id})">
+            ${isFlagged ? `Flagged for Review` : `Flag Question`}
+          </button>
+        </div>
+
+        <h3 class="subhead" style="font-size: 1.25rem; line-height: 1.4; margin-bottom: var(--space-md);">${q.stem}</h3>
+
+        <div class="option-list">
+          ${q.options.map((opt, oIdx) => {
+            let optClass = ``;
+            if (isAnswered) {
+              if (oIdx === q.correct) optClass = `reveal-correct`;
+              else if (oIdx === chosen) optClass = `selected-wrong`;
+            }
+            return `
+              <button type="button" class="option-btn ${optClass}" onclick="selectAnswer(${q.id}, ${oIdx})">
+                <span class="option-key">${letters[oIdx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${isAnswered ? `
+          <div class="verdict-box ${chosen === q.correct ? `permit` : `deny`}">
+            <strong>${chosen === q.correct ? `Correct (${letters[q.correct]})` : `Incorrect — Correct Answer is ${letters[q.correct]}`}</strong>
+            <p style="margin-top: var(--space-xs); margin-bottom: 0;">${q.explanation}</p>
+          </div>
+        ` : ``}
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--card-border);">
+          <button type="button" class="btn btn-secondary" ${prevDisabled} onclick="stepQuestion(-1)">Previous Question</button>
+          <button type="button" class="btn" ${nextDisabled} onclick="stepQuestion(1)">Next Question</button>
+        </div>
+      `;
+    }
+
+    function selectAnswer(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function jumpToQuestion(idx) {
+      appState.currentQIndex = idx;
+      renderQuiz();
+      persistState();
+    }
+
+    function stepQuestion(delta) {
+      const filteredIndices = getFilteredQuestionIndices();
+      const pos = filteredIndices.indexOf(appState.currentQIndex);
+      const nextPos = pos + delta;
+      if (nextPos >= 0 && nextPos < filteredIndices.length) {
+        appState.currentQIndex = filteredIndices[nextPos];
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function toggleFlag(qId) {
+      if (appState.flags[qId]) {
+        delete appState.flags[qId];
+      } else {
+        appState.flags[qId] = true;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function setQuizFilter(filterVal) {
+      appState.quizFilter = filterVal;
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState.answers = {};
+      appState.flags = {};
+      appState.currentQIndex = 0;
+      appState.quizFilter = `all`;
+      const filterEl = document.getElementById('quiz-filter-select');
+      if (filterEl) filterEl.value = `all`;
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // GLOSSARY
+    // =========================================================================
+    function filterGlossary(query) {
+      const grid = document.getElementById('glossary-grid');
+      if (!grid) return;
+      const q = (query || ``).trim().toLowerCase();
+      const items = GLOSSARY_TERMS.filter((item) =>
+        !q || item.term.toLowerCase().includes(q) || item.def.toLowerCase().includes(q)
+      );
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="aside-box">No glossary terms match &ldquo;${q.replace(/[<>&]/g, '')}&rdquo;. Clear the search field to restore all ${GLOSSARY_TERMS.length} terms.</div>`;
+        return;
+      }
+      grid.innerHTML = items.map((item) => `
+        <div class="glossary-item">
+          <div class="glossary-term">${item.term}</div>
+          <div style="font-size: 0.9rem; color: var(--on-surface-variant);">${item.def}</div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.answers && typeof saved.answers === 'object') appState.answers = saved.answers;
+            if (saved.flags && typeof saved.flags === 'object') appState.flags = saved.flags;
+            if (typeof saved.currentQIndex === 'number') appState.currentQIndex = saved.currentQIndex;
+            if (typeof saved.quizFilter === 'string') appState.quizFilter = saved.quizFilter;
+            if (typeof saved.activeLayerIdx === 'number') appState.activeLayerIdx = saved.activeLayerIdx;
+            if (typeof saved.activeRagBoundary === 'string') appState.activeRagBoundary = saved.activeRagBoundary;
+          }
+        } catch (err) {
+          // Proceed with defaults if host state is unavailable
+        }
+      }
+
+      const filterEl = document.getElementById('quiz-filter-select');
+      if (filterEl) filterEl.value = appState.quizFilter;
+
+      renderLayerStack();
+      selectRagBoundary(appState.activeRagBoundary);
+      selectBuildBuy(appState.activeBuildBuy);
+      selectProtocolThreat(appState.activeProtocolThreat);
+      updateConsumptionSim();
+      selectPipelineThreat(appState.activePipelineThreat);
+      renderTrifecta();
+      evaluatePdp();
+      renderQuiz();
+      filterGlossary(``);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
